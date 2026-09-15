@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="adjustingColorScheme" xml:space="preserve">
+    <value>调整颜色主题中... 请稍候...</value>
+    <comment>Shown in a popup when toggling dark mode</comment>
+  </data>
+  <data name="advancedSettings" xml:space="preserve">
+    <value>高级设置</value>
+    <comment>Label of the hyperlink that opens the settings file</comment>
+  </data>
+  <data name="advancedSettingsConfirmation" xml:space="preserve">
+    <value>我了解上述风险并希望继续</value>
+    <comment>Confirmation text for Advanced Settings</comment>
+  </data>
+  <data name="advancedSettingsTitle" xml:space="preserve">
+    <value>高级设置</value>
+    <comment>Window text for Advanced Settings</comment>
+  </data>
+  <data name="advancedSettingsWarning" xml:space="preserve">
+    <value>更改高级设置可能会导致意外行为，并可能导致 HDRIndicator 状态不稳定。请在更改设置后重新启动 HDRIndicator。 仅当您知道自己在做什么时才更改设置！使用此编辑器需要您自担风险！</value>
+    <comment>Warning text for Advanced Settings</comment>
+  </data>
+  <data name="autoCheckForUpdates" xml:space="preserve">
+    <value>自动检查更新</value>
+    <comment>Tooltip for the checkbox next to the update button</comment>
+  </data>
+  <data name="backgroundColourActivatedButton" xml:space="preserve">
+    <value>打开 - 背景颜色</value>
+    <comment>The caption for the "Background colour activated" button.</comment>
+  </data>
+  <data name="backgroundColourDeactivatedButton" xml:space="preserve">
+    <value>关闭 - 背景颜色</value>
+    <comment>The caption for the "Background colour deactivated" button.</comment>
+  </data>
+  <data name="borderColourActivatedButton" xml:space="preserve">
+    <value>打开 - 边框颜色</value>
+    <comment>The caption for the "Border colour activated" button.</comment>
+  </data>
+  <data name="borderColourDeactivatedButton" xml:space="preserve">
+    <value>关闭 - 边框颜色</value>
+    <comment>The caption for the "Border colour deactivated" button.</comment>
+  </data>
+  <data name="borderThicknessGroup" xml:space="preserve">
+    <value>边框宽度</value>
+    <comment>Label of the border thickness groupbox</comment>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>取消 (&amp;A)</value>
+    <comment>Generic label for Cancel button</comment>
+  </data>
+  <data name="checkForUpdates" xml:space="preserve">
+    <value>检查更新 (&amp;U)</value>
+    <comment>The caption for the button that manually checks for updates. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="checkingForUpdates" xml:space="preserve">
+    <value>正在检查更新…</value>
+    <comment>The caption for the "Check for updates" button when it's searching for updates.</comment>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>关闭 (&amp;C)</value>
+    <comment>Generic label for Close button</comment>
+  </data>
+  <data name="coloursGroup" xml:space="preserve">
+    <value>颜色</value>
+    <comment>The title for the "Colours" group box</comment>
+  </data>
+  <data name="contextMenuExit" xml:space="preserve">
+    <value>退出 (&amp;E)</value>
+    <comment>Used in the context menu of the CLI tray icon.</comment>
+  </data>
+  <data name="contextMenuShow" xml:space="preserve">
+    <value>显示主界面 (&amp;S)</value>
+    <comment>Used in the context menu of the CLI tray icon.</comment>
+  </data>
+  <data name="darkModeOption" xml:space="preserve">
+    <value>深色模式 (&amp;D)</value>
+    <comment>Label of options checkbox for dark mode</comment>
+  </data>
+  <data name="dismiss" xml:space="preserve">
+    <value>忽略</value>
+    <comment>Used as tooltip (but may be used in other places in the future</comment>
+  </data>
+  <data name="dismissButton" xml:space="preserve">
+    <value>忽略 (&amp;D)</value>
+    <comment>The caption for the "Dismiss" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="displayTime" xml:space="preserve">
+    <value>展示时长</value>
+    <comment>The title for the "Display time" group box</comment>
+  </data>
+  <data name="downloadManuallyButton" xml:space="preserve">
+    <value>手动下载 (&amp;M)</value>
+    <comment>The caption for the "Download manually" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="exitApplication" xml:space="preserve">
+    <value>退出程序 (&amp;E)</value>
+    <comment>The caption for the button that exits the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="exitMessage" xml:space="preserve">
+    <value>退出程序后，托盘指示器图标和切换通知将不再显示，确定要退出吗？</value>
+    <comment>The message to display on application exit</comment>
+  </data>
+  <data name="firstRunAllowUpdateCheck" xml:space="preserve">
+    <value>允许 HDRIndicator 定期联网检查更新（稍后可修改）</value>
+    <comment>Label of the checkbox that determines whether or not CLI should search for updates</comment>
+  </data>
+  <data name="firstRunColorSchemeDark" xml:space="preserve">
+    <value>灰暗 (&amp;D)</value>
+    <comment>Button for selecting dark color scheme</comment>
+  </data>
+  <data name="firstRunColorSchemeLight" xml:space="preserve">
+    <value>明亮 (&amp;I)</value>
+    <comment>Button for selecting light color scheme</comment>
+  </data>
+  <data name="firstRunColorSchemePreference" xml:space="preserve">
+    <value>你喜欢哪种配色主题？</value>
+    <comment>Label for selecting color scheme</comment>
+  </data>
+  <data name="firstRunColorSchemeWin10Only" xml:space="preserve">
+    <value>仅适用于 Windows 10 或更新的操作系统</value>
+    <comment>Added to dark button if not running on Windows 10</comment>
+  </data>
+  <data name="firstRunContribute" xml:space="preserve">
+    <value>贡献</value>
+    <comment>Label of the hyperlink that takes you to CLI's GitHub page</comment>
+  </data>
+  <data name="firstRunExit" xml:space="preserve">
+    <value>退出 (&amp;E)</value>
+    <comment>Button that exists the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="firstRunHeading" xml:space="preserve">
+    <value>欢迎使用 HDRIndicator</value>
+    <comment>The heading of the first-run dialog</comment>
+  </data>
+  <data name="firstRunMessage" xml:space="preserve">
+    <value>感谢您选择 HDRIndicator！这是一个免费的开源程序，一向都是，永远都是！您有兴趣亲自向 HDRIndicator 做出贡献吗？请访问以下链接以获取更多信息！另外，请花点时间检查下面的设置！</value>
+    <comment>The message of the first-run dialog</comment>
+  </data>
+  <data name="firstRunPrivacyInfoLinkLabel" xml:space="preserve">
+    <value>哪些信息会被发送？</value>
+    <comment>The label of the hyperlink that shows which information will be sent on each update check</comment>
+  </data>
+  <data name="firstRunStart" xml:space="preserve">
+    <value>开始吧！(&amp;L)</value>
+    <comment>Button that starts the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="fontGroup" xml:space="preserve">
+    <value>字体</value>
+    <comment>The title for the "Font" group box</comment>
+  </data>
+  <data name="foregroundColourActivatedButton" xml:space="preserve">
+    <value>打开 - 文本颜色</value>
+    <comment>The caption for the "Text colour activated" button.</comment>
+  </data>
+  <data name="foregroundColourDeactivatedButton" xml:space="preserve">
+    <value>关闭 - 文字颜色</value>
+    <comment>The caption for the "Text colour deactivated" button.</comment>
+  </data>
+  <data name="generalIconBalloonText" xml:space="preserve">
+    <value>双击此图标即可显示 HDRIndicator 主界面</value>
+    <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
+  </data>
+  <data name="headerWarning" xml:space="preserve">
+    <value>警告！</value>
+    <comment>Generic header for Warning</comment>
+  </data>
+  <data name="hideOnStartup" xml:space="preserve">
+    <value>启动时隐藏</value>
+    <comment>Used for the hide on startup checkbox</comment>
+  </data>
+  <data name="hideWindow" xml:space="preserve">
+    <value>隐藏窗口 (&amp;H)</value>
+    <comment>The caption for the button that hides the window. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>否 (&amp;N)</value>
+    <comment>Generic label for No button</comment>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>好 (&amp;O)</value>
+    <comment>Generic label for OK button</comment>
+  </data>
+  <data name="opacity" xml:space="preserve">
+    <value>透明度</value>
+    <comment>The title for the "Opacity" group box</comment>
+  </data>
+  <data name="overlayPositionGroup" xml:space="preserve">
+    <value>通知位置</value>
+    <comment>The title for the "Overlay position" group box</comment>
+  </data>
+  <data name="permanentIndicator" xml:space="preserve">
+    <value>一直显示</value>
+    <comment>Text to display instead of the time if indicator overlay display is set to permanently.</comment>
+  </data>
+  <data name="resetSettings" xml:space="preserve">
+    <value>重设配置</value>
+    <comment>Used for the "Reset settings" button</comment>
+  </data>
+  <data name="resetSettingsConfirmationText" xml:space="preserve">
+    <value>这会将所有配置重设为默认值并重启 HDRIndicator，所有自定义值都将会丢失！这是无法恢复的！
+您确定要重设所有配置吗？</value>
+    <comment>Used for the confirmation prompt after clicking "Reset settings"</comment>
+  </data>
+  <data name="restart" xml:space="preserve">
+    <value>重启程序 (&amp;R)</value>
+    <comment>Generic label for Restart button</comment>
+  </data>
+  <data name="saveAndCloseButton" xml:space="preserve">
+    <value>保存并关闭 (&amp;S)</value>
+    <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
+  </data>
+  <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
+    <value>再次开启介面时检查更新 (&amp;U)</value>
+    <comment>Label of options checkbox for update search after resume</comment>
+  </data>
+  <data name="settingsChangedToolTip" xml:space="preserve">
+    <value>设定介面已更新！现在可于顶部页签找到各个对应设置！</value>
+    <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
+  </data>
+  <data name="startOnLogon" xml:space="preserve">
+    <value>开机自启动</value>
+    <comment>The label for the check box that enables or disabled the auto start.</comment>
+  </data>
+  <data name="tabAdvancedOptions" xml:space="preserve">
+    <value>高级设置</value>
+    <comment>Tab header for advanced options</comment>
+  </data>
+  <data name="tabGeneral" xml:space="preserve">
+    <value>常规</value>
+    <comment>Tab header for general settings</comment>
+  </data>
+  <data name="tabNotification" xml:space="preserve">
+    <value>通知</value>
+    <comment>Tab header for advanced settings</comment>
+  </data>
+  <data name="unsupportedCLI" xml:space="preserve">
+    <value>不支持此版本的 HDRIndicator (版本 {version})。请更新为最新版本！</value>
+    <comment>Banner text when CLI version is unsupported</comment>
+  </data>
+  <data name="unsupportedWin" xml:space="preserve">
+    <value>你正在使用已不再受 Microsoft 支持的操作系统 {os}。HDRIndicator 未来的版本将不会再支持此操作系统！请尽早升级为最新版本的 Windows！</value>
+    <comment>Banner text when Windows version is unsupported</comment>
+  </data>
+  <data name="updateAvailable" xml:space="preserve">
+    <value>HDRIndicator 有可用更新了！</value>
+    <comment>The title for the update window.</comment>
+  </data>
+  <data name="updateInfoFormat" xml:space="preserve">
+    <value>版本 {0}，发布于 {1}</value>
+    <comment>Displayed in the "Update Available" dialog. {0} is the version, {1} is the release date and time.</comment>
+  </data>
+  <data name="updateNow" xml:space="preserve">
+    <value>立即更新 (&amp;U)</value>
+    <comment>The caption for the "Update now" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>是 (&amp;Y)</value>
+    <comment>Generic label for Yes button</comment>
+  </data>
+
+</root>
