@@ -360,3 +360,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+.idea/
+.kilo/
+Plan/
+HDRCmd.exe
+HDRTray.exe
