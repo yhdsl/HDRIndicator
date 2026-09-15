@@ -277,6 +277,22 @@
     <value>このアイコンをダブルクリックすると、HDRIndicatorを再表示できます。</value>
     <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
   </data>
+  <data name="hdrEnabled" xml:space="preserve">
+    <value>HDR は有効です</value>
+    <comment>Overlay text shown when HDR becomes enabled.</comment>
+  </data>
+  <data name="hdrDisabled" xml:space="preserve">
+    <value>HDR は無効です</value>
+    <comment>Overlay text shown when HDR becomes disabled.</comment>
+  </data>
+  <data name="hdrUnsupported" xml:space="preserve">
+    <value>HDR はサポートされていません</value>
+    <comment>Overlay text shown when HDR is not supported.</comment>
+  </data>
+  <data name="hdrStatusError" xml:space="preserve">
+    <value>HDR の状態を確認できません。HDRCmd.exe が存在することを確認してください。</value>
+    <comment>Overlay text shown when HDRCmd.exe cannot provide a status.</comment>
+  </data>
   <data name="headerWarning" xml:space="preserve">
     <value>警告！</value>
     <comment>Generic header for Warning</comment>

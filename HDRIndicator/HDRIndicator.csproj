@@ -129,6 +129,7 @@
     <Compile Include="HelpWindow.Designer.cs">
       <DependentUpon>HelpWindow.cs</DependentUpon>
     </Compile>
+    <Compile Include="HDRCmdClient.cs" />
     <Compile Include="IconExtractor.cs" />
     <Compile Include="IndicatorDisplayPosition.cs" />
     <Compile Include="IndicatorOverlay.cs">

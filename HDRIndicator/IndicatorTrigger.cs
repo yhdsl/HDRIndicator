@@ -10,6 +10,7 @@
 
     public enum IndicatorKey
     {
-        None
+        None,
+        Hdr
     }
 }

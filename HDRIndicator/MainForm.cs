@@ -45,6 +45,12 @@ namespace HDRIndicator
         Icon SdrIcon;
         Icon HdrIcon;
 
+        private readonly HdrCmdClient hdrCmdClient = new HdrCmdClient();
+        private System.Windows.Forms.Timer hdrStatusTimer;
+        private HdrStatus hdrStatus = HdrStatus.Error;
+        private bool hasHdrStatus;
+        private bool hdrStatusMonitoringStarted;
+
         public bool askCancel = true;
         private bool shouldClose = false;
 
@@ -64,6 +70,12 @@ namespace HDRIndicator
 
             // Initialize component
             InitializeComponent();
+
+            hdrStatusTimer = new System.Windows.Forms.Timer(components)
+            {
+                Interval = 1000
+            };
+            hdrStatusTimer.Tick += HdrStatusTimer_Tick;
 
             Visible = false;
 
@@ -89,6 +101,7 @@ namespace HDRIndicator
             {
                 DarkModeChanged += MainForm_DarkModeChanged;
                 DarkModeProvider.RegisterForm(this);
+                StartHdrStatusMonitoring();
             };
 
             // Check if application is in startup
@@ -207,6 +220,8 @@ namespace HDRIndicator
             SendMessage(resetSettingsButton.Handle, BM_SETIMAGE, 1, warningIcon);
 
             TabControl1_SelectedIndexChanged(tabControl1, EventArgs.Empty);
+            if (IsHandleCreated)
+                StartHdrStatusMonitoring();
             CenterToScreen();
 
 #if DEBUG && TEST_EOL
@@ -402,8 +417,7 @@ namespace HDRIndicator
             var dark = DarkModeProvider.IsDark;
 
             Native.UseImmersiveDarkModeColors(Handle, dark);
-            if (HdrIcon != null)
-                generalIcon.Icon = HdrIcon;
+            SetHdrStatusIcon(hdrStatus);
             if (AppIcon != null)
                 Icon = AppIcon;
             startonlogonCheckBox.ForeColor =
@@ -500,13 +514,14 @@ namespace HDRIndicator
             if (AppIcon != null)
                 Icon = AppIcon;
 
-            SetHdrStatusIcon(true);
+            SetHdrStatusIcon(hdrStatus);
+            generalIcon.Visible = true;
 
         }
 
-        public void SetHdrStatusIcon(bool hdrEnabled)
+        public void SetHdrStatusIcon(HdrStatus status)
         {
-            var statusIcon = hdrEnabled ? HdrIcon : SdrIcon;
+            var statusIcon = status == HdrStatus.Enabled ? HdrIcon : SdrIcon;
             if (statusIcon != null)
                 generalIcon.Icon = statusIcon;
         }
@@ -747,6 +762,87 @@ namespace HDRIndicator
                 doVersionCheck(false);
         }
 
+        private async void HdrStatusTimer_Tick(object sender, EventArgs e)
+        {
+            await UpdateHdrStatusAsync();
+        }
+
+        private async Task UpdateHdrStatusAsync()
+        {
+            var result = await hdrCmdClient.QueryAsync();
+            if (!result.HasValue || IsDisposed || Disposing)
+                return;
+
+            if (InvokeRequired)
+            {
+                try
+                {
+                    BeginInvoke(new Action(() => ApplyHdrStatus(result.Value)));
+                }
+                catch (ObjectDisposedException)
+                {
+                }
+                catch (InvalidOperationException)
+                {
+                }
+                return;
+            }
+
+            ApplyHdrStatus(result.Value);
+        }
+
+        private void StartHdrStatusMonitoring()
+        {
+            if (hdrStatusMonitoringStarted)
+                return;
+
+            hdrStatusMonitoringStarted = true;
+            hdrStatusTimer.Start();
+            _ = UpdateHdrStatusAsync();
+        }
+
+        private void ApplyHdrStatus(HdrStatus status)
+        {
+            var isInitialStatus = !hasHdrStatus;
+            var statusChanged = !isInitialStatus && hdrStatus != status;
+
+            hdrStatus = status;
+            hasHdrStatus = true;
+            SetHdrStatusIcon(status);
+
+            if (status == HdrStatus.Error)
+            {
+                if (isInitialStatus || statusChanged)
+                    ShowOverlayInfo(strings.hdrStatusError);
+                return;
+            }
+
+            if (statusChanged)
+            {
+                ShowOverlay(new IndicatorTrigger
+                {
+                    DisplayText = GetHdrStatusText(status),
+                    NewState = status == HdrStatus.Enabled,
+                    Key = IndicatorKey.Hdr
+                });
+            }
+        }
+
+        private static string GetHdrStatusText(HdrStatus status)
+        {
+            switch (status)
+            {
+                case HdrStatus.Enabled:
+                    return strings.hdrEnabled;
+                case HdrStatus.Unsupported:
+                    return strings.hdrUnsupported;
+                case HdrStatus.Disabled:
+                    return strings.hdrDisabled;
+                default:
+                    return strings.hdrStatusError;
+            }
+        }
+
         void ExitApplicationClick(object sender, EventArgs e)
         {
             if (MessageBox.Show(strings.exitMessage, "HDRIndicator", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
@@ -823,7 +919,7 @@ namespace HDRIndicator
         {
             Show();
             Focus();
-            generalIcon.Visible = false;
+            generalIcon.Visible = true;
             isHidden = false;
             ShowInTaskbar = true;
         }
@@ -852,7 +948,7 @@ namespace HDRIndicator
 
             if (locale.localeString == "__default")
             {
-                Thread.CurrentThread.CurrentUICulture = CultureInfo.DefaultThreadCurrentCulture;
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo("en-GB");
             }
             else
             {
@@ -879,7 +975,7 @@ namespace HDRIndicator
         {
             Show();
             Focus();
-            generalIcon.Visible = false;
+            generalIcon.Visible = true;
             isHidden = false;
             ShowInTaskbar = true;
         }
@@ -892,6 +988,7 @@ namespace HDRIndicator
 
         private void Exit()
         {
+            hdrStatusTimer.Stop();
             generalIcon.Visible = false;
             Application.Exit();
         }

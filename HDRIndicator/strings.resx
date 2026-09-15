@@ -277,6 +277,22 @@
     <value>You can show HDRIndicator again by double clicking on this icon.</value>
     <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
   </data>
+  <data name="hdrEnabled" xml:space="preserve">
+    <value>HDR is enabled</value>
+    <comment>Overlay text shown when HDR becomes enabled.</comment>
+  </data>
+  <data name="hdrDisabled" xml:space="preserve">
+    <value>HDR is disabled</value>
+    <comment>Overlay text shown when HDR becomes disabled.</comment>
+  </data>
+  <data name="hdrUnsupported" xml:space="preserve">
+    <value>HDR is not supported</value>
+    <comment>Overlay text shown when HDR is not supported.</comment>
+  </data>
+  <data name="hdrStatusError" xml:space="preserve">
+    <value>Unable to query HDR status. Make sure HDRCmd.exe is available.</value>
+    <comment>Overlay text shown when HDRCmd.exe cannot provide a status.</comment>
+  </data>
   <data name="headerWarning" xml:space="preserve">
     <value>Warning!</value>
     <comment>Generic header for Warning</comment>

@@ -11,7 +11,7 @@ using System.Windows.Forms;
 namespace HDRIndicator
 {
     /// <summary>
-    /// A form that indicates if a keystate has changed.
+    /// A form that indicates if an HDR state has changed.
     /// </summary>
     public partial class IndicatorOverlay : Form
     {

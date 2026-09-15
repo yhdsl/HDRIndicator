@@ -428,6 +428,42 @@ namespace HDRIndicator {
                 return ResourceManager.GetString("generalIconBalloonText", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HDR is enabled.
+        /// </summary>
+        internal static string hdrEnabled {
+            get {
+                return ResourceManager.GetString("hdrEnabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HDR is disabled.
+        /// </summary>
+        internal static string hdrDisabled {
+            get {
+                return ResourceManager.GetString("hdrDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HDR is not supported.
+        /// </summary>
+        internal static string hdrUnsupported {
+            get {
+                return ResourceManager.GetString("hdrUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string used when HDR status cannot be queried.
+        /// </summary>
+        internal static string hdrStatusError {
+            get {
+                return ResourceManager.GetString("hdrStatusError", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Warning! ähnelt.
