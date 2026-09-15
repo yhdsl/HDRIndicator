@@ -33,24 +33,10 @@ namespace CapsLockIndicatorV3
 		{
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.updateTimer = new System.Windows.Forms.Timer(this.components);
-            this.numLockIcon = new System.Windows.Forms.NotifyIcon(this.components);
             this.generalIconContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.showToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.capsLockIcon = new System.Windows.Forms.NotifyIcon(this.components);
-            this.scrollLockIcon = new System.Windows.Forms.NotifyIcon(this.components);
-            this.iconsGroup = new System.Windows.Forms.GroupBox();
-            this.enableScrollIcon = new CapsLockIndicatorV3.BetterCheckBox();
-            this.enableCapsIcon = new CapsLockIndicatorV3.BetterCheckBox();
-            this.enableNumIcon = new CapsLockIndicatorV3.BetterCheckBox();
-            this.indicatorGroup = new System.Windows.Forms.GroupBox();
-            this.enableScrollInd = new CapsLockIndicatorV3.BetterCheckBox();
-            this.enableCapsInd = new CapsLockIndicatorV3.BetterCheckBox();
-            this.enableNumInd = new CapsLockIndicatorV3.BetterCheckBox();
-            this.showNoIcons = new CapsLockIndicatorV3.BetterCheckBox();
-            this.showNoNotification = new CapsLockIndicatorV3.BetterCheckBox();
             this.aboutPanel = new System.Windows.Forms.Panel();
             this.logo = new System.Windows.Forms.PictureBox();
             this.appNameLabel = new CapsLockIndicatorV3.LnkLabel();
@@ -81,17 +67,6 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.displayTimeSlider = new System.Windows.Forms.TrackBar();
             this.displayTimeLabel = new System.Windows.Forms.Label();
-            this.persistentHeadingLabel = new System.Windows.Forms.Label();
-            this.persistentNumLabel = new System.Windows.Forms.Label();
-            this.persistentCapsLabel = new System.Windows.Forms.Label();
-            this.persistentScrollLabel = new System.Windows.Forms.Label();
-            this.cbPersistentNumOff = new CapsLockIndicatorV3.BetterCheckBox();
-            this.cbPersistentNumOn = new CapsLockIndicatorV3.BetterCheckBox();
-            this.cbPersistentCapsOff = new CapsLockIndicatorV3.BetterCheckBox();
-            this.cbPersistentCapsOn = new CapsLockIndicatorV3.BetterCheckBox();
-            this.cbPersistentScrollOff = new CapsLockIndicatorV3.BetterCheckBox();
-            this.cbPersistentScrollOn = new CapsLockIndicatorV3.BetterCheckBox();
-            this.onlyShowWhenActiveCheckBox = new CapsLockIndicatorV3.BetterCheckBox();
             this.coloursGroup = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             this.backgroundColourActivatedButton = new System.Windows.Forms.Button();
@@ -129,7 +104,6 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel8 = new System.Windows.Forms.TableLayoutPanel();
             this.bdSizeSlider = new System.Windows.Forms.TrackBar();
             this.bdSizeLabel = new System.Windows.Forms.Label();
-            this.downloadIcons = new CapsLockIndicatorV3.LnkLabel();
             this.tabControl1 = new CapsLockIndicatorV3.BetterTabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage1 = new System.Windows.Forms.TabPage();
@@ -143,8 +117,6 @@ namespace CapsLockIndicatorV3
             this.tutorialToolTip = new CapsLockIndicatorV3.BetterToolTip(this.components);
             this.tutorialTimer = new System.Windows.Forms.Timer(this.components);
             this.generalIconContextMenuStrip.SuspendLayout();
-            this.iconsGroup.SuspendLayout();
-            this.indicatorGroup.SuspendLayout();
             this.aboutPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.aboutPanelTopBorder)).BeginInit();
@@ -180,28 +152,16 @@ namespace CapsLockIndicatorV3
             this.tabPage2.SuspendLayout();
             this.flowLayoutPanel1b.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // updateTimer
-            // 
-            this.updateTimer.Enabled = true;
-            this.updateTimer.Interval = 16;
-            this.updateTimer.Tick += new System.EventHandler(this.UpdateTimerTick);
-            // 
-            // numLockIcon
-            // 
-            this.numLockIcon.Text = "Num Lock";
-            this.numLockIcon.Visible = true;
-            this.numLockIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.GeneralIconMouseDoubleClick);
-            // 
-            // generalIconContextMenuStrip
-            // 
+            //
+             // generalIconContextMenuStrip
+            //
             this.generalIconContextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.showToolStripMenuItem,
             this.toolStripSeparator1,
             this.exitToolStripMenuItem});
             this.generalIconContextMenuStrip.Name = "generalIconContextMenuStrip";
             this.generalIconContextMenuStrip.Size = new System.Drawing.Size(104, 54);
-            // 
+            //
             // showToolStripMenuItem
             // 
             this.showToolStripMenuItem.Name = "showToolStripMenuItem";
@@ -220,154 +180,6 @@ namespace CapsLockIndicatorV3
             this.exitToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
             this.exitToolStripMenuItem.Text = "&Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
-            // 
-            // capsLockIcon
-            // 
-            this.capsLockIcon.Text = "Caps Lock";
-            this.capsLockIcon.Visible = true;
-            this.capsLockIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.GeneralIconMouseDoubleClick);
-            // 
-            // scrollLockIcon
-            // 
-            this.scrollLockIcon.Text = "Scroll Lock";
-            this.scrollLockIcon.Visible = true;
-            this.scrollLockIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.GeneralIconMouseDoubleClick);
-            // 
-            // iconsGroup
-            // 
-            this.iconsGroup.Controls.Add(this.enableScrollIcon);
-            this.iconsGroup.Controls.Add(this.enableCapsIcon);
-            this.iconsGroup.Controls.Add(this.enableNumIcon);
-            this.iconsGroup.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.iconsGroup.Location = new System.Drawing.Point(12, 12);
-            this.iconsGroup.Margin = new System.Windows.Forms.Padding(12, 12, 3, 3);
-            this.iconsGroup.Name = "iconsGroup";
-            this.iconsGroup.Size = new System.Drawing.Size(292, 299);
-            this.iconsGroup.TabIndex = 0;
-            this.iconsGroup.TabStop = false;
-            this.iconsGroup.Text = "showIconsFor";
-            // 
-            // enableScrollIcon
-            // 
-            this.enableScrollIcon.AutoSize = true;
-            this.enableScrollIcon.Checked = true;
-            this.enableScrollIcon.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableScrollIcon.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableScrollIcon.Location = new System.Drawing.Point(6, 72);
-            this.enableScrollIcon.Name = "enableScrollIcon";
-            this.enableScrollIcon.Size = new System.Drawing.Size(85, 20);
-            this.enableScrollIcon.TabIndex = 2;
-            this.enableScrollIcon.Text = "scrollLock";
-            this.enableScrollIcon.UseVisualStyleBackColor = true;
-            this.enableScrollIcon.CheckedChanged += new System.EventHandler(this.enableScrollIcon_CheckedChanged);
-            // 
-            // enableCapsIcon
-            // 
-            this.enableCapsIcon.AutoSize = true;
-            this.enableCapsIcon.Checked = true;
-            this.enableCapsIcon.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableCapsIcon.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableCapsIcon.Location = new System.Drawing.Point(6, 47);
-            this.enableCapsIcon.Name = "enableCapsIcon";
-            this.enableCapsIcon.Size = new System.Drawing.Size(81, 20);
-            this.enableCapsIcon.TabIndex = 1;
-            this.enableCapsIcon.Text = "capsLock";
-            this.enableCapsIcon.UseVisualStyleBackColor = true;
-            this.enableCapsIcon.CheckedChanged += new System.EventHandler(this.enableCapsIcon_CheckedChanged);
-            // 
-            // enableNumIcon
-            // 
-            this.enableNumIcon.AutoSize = true;
-            this.enableNumIcon.Checked = true;
-            this.enableNumIcon.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableNumIcon.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableNumIcon.Location = new System.Drawing.Point(6, 22);
-            this.enableNumIcon.Name = "enableNumIcon";
-            this.enableNumIcon.Size = new System.Drawing.Size(82, 20);
-            this.enableNumIcon.TabIndex = 0;
-            this.enableNumIcon.Text = "numLock";
-            this.enableNumIcon.UseVisualStyleBackColor = true;
-            this.enableNumIcon.CheckedChanged += new System.EventHandler(this.enableNumIcon_CheckedChanged);
-            // 
-            // indicatorGroup
-            // 
-            this.indicatorGroup.Controls.Add(this.enableScrollInd);
-            this.indicatorGroup.Controls.Add(this.enableCapsInd);
-            this.indicatorGroup.Controls.Add(this.enableNumInd);
-            this.indicatorGroup.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.indicatorGroup.Location = new System.Drawing.Point(310, 12);
-            this.indicatorGroup.Margin = new System.Windows.Forms.Padding(3, 12, 12, 3);
-            this.indicatorGroup.Name = "indicatorGroup";
-            this.indicatorGroup.Size = new System.Drawing.Size(292, 299);
-            this.indicatorGroup.TabIndex = 1;
-            this.indicatorGroup.TabStop = false;
-            this.indicatorGroup.Text = "showNotificationWhen";
-            // 
-            // enableScrollInd
-            // 
-            this.enableScrollInd.AutoSize = true;
-            this.enableScrollInd.Checked = true;
-            this.enableScrollInd.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableScrollInd.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableScrollInd.Location = new System.Drawing.Point(6, 72);
-            this.enableScrollInd.Name = "enableScrollInd";
-            this.enableScrollInd.Size = new System.Drawing.Size(130, 20);
-            this.enableScrollInd.TabIndex = 2;
-            this.enableScrollInd.Text = "scrolllockChanged";
-            this.enableScrollInd.UseVisualStyleBackColor = true;
-            this.enableScrollInd.CheckedChanged += new System.EventHandler(this.enableScrollInd_CheckedChanged);
-            // 
-            // enableCapsInd
-            // 
-            this.enableCapsInd.AutoSize = true;
-            this.enableCapsInd.Checked = true;
-            this.enableCapsInd.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableCapsInd.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableCapsInd.Location = new System.Drawing.Point(6, 47);
-            this.enableCapsInd.Name = "enableCapsInd";
-            this.enableCapsInd.Size = new System.Drawing.Size(126, 20);
-            this.enableCapsInd.TabIndex = 1;
-            this.enableCapsInd.Text = "capslockChanged";
-            this.enableCapsInd.UseVisualStyleBackColor = true;
-            this.enableCapsInd.CheckedChanged += new System.EventHandler(this.enableCapsInd_CheckedChanged);
-            // 
-            // enableNumInd
-            // 
-            this.enableNumInd.AutoSize = true;
-            this.enableNumInd.Checked = true;
-            this.enableNumInd.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.enableNumInd.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.enableNumInd.Location = new System.Drawing.Point(6, 22);
-            this.enableNumInd.Name = "enableNumInd";
-            this.enableNumInd.Size = new System.Drawing.Size(127, 20);
-            this.enableNumInd.TabIndex = 0;
-            this.enableNumInd.Text = "numlockChanged";
-            this.enableNumInd.UseVisualStyleBackColor = true;
-            this.enableNumInd.CheckedChanged += new System.EventHandler(this.enableNumInd_CheckedChanged);
-            // 
-            // showNoIcons
-            // 
-            this.showNoIcons.AutoSize = true;
-            this.showNoIcons.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.showNoIcons.Location = new System.Drawing.Point(3, 3);
-            this.showNoIcons.Name = "showNoIcons";
-            this.showNoIcons.Size = new System.Drawing.Size(104, 20);
-            this.showNoIcons.TabIndex = 2;
-            this.showNoIcons.Text = "showNoIcons";
-            this.showNoIcons.UseVisualStyleBackColor = true;
-            this.showNoIcons.CheckedChanged += new System.EventHandler(this.ShowNoIconsCheckedChanged);
-            // 
-            // showNoNotification
-            // 
-            this.showNoNotification.AutoSize = true;
-            this.showNoNotification.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.showNoNotification.Location = new System.Drawing.Point(3, 29);
-            this.showNoNotification.Name = "showNoNotification";
-            this.showNoNotification.Size = new System.Drawing.Size(139, 20);
-            this.showNoNotification.TabIndex = 3;
-            this.showNoNotification.Text = "showNoNotification";
-            this.showNoNotification.UseVisualStyleBackColor = true;
-            this.showNoNotification.CheckedChanged += new System.EventHandler(this.ShowNoNotificationCheckedChanged);
             // 
             // aboutPanel
             // 
@@ -408,8 +220,8 @@ namespace CapsLockIndicatorV3
             this.appNameLabel.Size = new System.Drawing.Size(111, 15);
             this.appNameLabel.TabIndex = 5;
             this.appNameLabel.TabStop = true;
-            this.appNameLabel.Text = "CapsLock Indicator";
-            this.mainToolTip.SetToolTip(this.appNameLabel, "Visit CapsLock Indicator website");
+            this.appNameLabel.Text = "HDRIndicator";
+            this.mainToolTip.SetToolTip(this.appNameLabel, "Visit HDRIndicator website");
             this.appNameLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.appNameLabel_LinkClicked);
             // 
             // aboutPanelTopBorder
@@ -450,10 +262,10 @@ namespace CapsLockIndicatorV3
             // generalIcon
             // 
             this.generalIcon.BalloonTipIcon = System.Windows.Forms.ToolTipIcon.Info;
-            this.generalIcon.BalloonTipText = "You can show CapsLock Indicator again by double clicking on this icon.";
-            this.generalIcon.BalloonTipTitle = "CapsLock Indicator";
+            this.generalIcon.BalloonTipText = "You can show HDRIndicator again by double clicking on this icon.";
+            this.generalIcon.BalloonTipTitle = "HDRIndicator";
             this.generalIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("generalIcon.Icon")));
-            this.generalIcon.Text = "CapsLock Indicator";
+            this.generalIcon.Text = "HDRIndicator";
             this.generalIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.GeneralIconMouseDoubleClick);
             // 
             // checkForUpdatesButton
@@ -565,33 +377,29 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.iconsGroup, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.indicatorGroup, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.flowLayoutPanel1, 0, 1);
-            this.tableLayoutPanel1.Controls.Add(this.aboutPanel, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 1, 1);
+            this.tableLayoutPanel1.Controls.Add(this.flowLayoutPanel1, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.aboutPanel, 0, 1);
+            this.tableLayoutPanel1.SetColumnSpan(this.aboutPanel, 2);
+            this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 1, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(614, 693);
             this.tableLayoutPanel1.TabIndex = 14;
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.Controls.Add(this.showNoIcons);
-            this.flowLayoutPanel1.Controls.Add(this.showNoNotification);
             this.flowLayoutPanel1.Controls.Add(this.startonlogonCheckBox);
             this.flowLayoutPanel1.Controls.Add(this.hideOnStartupCheckBox);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 317);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 12);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(12, 3, 3, 9);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(292, 302);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(292, 604);
             this.flowLayoutPanel1.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -606,7 +414,7 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel2.Controls.Add(this.checkForUpdatesButton, 1, 2);
             this.tableLayoutPanel2.Controls.Add(this.checkForUpdatedCheckBox, 0, 2);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(310, 317);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(310, 12);
             this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 3, 12, 9);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 4;
@@ -615,7 +423,7 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(292, 302);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(292, 604);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
             // hideWindow
@@ -683,13 +491,12 @@ namespace CapsLockIndicatorV3
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(32, 32);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox1.TabIndex = 17;
-            this.pictureBox1.TabStop = false;
-            // 
-            // displayTimeGroup
-            // 
+             this.pictureBox1.TabIndex = 17;
+             this.pictureBox1.TabStop = false;
+             //
+             // displayTimeGroup
+             //
             this.displayTimeGroup.Controls.Add(this.tableLayoutPanel6);
-            this.displayTimeGroup.Controls.Add(this.onlyShowWhenActiveCheckBox);
             this.displayTimeGroup.Dock = System.Windows.Forms.DockStyle.Fill;
             this.displayTimeGroup.Location = new System.Drawing.Point(3, 3);
             this.displayTimeGroup.Name = "displayTimeGroup";
@@ -707,28 +514,12 @@ namespace CapsLockIndicatorV3
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel6.Controls.Add(this.displayTimeSlider, 0, 0);
-            this.tableLayoutPanel6.Controls.Add(this.displayTimeLabel, 4, 0);
-            this.tableLayoutPanel6.Controls.Add(this.persistentHeadingLabel, 0, 2);
-            this.tableLayoutPanel6.Controls.Add(this.persistentNumLabel, 0, 3);
-            this.tableLayoutPanel6.Controls.Add(this.persistentCapsLabel, 0, 4);
-            this.tableLayoutPanel6.Controls.Add(this.persistentScrollLabel, 0, 5);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentNumOff, 2, 3);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentNumOn, 3, 3);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentCapsOff, 2, 4);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentCapsOn, 3, 4);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentScrollOff, 2, 5);
-            this.tableLayoutPanel6.Controls.Add(this.cbPersistentScrollOn, 3, 5);
+            this.tableLayoutPanel6.Controls.Add(this.displayTimeLabel, 3, 0);
             this.tableLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel6.Location = new System.Drawing.Point(3, 19);
             this.tableLayoutPanel6.Name = "tableLayoutPanel6";
-            this.tableLayoutPanel6.RowCount = 7;
+            this.tableLayoutPanel6.RowCount = 1;
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel6.Size = new System.Drawing.Size(292, 222);
             this.tableLayoutPanel6.TabIndex = 3;
             // 
@@ -758,134 +549,6 @@ namespace CapsLockIndicatorV3
             this.displayTimeLabel.Text = "500 ms";
             this.displayTimeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.displayTimeLabel.Click += new System.EventHandler(this.displayTimeLabel_Click);
-            // 
-            // persistentHeadingLabel
-            // 
-            this.persistentHeadingLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.persistentHeadingLabel.AutoSize = true;
-            this.tableLayoutPanel6.SetColumnSpan(this.persistentHeadingLabel, 4);
-            this.persistentHeadingLabel.Location = new System.Drawing.Point(3, 91);
-            this.persistentHeadingLabel.Name = "persistentHeadingLabel";
-            this.persistentHeadingLabel.Size = new System.Drawing.Size(131, 15);
-            this.persistentHeadingLabel.TabIndex = 2;
-            this.persistentHeadingLabel.Text = "persistentHeadingLabel";
-            // 
-            // persistentNumLabel
-            // 
-            this.persistentNumLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.persistentNumLabel.AutoSize = true;
-            this.tableLayoutPanel6.SetColumnSpan(this.persistentNumLabel, 2);
-            this.persistentNumLabel.Location = new System.Drawing.Point(3, 111);
-            this.persistentNumLabel.Name = "persistentNumLabel";
-            this.persistentNumLabel.Size = new System.Drawing.Size(113, 15);
-            this.persistentNumLabel.TabIndex = 3;
-            this.persistentNumLabel.Text = "persistentNumLabel";
-            // 
-            // persistentCapsLabel
-            // 
-            this.persistentCapsLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.persistentCapsLabel.AutoSize = true;
-            this.tableLayoutPanel6.SetColumnSpan(this.persistentCapsLabel, 2);
-            this.persistentCapsLabel.Location = new System.Drawing.Point(3, 136);
-            this.persistentCapsLabel.Name = "persistentCapsLabel";
-            this.persistentCapsLabel.Size = new System.Drawing.Size(112, 15);
-            this.persistentCapsLabel.TabIndex = 3;
-            this.persistentCapsLabel.Text = "persistentCapsLabel";
-            // 
-            // persistentScrollLabel
-            // 
-            this.persistentScrollLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.persistentScrollLabel.AutoSize = true;
-            this.tableLayoutPanel6.SetColumnSpan(this.persistentScrollLabel, 2);
-            this.persistentScrollLabel.Location = new System.Drawing.Point(3, 161);
-            this.persistentScrollLabel.Name = "persistentScrollLabel";
-            this.persistentScrollLabel.Size = new System.Drawing.Size(115, 15);
-            this.persistentScrollLabel.TabIndex = 3;
-            this.persistentScrollLabel.Text = "persistentScrollLabel";
-            // 
-            // cbPersistentNumOff
-            // 
-            this.cbPersistentNumOff.AutoSize = true;
-            this.cbPersistentNumOff.Location = new System.Drawing.Point(149, 109);
-            this.cbPersistentNumOff.Name = "cbPersistentNumOff";
-            this.cbPersistentNumOff.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentNumOff.TabIndex = 4;
-            this.cbPersistentNumOff.Tag = "NumOff";
-            this.cbPersistentNumOff.Text = "cbPersistentNumOff";
-            this.cbPersistentNumOff.UseVisualStyleBackColor = true;
-            this.cbPersistentNumOff.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // cbPersistentNumOn
-            // 
-            this.cbPersistentNumOn.AutoSize = true;
-            this.cbPersistentNumOn.Location = new System.Drawing.Point(222, 109);
-            this.cbPersistentNumOn.Name = "cbPersistentNumOn";
-            this.cbPersistentNumOn.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentNumOn.TabIndex = 4;
-            this.cbPersistentNumOn.Tag = "NumOn";
-            this.cbPersistentNumOn.Text = "cbPersistentNumOn";
-            this.cbPersistentNumOn.UseVisualStyleBackColor = true;
-            this.cbPersistentNumOn.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // cbPersistentCapsOff
-            // 
-            this.cbPersistentCapsOff.AutoSize = true;
-            this.cbPersistentCapsOff.Location = new System.Drawing.Point(149, 134);
-            this.cbPersistentCapsOff.Name = "cbPersistentCapsOff";
-            this.cbPersistentCapsOff.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentCapsOff.TabIndex = 4;
-            this.cbPersistentCapsOff.Tag = "CapsOff";
-            this.cbPersistentCapsOff.Text = "cbPersistentCapsOff";
-            this.cbPersistentCapsOff.UseVisualStyleBackColor = true;
-            this.cbPersistentCapsOff.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // cbPersistentCapsOn
-            // 
-            this.cbPersistentCapsOn.AutoSize = true;
-            this.cbPersistentCapsOn.Location = new System.Drawing.Point(222, 134);
-            this.cbPersistentCapsOn.Name = "cbPersistentCapsOn";
-            this.cbPersistentCapsOn.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentCapsOn.TabIndex = 4;
-            this.cbPersistentCapsOn.Tag = "CapsOn";
-            this.cbPersistentCapsOn.Text = "cbPersistentCapsOn";
-            this.cbPersistentCapsOn.UseVisualStyleBackColor = true;
-            this.cbPersistentCapsOn.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // cbPersistentScrollOff
-            // 
-            this.cbPersistentScrollOff.AutoSize = true;
-            this.cbPersistentScrollOff.Location = new System.Drawing.Point(149, 159);
-            this.cbPersistentScrollOff.Name = "cbPersistentScrollOff";
-            this.cbPersistentScrollOff.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentScrollOff.TabIndex = 4;
-            this.cbPersistentScrollOff.Tag = "ScrollOff";
-            this.cbPersistentScrollOff.Text = "cbPersistentScrollOff";
-            this.cbPersistentScrollOff.UseVisualStyleBackColor = true;
-            this.cbPersistentScrollOff.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // cbPersistentScrollOn
-            // 
-            this.cbPersistentScrollOn.AutoSize = true;
-            this.cbPersistentScrollOn.Location = new System.Drawing.Point(222, 159);
-            this.cbPersistentScrollOn.Name = "cbPersistentScrollOn";
-            this.cbPersistentScrollOn.Size = new System.Drawing.Size(67, 19);
-            this.cbPersistentScrollOn.TabIndex = 4;
-            this.cbPersistentScrollOn.Tag = "ScrollOn";
-            this.cbPersistentScrollOn.Text = "cbPersistentScrollOn";
-            this.cbPersistentScrollOn.UseVisualStyleBackColor = true;
-            this.cbPersistentScrollOn.CheckedChanged += new System.EventHandler(this.cbPersistent_CheckedChanged);
-            // 
-            // onlyShowWhenActiveCheckBox
-            // 
-            this.onlyShowWhenActiveCheckBox.AutoSize = true;
-            this.onlyShowWhenActiveCheckBox.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.onlyShowWhenActiveCheckBox.Location = new System.Drawing.Point(6, 70);
-            this.onlyShowWhenActiveCheckBox.Name = "onlyShowWhenActiveCheckBox";
-            this.onlyShowWhenActiveCheckBox.Size = new System.Drawing.Size(148, 20);
-            this.onlyShowWhenActiveCheckBox.TabIndex = 2;
-            this.onlyShowWhenActiveCheckBox.Text = "onlyShowWhenActive";
-            this.onlyShowWhenActiveCheckBox.UseVisualStyleBackColor = true;
-            this.onlyShowWhenActiveCheckBox.CheckedChanged += new System.EventHandler(this.onlyShowWhenActiveCheckBox_CheckedChanged);
             // 
             // coloursGroup
             // 
@@ -1358,20 +1021,6 @@ namespace CapsLockIndicatorV3
             this.bdSizeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.bdSizeLabel.Click += new System.EventHandler(this.bdSizeLabel_Click);
             // 
-            // downloadIcons
-            // 
-            this.downloadIcons.AutoSize = true;
-            this.downloadIcons.LinkColor = System.Drawing.SystemColors.HotTrack;
-            this.downloadIcons.Location = new System.Drawing.Point(3, 58);
-            this.downloadIcons.Margin = new System.Windows.Forms.Padding(3, 6, 3, 6);
-            this.downloadIcons.Name = "downloadIcons";
-            this.downloadIcons.Size = new System.Drawing.Size(88, 15);
-            this.downloadIcons.TabIndex = 12;
-            this.downloadIcons.TabStop = true;
-            this.downloadIcons.Text = "downloadIcons";
-            this.downloadIcons.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.downloadIcons.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkLabel2_LinkClicked);
-            // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage3);
@@ -1448,7 +1097,6 @@ namespace CapsLockIndicatorV3
             // 
             this.flowLayoutPanel1b.Controls.Add(this.darkModeCheckBox);
             this.flowLayoutPanel1b.Controls.Add(this.searchOnResumeCheckBox);
-            this.flowLayoutPanel1b.Controls.Add(this.downloadIcons);
             this.flowLayoutPanel1b.Controls.Add(this.advSettingsButton);
             this.flowLayoutPanel1b.Controls.Add(this.resetSettingsButton);
             this.flowLayoutPanel1b.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1509,7 +1157,7 @@ namespace CapsLockIndicatorV3
             // 
             this.tutorialToolTip.IsBalloon = true;
             this.tutorialToolTip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
-            this.tutorialToolTip.ToolTipTitle = "CapsLock Indicator";
+            this.tutorialToolTip.ToolTipTitle = "HDRIndicator";
             // 
             // tutorialTimer
             // 
@@ -1527,19 +1175,13 @@ namespace CapsLockIndicatorV3
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.KeyPreview = true;
             this.MaximizeBox = false;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "CapsLock Indicator";
+            this.Text = "HDRIndicator";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.Load += new System.EventHandler(this.MainFormLoad);
-            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MainForm_KeyDown);
             this.generalIconContextMenuStrip.ResumeLayout(false);
-            this.iconsGroup.ResumeLayout(false);
-            this.iconsGroup.PerformLayout();
-            this.indicatorGroup.ResumeLayout(false);
-            this.indicatorGroup.PerformLayout();
             this.aboutPanel.ResumeLayout(false);
             this.aboutPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).EndInit();
@@ -1588,20 +1230,6 @@ namespace CapsLockIndicatorV3
 		}
 
         private System.ComponentModel.IContainer components = null;
-        private System.Windows.Forms.Timer updateTimer;
-        private System.Windows.Forms.NotifyIcon numLockIcon;
-        private System.Windows.Forms.NotifyIcon capsLockIcon;
-        private System.Windows.Forms.NotifyIcon scrollLockIcon;
-        private System.Windows.Forms.GroupBox iconsGroup;
-        private BetterCheckBox enableScrollIcon;
-        private BetterCheckBox enableCapsIcon;
-        private BetterCheckBox enableNumIcon;
-        private System.Windows.Forms.GroupBox indicatorGroup;
-        private BetterCheckBox enableScrollInd;
-        private BetterCheckBox enableCapsInd;
-        private BetterCheckBox enableNumInd;
-        private BetterCheckBox showNoIcons;
-        private BetterCheckBox showNoNotification;
         private System.Windows.Forms.Panel aboutPanel;
         private System.Windows.Forms.Label aboutText;
         private System.Windows.Forms.PictureBox aboutPanelTopBorder;
@@ -1666,11 +1294,9 @@ namespace CapsLockIndicatorV3
         private System.Windows.Forms.GroupBox opacityGroup;
         private System.Windows.Forms.Label opacityLabel;
         private System.Windows.Forms.TrackBar opacitySlider;
-        private BetterCheckBox onlyShowWhenActiveCheckBox;
         private System.Windows.Forms.GroupBox borderGroup;
         private System.Windows.Forms.Label bdSizeLabel;
         private System.Windows.Forms.TrackBar bdSizeSlider;
-        private LnkLabel downloadIcons;
         private BetterTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
@@ -1687,15 +1313,5 @@ namespace CapsLockIndicatorV3
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
         private System.Windows.Forms.Button resetSettingsButton;
-        private System.Windows.Forms.Label persistentHeadingLabel;
-        private System.Windows.Forms.Label persistentNumLabel;
-        private System.Windows.Forms.Label persistentCapsLabel;
-        private System.Windows.Forms.Label persistentScrollLabel;
-        private BetterCheckBox cbPersistentNumOff;
-        private BetterCheckBox cbPersistentNumOn;
-        private BetterCheckBox cbPersistentCapsOff;
-        private BetterCheckBox cbPersistentCapsOn;
-        private BetterCheckBox cbPersistentScrollOff;
-        private BetterCheckBox cbPersistentScrollOn;
     }
 }

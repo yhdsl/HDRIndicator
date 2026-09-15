@@ -7,11 +7,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle ("CapsLock Indicator")]
-[assembly: AssemblyDescription("A small utility that indicates the state of the num lock, caps lock and scroll lock key.")]
+[assembly: AssemblyTitle ("HDRIndicator")]
+[assembly: AssemblyDescription("A small utility that indicates whether Windows HDR is enabled.")]
 [assembly: AssemblyConfiguration ("")]
 [assembly: AssemblyCompany ("Jonas Kohl")]
-[assembly: AssemblyProduct ("CapsLock Indicator")]
+[assembly: AssemblyProduct ("HDRIndicator")]
 [assembly: AssemblyCopyright("© 2017-2022 Jonas Kohl / All rights reserved")]
 [assembly: AssemblyTrademark ("")]
 [assembly: AssemblyCulture ("")]

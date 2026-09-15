@@ -134,7 +134,7 @@
     <comment>Window text for Advanced Settings</comment>
   </data>
   <data name="advancedSettingsWarning" xml:space="preserve">
-    <value>Changing advanced settings may cause unexpected behaviour and may lead to an unstable state of CapsLock Indicator. Please restart CapsLock Indicator after changing settings. Only change settings if you know what you are doing! Use this editor at your own risk!</value>
+    <value>Changing advanced settings may cause unexpected behaviour and may lead to an unstable state of HDRIndicator. Please restart HDRIndicator after changing settings. Only change settings if you know what you are doing! Use this editor at your own risk!</value>
     <comment>Warning text for Advanced Settings</comment>
   </data>
   <data name="autoCheckForUpdates" xml:space="preserve">
@@ -164,34 +164,6 @@
   <data name="cancel" xml:space="preserve">
     <value>C&amp;ancel</value>
     <comment>Generic label for Cancel button</comment>
-  </data>
-  <data name="capsLock" xml:space="preserve">
-    <value>Caps lock</value>
-    <comment>The name of the caps lock key</comment>
-  </data>
-  <data name="cbPersistentCapsOff" xml:space="preserve">
-    <value>Off</value>
-    <comment>Label for caps lock off checkbox in persistent overlay section</comment>
-  </data>
-  <data name="cbPersistentCapsOn" xml:space="preserve">
-    <value>On</value>
-    <comment>Label for caps lock on checkbox in persistent overlay section</comment>
-  </data>
-  <data name="cbPersistentNumOff" xml:space="preserve">
-    <value>Off</value>
-    <comment>Label for num lock off checkbox in persistent overlay section</comment>
-  </data>
-  <data name="cbPersistentNumOn" xml:space="preserve">
-    <value>On</value>
-    <comment>Label for num lock on checkbox in persistent overlay section</comment>
-  </data>
-  <data name="cbPersistentScrollOff" xml:space="preserve">
-    <value>Off</value>
-    <comment>Label for scroll lock off checkbox in persistent overlay section</comment>
-  </data>
-  <data name="cbPersistentScrollOn" xml:space="preserve">
-    <value>On</value>
-    <comment>Label for scroll lock on checkbox in persistent overlay section</comment>
   </data>
   <data name="checkForUpdates" xml:space="preserve">
     <value>Check for &amp;updates</value>
@@ -233,21 +205,9 @@
     <value>Display time</value>
     <comment>The title for the "Display time" group box</comment>
   </data>
-  <data name="downloadIcons" xml:space="preserve">
-    <value>Download icon packs</value>
-    <comment>Hyperlink for accessing the icon pack browser</comment>
-  </data>
   <data name="downloadManuallyButton" xml:space="preserve">
     <value>Download &amp;manually</value>
     <comment>The caption for the "Download manually" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
-  </data>
-  <data name="downloadMoreTranslations" xml:space="preserve">
-    <value>Download more translations...</value>
-    <comment>The last dropdown item in the locale dropdown.</comment>
-  </data>
-  <data name="downloadTranslationsTitle" xml:space="preserve">
-    <value>Download translations</value>
-    <comment>Window title for the download translations dialog</comment>
   </data>
   <data name="exitApplication" xml:space="preserve">
     <value>&amp;Exit Application</value>
@@ -257,12 +217,8 @@
     <value>Exiting the application means the icons and notifications are no longer displayed. Exit anyway?</value>
     <comment>The message to display on application exit</comment>
   </data>
-  <data name="failedToDownloadTranslationToolTip" xml:space="preserve">
-    <value>Failed to download translation</value>
-    <comment>Tooltip for failed translation download</comment>
-  </data>
   <data name="firstRunAllowUpdateCheck" xml:space="preserve">
-    <value>Allow CapsLock Indicator to periodically check for updates online (can be changed later)</value>
+    <value>Allow HDRIndicator to periodically check for updates online (can be changed later)</value>
     <comment>Label of the checkbox that determines whether or not CLI should search for updates</comment>
   </data>
   <data name="firstRunColorSchemeDark" xml:space="preserve">
@@ -290,11 +246,11 @@
     <comment>Button that exists the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
   </data>
   <data name="firstRunHeading" xml:space="preserve">
-    <value>Welcome to CapsLock Indicator</value>
+    <value>Welcome to HDRIndicator</value>
     <comment>The heading of the first-run dialog</comment>
   </data>
   <data name="firstRunMessage" xml:space="preserve">
-    <value>Thank you for choosing CapsLock Indicator! This program is open-source and free, always has been, always will be! Are you interested in contributing to CapsLock Indicator yourself? Visit the link below for more information! Also, please take a moment to review the settings below!</value>
+    <value>Thank you for choosing HDRIndicator! This program is open-source and free, always has been, always will be! Are you interested in contributing to HDRIndicator yourself? Visit the link below for more information! Also, please take a moment to review the settings below!</value>
     <comment>The message of the first-run dialog</comment>
   </data>
   <data name="firstRunPrivacyInfoLinkLabel" xml:space="preserve">
@@ -318,7 +274,7 @@
     <comment>The caption for the "Text colour deactivated" button.</comment>
   </data>
   <data name="generalIconBalloonText" xml:space="preserve">
-    <value>You can show CapsLock Indicator again by double clicking on this icon.</value>
+    <value>You can show HDRIndicator again by double clicking on this icon.</value>
     <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
   </data>
   <data name="headerWarning" xml:space="preserve">
@@ -333,57 +289,9 @@
     <value>&amp;Hide window</value>
     <comment>The caption for the button that hides the window. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
   </data>
-  <data name="iconPackDownloadingMetadata" xml:space="preserve">
-    <value>Downloading metadata...</value>
-    <comment>Shown when downloading metadata for icon pack</comment>
-  </data>
-  <data name="iconPackDownloadingPack" xml:space="preserve">
-    <value>Downloading pack...</value>
-    <comment>Shown when downloading an icon pack</comment>
-  </data>
-  <data name="iconPackPrompt" xml:space="preserve">
-    <value>Do you want to install the icon pack “{name}” (Version {version}) by {authorName}?</value>
-    <comment>Prompt shown when installing an icon pack</comment>
-  </data>
-  <data name="iconPackResetPrompt" xml:space="preserve">
-    <value>Do you want to reset the icons to the default ones?</value>
-    <comment>Shown when asked to reset the icons</comment>
-  </data>
-  <data name="iconPackResetSuccess" xml:space="preserve">
-    <value>Icons were reset to default!</value>
-    <comment>Shown after icons were reset</comment>
-  </data>
-  <data name="iconPackSuccess" xml:space="preserve">
-    <value>Successfully installed icon pack “{name}” (Version {version})!</value>
-    <comment>Shown after an icon pack was installed successfully</comment>
-  </data>
-  <data name="keyChanged" xml:space="preserve">
-    <value>{0} changed</value>
-    <comment>Used for the check boxes in the "Show notification when..." group box. "{0}" will be replaced with the key name</comment>
-  </data>
-  <data name="keyIsOff" xml:space="preserve">
-    <value>{0} is off</value>
-    <comment>The text to display in the notification when a key is off. "{0}" will be replaced with the key name</comment>
-  </data>
-  <data name="keyIsOn" xml:space="preserve">
-    <value>{0} is on</value>
-    <comment>The text to display in the notification when a key is on. "{0}" will be replaced with the key name</comment>
-  </data>
   <data name="no" xml:space="preserve">
     <value>&amp;No</value>
     <comment>Generic label for No button</comment>
-  </data>
-  <data name="notificationSettings" xml:space="preserve">
-    <value>&amp;Notification settings</value>
-    <comment>The caption for the button that opens the notification settings. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
-  </data>
-  <data name="notificationSettingsTitle" xml:space="preserve">
-    <value>Notification Settings</value>
-    <comment>The caption of the notification settings window</comment>
-  </data>
-  <data name="numLock" xml:space="preserve">
-    <value>Num lock</value>
-    <comment>The name of the num lock key</comment>
   </data>
   <data name="ok" xml:space="preserve">
     <value>&amp;OK</value>
@@ -401,32 +309,12 @@
     <value>Permanently</value>
     <comment>Text to display instead of the time if indicator overlay display is set to permanently.</comment>
   </data>
-  <data name="persistentCapsLabel" xml:space="preserve">
-    <value>...Caps lock is</value>
-    <comment>Label for caps lock row in persistent overlay section</comment>
-  </data>
-  <data name="persistentHeadingLabel" xml:space="preserve">
-    <value>Show persistent overlay when...</value>
-    <comment>Heading for persistent overlay section</comment>
-  </data>
-  <data name="persistentNumLabel" xml:space="preserve">
-    <value>...Num lock is</value>
-    <comment>Label for num lock row in persistent overlay section</comment>
-  </data>
-  <data name="persistentScrollLabel" xml:space="preserve">
-    <value>...Scroll lock is</value>
-    <comment>Label for scroll lock row in persistent overlay section</comment>
-  </data>
-  <data name="reloadedIconsInfo" xml:space="preserve">
-    <value>Reloaded icons</value>
-    <comment>Shown in a notification when hot-reloading icons.</comment>
-  </data>
   <data name="resetSettings" xml:space="preserve">
     <value>Reset settings</value>
     <comment>Used for the "Reset settings" button</comment>
   </data>
   <data name="resetSettingsConfirmationText" xml:space="preserve">
-    <value>This will reset all settings to their default values and restart CapsLock Indicator. All customisation will be lost! This cannot be undone!
+    <value>This will reset all settings to their default values and restart HDRIndicator. All customisation will be lost! This cannot be undone!
 Do you want to reset all settings now?</value>
     <comment>Used for the confirmation prompt after clicking "Reset settings"</comment>
   </data>
@@ -438,10 +326,6 @@ Do you want to reset all settings now?</value>
     <value>&amp;Save &amp;&amp; close</value>
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
   </data>
-  <data name="scrollLock" xml:space="preserve">
-    <value>Scroll lock</value>
-    <comment>The name of the scroll lock key</comment>
-  </data>
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
     <value>Search for &amp;updates on resume</value>
     <comment>Label of options checkbox for update search after resume</comment>
@@ -449,26 +333,6 @@ Do you want to reset all settings now?</value>
   <data name="settingsChangedToolTip" xml:space="preserve">
     <value>The settings have moved! You will now find them in these tabs up here!</value>
     <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
-  </data>
-  <data name="showIconsFor" xml:space="preserve">
-    <value>Show icons for...</value>
-    <comment>The title for the "Show icons for..." group box</comment>
-  </data>
-  <data name="showNoIcons" xml:space="preserve">
-    <value>Show no icons</value>
-    <comment>The label for the check box that enables or disables all icons</comment>
-  </data>
-  <data name="showNoNotification" xml:space="preserve">
-    <value>Show no notification</value>
-    <comment>The label for the check box that enables or disables all notifications</comment>
-  </data>
-  <data name="showNotificationWhen" xml:space="preserve">
-    <value>Show notification when...</value>
-    <comment>The title for the "Show notification when..." group box</comment>
-  </data>
-  <data name="showOverlayOnlyWhenActive" xml:space="preserve">
-    <value>Always show overlay when active</value>
-    <comment>The label for the check box that indicates whether overlay should only be shown when active</comment>
   </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>Start on logon</value>
@@ -487,24 +351,20 @@ Do you want to reset all settings now?</value>
     <comment>Tab header for advanced settings</comment>
   </data>
   <data name="unsupportedCLI" xml:space="preserve">
-    <value>This version of CapsLock Indicator (Version {version}) is not supported. Please update to the latest version!</value>
+    <value>This version of HDRIndicator (Version {version}) is not supported. Please update to the latest version!</value>
     <comment>Banner text when CLI version is unsupported</comment>
   </data>
   <data name="unsupportedWin" xml:space="preserve">
-    <value>You are using {os} which is no longer supported by Microsoft. CapsLock Indicator will drop support for this OS in the future! Please upgrade to a modern version of Windows!</value>
+    <value>You are using {os} which is no longer supported by Microsoft. HDRIndicator will drop support for this OS in the future! Please upgrade to a modern version of Windows!</value>
     <comment>Banner text when Windows version is unsupported</comment>
   </data>
   <data name="updateAvailable" xml:space="preserve">
-    <value>CapsLock Indicator Update available!</value>
+    <value>HDRIndicator Update available!</value>
     <comment>The title for the update window.</comment>
   </data>
   <data name="updateInfoFormat" xml:space="preserve">
     <value>Version {0}, released {1}</value>
     <comment>Displayed in the "Update Available" dialog. {0} is the version, {1} is the release date and time.</comment>
-  </data>
-  <data name="updateLocaleMessageBox" xml:space="preserve">
-    <value>Some of the currently installed translations seem to be outdated. Do you want to update them now?</value>
-    <comment>Message box when old translations are found</comment>
   </data>
   <data name="updateNow" xml:space="preserve">
     <value>&amp;Update now</value>

@@ -39,21 +39,6 @@ namespace CapsLockIndicatorV3
             catch { }
         }
 
-        [Flags]
-        enum KeyType
-        {
-            None = 0,
-            NumLock = 1,
-            CapsLock = 2,
-            ScrollLock = 4
-        }
-
-        enum DisplayType
-        {
-            Icon,
-            Notification
-        }
-
         public static bool keepFirstRunDialogOpen = true;
 
         public static MainForm MainForm { get; private set; }
@@ -64,7 +49,6 @@ namespace CapsLockIndicatorV3
         private static void Main(string[] args)
         {
             CleanupPreviousVersion();
-            ApplyLocaleUpdates();
 
             SettingsManager.Load();
 
@@ -119,34 +103,6 @@ namespace CapsLockIndicatorV3
             {
                 Application.EnableVisualStyles();
                 MessageBox.Show("An instance is already open!");
-            }
-        }
-
-        private static void ApplyLocaleUpdates()
-        {
-            var currExe = Assembly.GetExecutingAssembly().Location;
-            var currDir = Path.GetDirectoryName(currExe);
-
-            var updateDir = Path.Combine(currDir, LanguageDownloadProgressForm.DLL_UPDATE_DIR);
-
-            if (Directory.Exists(updateDir))
-            {
-                var dlls = Directory.GetFiles(updateDir, "*.dll");
-
-                foreach (var dll in dlls)
-                {
-                    var targetDir = Path.Combine(currDir, Path.GetFileNameWithoutExtension(dll));
-                    var targetFile = Path.Combine(targetDir, LanguageDownloadProgressForm.DLL_NAME);
-
-                    Directory.CreateDirectory(targetDir);
-
-                    if (File.Exists(targetFile))
-                        File.Delete(targetFile);
-
-                    File.Move(dll, targetFile);
-                }
-
-                Directory.Delete(updateDir, true);
             }
         }
 

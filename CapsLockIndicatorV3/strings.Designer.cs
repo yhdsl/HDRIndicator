@@ -97,7 +97,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Changing advanced settings may cause unexpected behaviour and may lead to an unstable state of CapsLock Indicator. Please restart CapsLock Indicator after changing settings. Only change settings if you know what you are doing! Use this editor at your own risk! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Changing advanced settings may cause unexpected behaviour and may lead to an unstable state of HDRIndicator. Please restart HDRIndicator after changing settings. Only change settings if you know what you are doing! Use this editor at your own risk! ähnelt.
         /// </summary>
         internal static string advancedSettingsWarning {
             get {
@@ -165,69 +165,6 @@ namespace CapsLockIndicatorV3 {
         internal static string cancel {
             get {
                 return ResourceManager.GetString("cancel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Caps lock ähnelt.
-        /// </summary>
-        internal static string capsLock {
-            get {
-                return ResourceManager.GetString("capsLock", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Off ähnelt.
-        /// </summary>
-        internal static string cbPersistentCapsOff {
-            get {
-                return ResourceManager.GetString("cbPersistentCapsOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die On ähnelt.
-        /// </summary>
-        internal static string cbPersistentCapsOn {
-            get {
-                return ResourceManager.GetString("cbPersistentCapsOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Off ähnelt.
-        /// </summary>
-        internal static string cbPersistentNumOff {
-            get {
-                return ResourceManager.GetString("cbPersistentNumOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die On ähnelt.
-        /// </summary>
-        internal static string cbPersistentNumOn {
-            get {
-                return ResourceManager.GetString("cbPersistentNumOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Off ähnelt.
-        /// </summary>
-        internal static string cbPersistentScrollOff {
-            get {
-                return ResourceManager.GetString("cbPersistentScrollOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die On ähnelt.
-        /// </summary>
-        internal static string cbPersistentScrollOn {
-            get {
-                return ResourceManager.GetString("cbPersistentScrollOn", resourceCulture);
             }
         }
         
@@ -322,38 +259,11 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Download icon packs ähnelt.
-        /// </summary>
-        internal static string downloadIcons {
-            get {
-                return ResourceManager.GetString("downloadIcons", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Download &amp;manually ähnelt.
         /// </summary>
         internal static string downloadManuallyButton {
             get {
                 return ResourceManager.GetString("downloadManuallyButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Download more translations... ähnelt.
-        /// </summary>
-        internal static string downloadMoreTranslations {
-            get {
-                return ResourceManager.GetString("downloadMoreTranslations", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Download translations ähnelt.
-        /// </summary>
-        internal static string downloadTranslationsTitle {
-            get {
-                return ResourceManager.GetString("downloadTranslationsTitle", resourceCulture);
             }
         }
         
@@ -385,7 +295,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Allow CapsLock Indicator to periodically check for updates online (can be changed later) ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Allow HDRIndicator to periodically check for updates online (can be changed later) ähnelt.
         /// </summary>
         internal static string firstRunAllowUpdateCheck {
             get {
@@ -448,7 +358,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Welcome to CapsLock Indicator ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Welcome to HDRIndicator ähnelt.
         /// </summary>
         internal static string firstRunHeading {
             get {
@@ -457,7 +367,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Thank you for choosing CapsLock Indicator! This program is open-source and free, always has been, always will be! Are you interested in contributing to CapsLock Indicator yourself? Visit the link below for more information! Also, please take a moment to review the settings below! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Thank you for choosing HDRIndicator! This program is open-source and free, always has been, always will be! Are you interested in contributing to HDRIndicator yourself? Visit the link below for more information! Also, please take a moment to review the settings below! ähnelt.
         /// </summary>
         internal static string firstRunMessage {
             get {
@@ -511,7 +421,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die You can show CapsLock Indicator again by double clicking on this icon. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die You can show HDRIndicator again by double clicking on this icon. ähnelt.
         /// </summary>
         internal static string generalIconBalloonText {
             get {
@@ -547,119 +457,11 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Downloading metadata... ähnelt.
-        /// </summary>
-        internal static string iconPackDownloadingMetadata {
-            get {
-                return ResourceManager.GetString("iconPackDownloadingMetadata", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Downloading pack... ähnelt.
-        /// </summary>
-        internal static string iconPackDownloadingPack {
-            get {
-                return ResourceManager.GetString("iconPackDownloadingPack", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Do you want to install the icon pack “{name}” (Version {version}) by {authorName}? ähnelt.
-        /// </summary>
-        internal static string iconPackPrompt {
-            get {
-                return ResourceManager.GetString("iconPackPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Do you want to reset the icons to the default ones? ähnelt.
-        /// </summary>
-        internal static string iconPackResetPrompt {
-            get {
-                return ResourceManager.GetString("iconPackResetPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Icons were reset to default! ähnelt.
-        /// </summary>
-        internal static string iconPackResetSuccess {
-            get {
-                return ResourceManager.GetString("iconPackResetSuccess", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Successfully installed icon pack “{name}” (Version {version})! ähnelt.
-        /// </summary>
-        internal static string iconPackSuccess {
-            get {
-                return ResourceManager.GetString("iconPackSuccess", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} changed ähnelt.
-        /// </summary>
-        internal static string keyChanged {
-            get {
-                return ResourceManager.GetString("keyChanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} is off ähnelt.
-        /// </summary>
-        internal static string keyIsOff {
-            get {
-                return ResourceManager.GetString("keyIsOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} is on ähnelt.
-        /// </summary>
-        internal static string keyIsOn {
-            get {
-                return ResourceManager.GetString("keyIsOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die &amp;No ähnelt.
         /// </summary>
         internal static string no {
             get {
                 return ResourceManager.GetString("no", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Notification settings ähnelt.
-        /// </summary>
-        internal static string notificationSettings {
-            get {
-                return ResourceManager.GetString("notificationSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Notification Settings ähnelt.
-        /// </summary>
-        internal static string notificationSettingsTitle {
-            get {
-                return ResourceManager.GetString("notificationSettingsTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Num lock ähnelt.
-        /// </summary>
-        internal static string numLock {
-            get {
-                return ResourceManager.GetString("numLock", resourceCulture);
             }
         }
         
@@ -700,51 +502,6 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ...Caps lock is ähnelt.
-        /// </summary>
-        internal static string persistentCapsLabel {
-            get {
-                return ResourceManager.GetString("persistentCapsLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Show persistent overlay when... ähnelt.
-        /// </summary>
-        internal static string persistentHeadingLabel {
-            get {
-                return ResourceManager.GetString("persistentHeadingLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ...Num lock is ähnelt.
-        /// </summary>
-        internal static string persistentNumLabel {
-            get {
-                return ResourceManager.GetString("persistentNumLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ...Scroll lock is ähnelt.
-        /// </summary>
-        internal static string persistentScrollLabel {
-            get {
-                return ResourceManager.GetString("persistentScrollLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Reloaded icons ähnelt.
-        /// </summary>
-        internal static string reloadedIconsInfo {
-            get {
-                return ResourceManager.GetString("reloadedIconsInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Reset settings ähnelt.
         /// </summary>
         internal static string resetSettings {
@@ -754,7 +511,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This will reset all settings to their default values and restart CapsLock Indicator. All customisation will be lost! This cannot be undone!
+        ///   Sucht eine lokalisierte Zeichenfolge, die This will reset all settings to their default values and restart HDRIndicator. All customisation will be lost! This cannot be undone!
         ///Do you want to reset all settings now? ähnelt.
         /// </summary>
         internal static string resetSettingsConfirmationText {
@@ -782,15 +539,6 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Scroll lock ähnelt.
-        /// </summary>
-        internal static string scrollLock {
-            get {
-                return ResourceManager.GetString("scrollLock", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Search for &amp;updates on resume ähnelt.
         /// </summary>
         internal static string searchForUpdatesOnResumeOption {
@@ -805,51 +553,6 @@ namespace CapsLockIndicatorV3 {
         internal static string settingsChangedToolTip {
             get {
                 return ResourceManager.GetString("settingsChangedToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Show icons for... ähnelt.
-        /// </summary>
-        internal static string showIconsFor {
-            get {
-                return ResourceManager.GetString("showIconsFor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Show no icons ähnelt.
-        /// </summary>
-        internal static string showNoIcons {
-            get {
-                return ResourceManager.GetString("showNoIcons", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Show no notification ähnelt.
-        /// </summary>
-        internal static string showNoNotification {
-            get {
-                return ResourceManager.GetString("showNoNotification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Show notification when... ähnelt.
-        /// </summary>
-        internal static string showNotificationWhen {
-            get {
-                return ResourceManager.GetString("showNotificationWhen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Always show overlay when active ähnelt.
-        /// </summary>
-        internal static string showOverlayOnlyWhenActive {
-            get {
-                return ResourceManager.GetString("showOverlayOnlyWhenActive", resourceCulture);
             }
         }
         
@@ -890,7 +593,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This version of CapsLock Indicator (Version {version}) is not supported. Please update to the latest version! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die This version of HDRIndicator (Version {version}) is not supported. Please update to the latest version! ähnelt.
         /// </summary>
         internal static string unsupportedCLI {
             get {
@@ -899,7 +602,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die You are using {os} which is no longer supported by Microsoft. CapsLock Indicator will drop support for this OS in the future! Please upgrade to a modern version of Windows! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die You are using {os} which is no longer supported by Microsoft. HDRIndicator will drop support for this OS in the future! Please upgrade to a modern version of Windows! ähnelt.
         /// </summary>
         internal static string unsupportedWin {
             get {
@@ -908,7 +611,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die CapsLock Indicator Update available! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator Update available! ähnelt.
         /// </summary>
         internal static string updateAvailable {
             get {
@@ -922,15 +625,6 @@ namespace CapsLockIndicatorV3 {
         internal static string updateInfoFormat {
             get {
                 return ResourceManager.GetString("updateInfoFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Some of the currently installed translations seem to be outdated. Do you want to update them now? ähnelt.
-        /// </summary>
-        internal static string updateLocaleMessageBox {
-            get {
-                return ResourceManager.GetString("updateLocaleMessageBox", resourceCulture);
             }
         }
         

@@ -7,7 +7,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <OutputType>WinExe</OutputType>
     <RootNamespace>CapsLockIndicatorV3</RootNamespace>
-    <AssemblyName>CapsLockIndicatorV3</AssemblyName>
+    <AssemblyName>HDRIndicator</AssemblyName>
     <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <TargetFrameworkProfile />
@@ -83,7 +83,6 @@
     <Compile Include="AdvancedSettings.Designer.cs">
       <DependentUpon>AdvancedSettings.cs</DependentUpon>
     </Compile>
-    <Compile Include="AssertionFailedException.cs" />
     <Compile Include="BetterCheckBox.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -109,7 +108,6 @@
     <Compile Include="DarkModeListView.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="DllInfo.cs" />
     <Compile Include="DownloadDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,13 +130,6 @@
       <DependentUpon>HelpWindow.cs</DependentUpon>
     </Compile>
     <Compile Include="IconExtractor.cs" />
-    <Compile Include="IconGalleryObjectForScripting.cs" />
-    <Compile Include="IconPackBrowser.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="IconPackBrowser.Designer.cs">
-      <DependentUpon>IconPackBrowser.cs</DependentUpon>
-    </Compile>
     <Compile Include="IndicatorDisplayPosition.cs" />
     <Compile Include="IndicatorOverlay.cs">
       <SubType>Form</SubType>
@@ -147,19 +138,6 @@
       <DependentUpon>IndicatorOverlay.cs</DependentUpon>
     </Compile>
     <Compile Include="IndicatorTrigger.cs" />
-    <Compile Include="KeyHelper.cs" />
-    <Compile Include="LanguageDownloadProgressForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="LanguageDownloadProgressForm.Designer.cs">
-      <DependentUpon>LanguageDownloadProgressForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="LanguageProgressRow.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="LanguageProgressRow.Designer.cs">
-      <DependentUpon>LanguageProgressRow.cs</DependentUpon>
-    </Compile>
     <Compile Include="LnComboBox.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -192,13 +170,6 @@
       <DependentUpon>PaddingInputDialog.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
-    <Compile Include="ProgressDialog.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ProgressDialog.Designer.cs">
-      <DependentUpon>ProgressDialog.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ProgressInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QueryBuilder.cs" />
     <Compile Include="resources.Designer.cs">
@@ -212,75 +183,15 @@
     <Compile Include="Settings.cs" />
     <Compile Include="SettingsManager.cs" />
     <Compile Include="StringFormatter.cs" />
-    <Compile Include="strings.cs.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.cs.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.de.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.de.resx</DependentUpon>
-    </Compile>
     <Compile Include="strings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>strings.resx</DependentUpon>
     </Compile>
-    <Compile Include="strings.es.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.es.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.fr.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.fr.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.it.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.it.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.ko.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.ko.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.nl.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.nl.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.pt-BR.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.pt-BR.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.pt-PT.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.pt-PT.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.ru.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.ru.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.tr-TR.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.tr-TR.resx</DependentUpon>
-    </Compile>
     <Compile Include="strings.zh-CN.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>strings.zh-CN.resx</DependentUpon>
-    </Compile>
-    <Compile Include="strings.zh-TW.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>strings.zh-TW.resx</DependentUpon>
     </Compile>
     <Compile Include="SysIcons.cs" />
     <Compile Include="TextInputDialog.cs">
@@ -324,17 +235,8 @@
     <EmbeddedResource Include="HelpWindow.resx">
       <DependentUpon>HelpWindow.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="IconPackBrowser.resx">
-      <DependentUpon>IconPackBrowser.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="IndicatorOverlay.resx">
       <DependentUpon>IndicatorOverlay.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="LanguageDownloadProgressForm.resx">
-      <DependentUpon>LanguageDownloadProgressForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="LanguageProgressRow.resx">
-      <DependentUpon>LanguageProgressRow.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -345,72 +247,18 @@
     <EmbeddedResource Include="PaddingInputDialog.resx">
       <DependentUpon>PaddingInputDialog.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ProgressDialog.resx">
-      <DependentUpon>ProgressDialog.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="strings.ar.resx" />
-    <EmbeddedResource Include="strings.cs.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.cs.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.de.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.de.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.es.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.es.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.fr.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.fr.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.it.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.it.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Include="strings.ja.resx" />
-    <EmbeddedResource Include="strings.ko.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.ko.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.nl.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.nl.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.pl.resx" />
-    <EmbeddedResource Include="strings.pt-BR.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.pt-BR.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.pt-PT.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.pt-PT.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Include="strings.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="strings.ru.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.ru.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.tr-TR.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.tr-TR.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Include="strings.zh-CN.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>strings.zh-CN.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="strings.zh-Hant-TW.resx" />
-    <EmbeddedResource Include="strings.zh-TW.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>strings.zh-TW.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="TextInputDialog.resx">
       <DependentUpon>TextInputDialog.cs</DependentUpon>
@@ -438,16 +286,9 @@
     <None Include="Resources\MainWindow.Icon.ico" />
     <None Include="Resources\generalIcon.Icon.ico" />
     <None Include="Resources\settings_w.ico" />
-    <None Include="Resources\CLIv3_Icon_Dark.ico" />
     <None Include="Resources\generalIcon_dark.Icon.ico" />
     <None Include="Resources\logo_dark.Image.png" />
     <None Include="Resources\defaultSettings.txt" />
-    <None Include="Resources\CLIv3_Scroll_On.ico" />
-    <None Include="Resources\CLIv3_Scroll_Off.ico" />
-    <None Include="Resources\CLIv3_Num_On.ico" />
-    <None Include="Resources\CLIv3_Num_Off.ico" />
-    <None Include="Resources\CLIv3_Caps_On.ico" />
-    <None Include="Resources\CLIv3_Caps_Off.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

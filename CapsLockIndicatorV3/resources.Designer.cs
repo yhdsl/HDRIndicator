@@ -72,26 +72,6 @@ namespace CapsLockIndicatorV3 {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
-        internal static System.Drawing.Icon CLIv3_Caps_Off {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Caps_Off", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Caps_On {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Caps_On", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
         internal static System.Drawing.Icon CLIv3_Icon {
             get {
                 object obj = ResourceManager.GetObject("CLIv3_Icon", resourceCulture);
@@ -100,78 +80,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Icon_Dark {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Icon_Dark", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Num_Off {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Num_Off", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Num_On {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Num_On", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Scroll_Off {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Scroll_Off", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
-        /// </summary>
-        internal static System.Drawing.Icon CLIv3_Scroll_On {
-            get {
-                object obj = ResourceManager.GetObject("CLIv3_Scroll_On", resourceCulture);
-                return ((System.Drawing.Icon)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to b:numIco=True
-        ///b:capsIco=True
-        ///b:scrollIco=True
-        ///b:numInd=True
-        ///b:capsInd=True
-        ///b:scrollInd=True
-        ///b:noIco=False
-        ///b:noInd=False
-        ///b:darkMode=False
-        ///b:hideOnStartup=False
-        ///b:checkForUpdates=True
-        ///b:upgradeRequired=True
-        ///b:alwaysShowWhenActive=False
-        ///b:firstRun=True
-        ///b:searchForUpdatesAfterResume=True
-        ///c:indBgColourActive=255;66;66;66
-        ///c:indFgColourActive=255;255;255;255
-        ///c:indBdColourActive=255;77;180;52
-        ///c:indBgColourInactive=255;66;66;66
-        ///c:indFgColourInactive=255;255;255;255
-        ///c:indBdColourInactive=255;180;52;77
-        ///f:indFont=Segoe [rest of string was truncated]&quot;;.
+        ///   Looks up the default HDRIndicator settings.
         /// </summary>
         internal static string defaultSettings {
             get {
@@ -240,18 +149,7 @@ namespace CapsLockIndicatorV3 {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to numIco							Show icon for num lock
-        ///capsIco							Show icon for caps lock
-        ///scrollIco						Show icon for scroll lock
-        ///numInd							Show notification for num lock
-        ///capsInd							Show notification for caps lock
-        ///scrollInd						Show notification for scroll lock
-        ///noIco							Don&apos;t show icons
-        ///noInd							Don&apos;t show notifications
-        ///darkMode						Enable dark color scheme
-        ///hideOnStartup					Hide CapsLock Indicator on startup
-        ///checkForUpdates					Automatically check for updates
-        ///upgradeRequired					Internal. :b:{Do not change! [rest of string was truncated]&quot;;.
+        ///   Looks up the advanced HDRIndicator setting descriptions.
         /// </summary>
         internal static string settingsDescriptions {
             get {

@@ -38,31 +38,15 @@ namespace CapsLockIndicatorV3
 
         public bool isHidden = false;
 
-        // Define variables used to load the icons from resources.resx
+        // Define variables used to load the application and HDR status icons.
         ResourceManager resources;
-
-        Icon CapsOff;
-        Icon CapsOn;
-
-        Icon NumOff;
-        Icon NumOn;
-
-        Icon ScrollOff;
-        Icon ScrollOn;
 
         Icon AppIcon;
         Icon SdrIcon;
         Icon HdrIcon;
 
-        // Store the key states of the previous timer tick
-        bool numState;
-        bool capsState;
-        bool scrollState;
-
         public bool askCancel = true;
         private bool shouldClose = false;
-
-        private int previousLocaleIndex = -1;
 
         const int UNSUPPORTED_REASON_CLI = 0;
         const int UNSUPPORTED_REASON_WIN = 1;
@@ -71,11 +55,6 @@ namespace CapsLockIndicatorV3
         readonly string oldVersion;
 
         private int unsupportedReason = -1;
-
-
-        private bool numIcoOnlyWhenActive;
-        private bool capsIcoOnlyWhenActive;
-        private bool scrollIcoOnlyWhenActive;
 
         public MainForm()
         {
@@ -94,23 +73,7 @@ namespace CapsLockIndicatorV3
             // Load the icons into variables
             ReloadIcons();
 
-            // Set the values
-            numState = KeyHelper.isNumlockActive;
-            capsState = KeyHelper.isCapslockActive;
-            scrollState = KeyHelper.isScrolllockActive;
-
             // Load settings
-            enableNumIcon.Checked = SettingsManager.Get<bool>("numIco");
-            enableCapsIcon.Checked = SettingsManager.Get<bool>("capsIco");
-            enableScrollIcon.Checked = SettingsManager.Get<bool>("scrollIco");
-
-            enableNumInd.Checked = SettingsManager.Get<bool>("numInd");
-            enableCapsInd.Checked = SettingsManager.Get<bool>("capsInd");
-            enableScrollInd.Checked = SettingsManager.Get<bool>("scrollInd");
-
-            showNoIcons.Checked = SettingsManager.Get<bool>("noIco");
-            showNoNotification.Checked = SettingsManager.Get<bool>("noInd");
-
             if (SettingsManager.Get<bool>("upgradeRequired"))
             {
                 SettingsManager.Set("upgradeRequired", false);
@@ -120,14 +83,7 @@ namespace CapsLockIndicatorV3
 
             SettingsManager.Set("versionNo", version);
 
-            iconsGroup.Enabled = !showNoIcons.Checked;
-            indicatorGroup.Enabled = !showNoNotification.Checked;
-
-            generalIcon.ContextMenu =
-                numLockIcon.ContextMenu =
-                capsLockIcon.ContextMenu =
-                scrollLockIcon.ContextMenu =
-                contextMenu1;
+            generalIcon.ContextMenu = contextMenu1;
 
             HandleCreated += (sender, e) =>
             {
@@ -136,7 +92,7 @@ namespace CapsLockIndicatorV3
             };
 
             // Check if application is in startup
-            startonlogonCheckBox.Checked = Registry.GetValue(@"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "CapsLock Indicator", null) != null;
+            startonlogonCheckBox.Checked = Registry.GetValue(@"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HDRIndicator", null) != null;
             hideOnStartupCheckBox.Checked = SettingsManager.Get<bool>("hideOnStartup");
             checkForUpdatedCheckBox.Checked = SettingsManager.Get<bool>("checkForUpdates");
 
@@ -196,8 +152,6 @@ namespace CapsLockIndicatorV3
 
             fontButton.Font = SettingsManager.GetOrDefault<Font>("indFont");
 
-            onlyShowWhenActiveCheckBox.Checked = SettingsManager.Get<bool>("alwaysShowWhenActive");
-
             darkModeCheckBox.Enabled = DarkModeProvider.SystemSupportsDarkMode;
 
             switch (SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition"))
@@ -249,9 +203,6 @@ namespace CapsLockIndicatorV3
             if (!SettingsManager.Get<bool>("hideOnStartup"))
                 Visible = true;
 
-            if (SettingsManager.Get<bool>("checkForUpdates"))
-                BeginCheckOldLanguageFiles();
-
             var warningIcon = SysIcons.GetSystemIconRaw(SysIcons.SHSTOCKICONID.SIID_SHIELD, SysIcons.IconSize.Small);
             SendMessage(resetSettingsButton.Handle, BM_SETIMAGE, 1, warningIcon);
 
@@ -261,144 +212,6 @@ namespace CapsLockIndicatorV3
 #if DEBUG && TEST_EOL
             Wc_DownloadStringCompleted(null, null);
 #endif
-            RefreshCachedSettings();
-
-            SettingsManager.SettingChanged += SettingsManager_SettingChanged;
-        }
-
-        private void SettingsManager_SettingChanged(object sender, string e)
-        {
-            RefreshCachedSettings();
-        }
-
-        private void RefreshCachedSettings()
-        {
-            numIcoOnlyWhenActive = SettingsManager.Get<bool>("numIcoOnlyWhenActive");
-            capsIcoOnlyWhenActive = SettingsManager.Get<bool>("capsIcoOnlyWhenActive");
-            scrollIcoOnlyWhenActive = SettingsManager.Get<bool>("scrollIcoOnlyWhenActive");
-        }
-
-        private void BeginCheckOldLanguageFiles()
-        {
-            Task.Run(async () =>
-            {
-                var oldLangs = await CheckOldLanguageFiles();
-
-                if (oldLangs.Length > 0 && MessageBox.Show(strings.updateLocaleMessageBox, "CapsLock Indicator", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    UpdateLanguageFiles(oldLangs);
-            });
-        }
-
-        private List<KeyValuePair<string, DllInfo>> GetLanguageFileVersions()
-        {
-            using (var cryptoProvider = new SHA1CryptoServiceProvider())
-            {
-                var l = new List<KeyValuePair<string, DllInfo>>();
-
-                CultureInfo[] culture = CultureInfo.GetCultures(CultureTypes.AllCultures);
-                string exeLocation = Path.GetDirectoryName(Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path));
-                var cis = culture.Where(cultureInfo => cultureInfo.Name.Length > 0 && Directory.Exists(Path.Combine(exeLocation, cultureInfo.Name)));
-
-                foreach (var ci in cis)
-                {
-                    var name = ci.Name;
-                    var path = Path.Combine(exeLocation, ci.Name, "CapsLockIndicatorV3.resources.dll");
-                    var inf = AssemblyName.GetAssemblyName(path);
-                    var ver = inf.Version;
-                    string sha1;
-                    using (var fs = File.OpenRead(path))
-                    using (var bs = new BufferedStream(fs))
-                        sha1 = ToLowerCaseHexString(cryptoProvider.ComputeHash(bs));
-
-                    l.Add(new KeyValuePair<string, DllInfo>(name, new DllInfo()
-                    {
-                        Filepath = path,
-                        SHA1 = sha1,
-                        Version = ver
-                    }));
-                }
-
-                return l;
-            }
-        }
-
-        void UpdateLanguageFiles(KeyValuePair<string, DllInfo>[] dlls)
-        {
-            //var sb = new StringBuilder();
-
-            //foreach (var kvp in dlls)
-            //    sb.AppendLine(kvp.Key + "\t" + kvp.Value);
-
-            //MessageBox.Show(sb.ToString());
-
-            BeginInvoke((MethodInvoker)delegate
-            {
-                var w = new LanguageDownloadProgressForm();
-                Native.SetNativeEnabled(this, false);
-                w.DownloadLangFiles(dlls);
-                w.FormClosed += (sender, e) =>
-                {
-                    //w.Close();
-                    w.Dispose();
-                    Native.SetNativeEnabled(this, true);
-                };
-            });
-        }
-
-        async private Task<KeyValuePair<string, DllInfo>[]> CheckOldLanguageFiles()
-        {
-            using (var wc = new WebClient())
-            {
-                wc.Headers.Add(HttpRequestHeader.UserAgent, VersionCheck.UserAgent);
-
-                var langInfoStr = await wc.DownloadStringTaskAsync(URLs.LangServiceUrl);
-
-                var langInfo = XDocument.Parse(langInfoStr).Root;
-                var remoteLangs = langInfo.Elements("lang").Select(t =>
-                {
-                    var name = t.Attribute("locale").Value;
-                    var version = t.Attribute("version").Value;
-                    var sha1 = t.Attribute("dllHashSHA1").Value;
-
-                    return new KeyValuePair<string, DllInfo>(name, new DllInfo()
-                    {
-                        Filepath = URLs.LangServiceUrl + "?download=" + name + "&as=dll",
-                        SHA1 = sha1,
-                        Version = new Version(version)
-                    });
-                }).ToDictionary(i => i.Key, i => i.Value);
-                var currentLangs = GetLanguageFileVersions().ToDictionary(i => i.Key, i => i.Value);
-
-                var oldLangs = new List<KeyValuePair<string, DllInfo>>();
-
-                foreach (var lang in currentLangs)
-                {
-                    if (!remoteLangs.ContainsKey(lang.Key))
-                        continue;
-
-                    var remoteLang = remoteLangs[lang.Key];
-
-                    var localVer = lang.Value.Version;
-                    var remoteVer = remoteLang.Version;
-
-#if DEBUG
-                    if (remoteVer != localVer)
-#else
-                    if (remoteVer > localVer)
-#endif
-                        oldLangs.Add(new KeyValuePair<string, DllInfo>(lang.Key, remoteLang));
-                }
-
-                return oldLangs.ToArray();
-            }
-        }
-
-        private string ToLowerCaseHexString(byte[] vs)
-        {
-            var sb = new StringBuilder();
-            foreach (var b in vs)
-                sb.Append(b.ToString("x2"));
-            return sb.ToString();
         }
 
         private void TabControl1_SelectedIndexChanged(object sender, EventArgs e)
@@ -589,19 +402,10 @@ namespace CapsLockIndicatorV3
             var dark = DarkModeProvider.IsDark;
 
             Native.UseImmersiveDarkModeColors(Handle, dark);
-            generalIcon.Icon = (Icon)resources.GetObject("generalIcon");
-            Icon = (Icon)resources.GetObject("CLIv3_Icon" + (dark ? "_Dark" : ""));
-
-            iconsGroup.ForeColor =
-            indicatorGroup.ForeColor =
-            enableNumInd.ForeColor =
-            enableCapsInd.ForeColor =
-            enableScrollInd.ForeColor =
-            enableNumIcon.ForeColor =
-            enableCapsIcon.ForeColor =
-            enableScrollIcon.ForeColor =
-            showNoIcons.ForeColor =
-            showNoNotification.ForeColor =
+            if (HdrIcon != null)
+                generalIcon.Icon = HdrIcon;
+            if (AppIcon != null)
+                Icon = AppIcon;
             startonlogonCheckBox.ForeColor =
             hideOnStartupCheckBox.ForeColor =
             displayTimeGroup.ForeColor =
@@ -620,58 +424,24 @@ namespace CapsLockIndicatorV3
             borderColourDeactivatedButton.ForeColor =
             borderGroup.ForeColor =
             bdSizeLabel.ForeColor =
-            onlyShowWhenActiveCheckBox.ForeColor =
             dark ? Color.White : SystemColors.WindowText;
 
-            enableNumInd.FlatStyle =
-            enableCapsInd.FlatStyle =
-            enableScrollInd.FlatStyle =
-            enableNumIcon.FlatStyle =
-            enableCapsIcon.FlatStyle =
-            enableScrollIcon.FlatStyle =
-            showNoIcons.FlatStyle =
-            showNoNotification.FlatStyle =
             startonlogonCheckBox.FlatStyle =
             hideOnStartupCheckBox.FlatStyle =
             checkForUpdatedCheckBox.FlatStyle =
             localeComboBox.FlatStyle =
-            onlyShowWhenActiveCheckBox.FlatStyle =
             darkModeCheckBox.FlatStyle =
             searchOnResumeCheckBox.FlatStyle =
-            cbPersistentNumOff.FlatStyle =
-            cbPersistentNumOn.FlatStyle =
-            cbPersistentCapsOff.FlatStyle =
-            cbPersistentCapsOn.FlatStyle =
-            cbPersistentScrollOff.FlatStyle =
-            cbPersistentScrollOn.FlatStyle =
             dark ? FlatStyle.Standard : FlatStyle.System;
 
-            enableNumInd.DarkMode =
-            enableCapsInd.DarkMode =
-            enableScrollInd.DarkMode =
-            enableNumIcon.DarkMode =
-            enableCapsIcon.DarkMode =
-            enableScrollIcon.DarkMode =
-            showNoIcons.DarkMode =
-            showNoNotification.DarkMode =
             startonlogonCheckBox.DarkMode =
             hideOnStartupCheckBox.DarkMode =
             checkForUpdatedCheckBox.DarkMode =
             mainToolTip.DarkMode =
             localeComboBox.DarkMode =
-            onlyShowWhenActiveCheckBox.DarkMode =
             darkModeCheckBox.DarkMode =
             searchOnResumeCheckBox.DarkMode =
-            cbPersistentNumOff.DarkMode =
-            cbPersistentNumOn.DarkMode =
-            cbPersistentCapsOff.DarkMode =
-            cbPersistentCapsOn.DarkMode =
-            cbPersistentScrollOff.DarkMode =
-            cbPersistentScrollOn.DarkMode =
             dark;
-
-            downloadIcons.LinkColor =
-            dark ? Color.White : SystemColors.HotTrack;
 
             BackColor = dark ? Color.FromArgb(255, 32, 32, 32) : SystemColors.Window;
             ForeColor = dark ? Color.White : SystemColors.WindowText;
@@ -692,12 +462,6 @@ namespace CapsLockIndicatorV3
             ControlScheduleSetDarkMode(checkForUpdatesButton, dark);
             ControlScheduleSetDarkMode(exitApplication, dark);
             ControlScheduleSetDarkMode(hideWindow, dark);
-            ControlScheduleSetDarkMode(enableNumInd, dark);
-            ControlScheduleSetDarkMode(enableCapsInd, dark);
-            ControlScheduleSetDarkMode(enableScrollInd, dark);
-            ControlScheduleSetDarkMode(enableNumIcon, dark);
-            ControlScheduleSetDarkMode(enableCapsIcon, dark);
-            ControlScheduleSetDarkMode(enableScrollIcon, dark);
             ControlScheduleSetDarkMode(localeComboBox, dark);
             ControlScheduleSetDarkMode(advSettingsButton, dark);
             ControlScheduleSetDarkMode(resetSettingsButton, dark);
@@ -738,17 +502,6 @@ namespace CapsLockIndicatorV3
 
             SetHdrStatusIcon(true);
 
-            CapsOff = File.Exists(Path.Combine(dir, "caps0.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "caps0.ico")) : (Icon)resources.GetObject("CLIv3_Caps_Off");
-            CapsOn = File.Exists(Path.Combine(dir, "caps1.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "caps1.ico")) : (Icon)resources.GetObject("CLIv3_Caps_On");
-
-            NumOff = File.Exists(Path.Combine(dir, "num0.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "num0.ico")) : (Icon)resources.GetObject("CLIv3_Num_Off");
-            NumOn = File.Exists(Path.Combine(dir, "num1.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "num1.ico")) : (Icon)resources.GetObject("CLIv3_Num_On");
-
-            ScrollOff = File.Exists(Path.Combine(dir, "scroll0.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "scroll0.ico")) : (Icon)resources.GetObject("CLIv3_Scroll_Off");
-            ScrollOn = File.Exists(Path.Combine(dir, "scroll1.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "scroll1.ico")) : (Icon)resources.GetObject("CLIv3_Scroll_On");
-
-            if (isUserInitiated)
-                ShowOverlayInfo(strings.reloadedIconsInfo);
         }
 
         public void SetHdrStatusIcon(bool hdrEnabled)
@@ -760,83 +513,17 @@ namespace CapsLockIndicatorV3
 
         private void AddCultures()
         {
-            int index = 1;
-            int selectIndex = 0;
-
             localeComboBox.Items.Clear();
+            localeComboBox.Items.Add(new DropDownLocale("__default", "English (United Kingdom)"));
+            localeComboBox.Items.Add(new DropDownLocale("zh-CN", "简体中文"));
+            localeComboBox.Items.Add(new DropDownLocale("ja", "日本語"));
 
-            localeComboBox.Items.Add(new DropDownLocale("en-GB", "English (United Kingdom)"));
-
-            var cultures = GetSupportedCulture();
-
-            foreach (CultureInfo c in cultures)
-            {
-                if (c.Name.Trim().Length < 1)
-                    continue;
-                else
-                {
-                    localeComboBox.Items.Add(new DropDownLocale(c.Name, c.NativeName));
-
-                    if (c.Name.Length > 2 ? c.Name == Thread.CurrentThread.CurrentUICulture.Name : c.TwoLetterISOLanguageName == Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName)
-                        selectIndex = index;
-                    // if (c.TwoLetterISOLanguageName == Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName)
-                    index++;
-                }
-            }
-
-            //if (SettingsManager.Get<int>("selectedUICulture") < 0)
-            //    localeComboBox.SelectedIndex = selectIndex;
-            //else if (SettingsManager.Get<int>("selectedUICulture") < localeComboBox.Items.Count)
-            //    localeComboBox.SelectedIndex = SettingsManager.Get<int>("selectedUICulture");
-            //else
-            //    localeComboBox.SelectedIndex = 0;
-
-            if (SettingsManager.Has("selectedUICulture"))
-            {
-                var legacySelectedUICulture = SettingsManager.Get<int>("selectedUICulture");
-                SettingsManager.Unset("selectedUICulture");
-                selectIndex = legacySelectedUICulture;
-            }
-
-            var cultureCodes = cultures.Select(c => c.Name.Length > 2 ? c.Name : c.TwoLetterISOLanguageName);
             var selLang = SettingsManager.Get<string>("selectedLanguage");
-
-            if (selLang == "")
-                localeComboBox.SelectedIndex = selectIndex;
-            else if (cultureCodes.Contains(selLang))
-                localeComboBox.SelectedIndex = cultureCodes.ToList().FindIndex(c => c == selLang);
-            else
-                localeComboBox.SelectedIndex = 0;
-
-            localeComboBox.Items.Add(new DropDownLocale("--ln", ""));
-            localeComboBox.Items.Add(new DropDownLocale("--check-for-updates", strings.checkForUpdates));
-            localeComboBox.Items.Add(new DropDownLocale("--get-more", strings.downloadMoreTranslations));
-        }
-
-        public IEnumerable<CultureInfo> GetSupportedCulture()
-        {
-            //Get all culture 
-            CultureInfo[] culture = CultureInfo.GetCultures(CultureTypes.AllCultures);
-
-            //Find the location where application installed.
-            string exeLocation = Path.GetDirectoryName(Uri.UnescapeDataString(new UriBuilder(Assembly.GetExecutingAssembly().CodeBase).Path));
-
-            //Return all culture for which satellite folder found with culture code.
-            return culture.Where(cultureInfo => Directory.Exists(Path.Combine(exeLocation, cultureInfo.Name)));
+            localeComboBox.SelectedIndex = selLang == "zh-CN" ? 1 : selLang == "ja" ? 2 : 0;
         }
 
         void ApplyLocales()
         {
-            iconsGroup.Text = strings.showIconsFor;
-            indicatorGroup.Text = strings.showNotificationWhen;
-            enableNumIcon.Text = strings.numLock;
-            enableCapsIcon.Text = strings.capsLock;
-            enableScrollIcon.Text = strings.scrollLock;
-            enableNumInd.Text = string.Format(strings.keyChanged, strings.numLock);
-            enableCapsInd.Text = string.Format(strings.keyChanged, strings.capsLock);
-            enableScrollInd.Text = string.Format(strings.keyChanged, strings.scrollLock);
-            showNoIcons.Text = strings.showNoIcons;
-            showNoNotification.Text = strings.showNoNotification;
             hideWindow.Text = strings.hideWindow;
             exitApplication.Text = strings.exitApplication;
             checkForUpdatesButton.Text = strings.checkForUpdates;
@@ -852,7 +539,7 @@ namespace CapsLockIndicatorV3
             opacityGroup.Text = strings.opacity;
             fontGroupBox.Text = strings.fontGroup;
             coloursGroup.Text = strings.coloursGroup;
-            fontButton.Text = string.Format(strings.keyIsOff, strings.capsLock);
+            fontButton.Text = "Aa";
             backgroundColourActivatedButton.Text = strings.backgroundColourActivatedButton;
             backgroundColourDeactivatedButton.Text = strings.backgroundColourDeactivatedButton;
             borderColourActivatedButton.Text = strings.borderColourActivatedButton;
@@ -860,9 +547,7 @@ namespace CapsLockIndicatorV3
             foregroundColourActivatedButton.Text = strings.foregroundColourActivatedButton;
             foregroundColourDeactivatedButton.Text = strings.foregroundColourDeactivatedButton;
             positionGroup.Text = strings.overlayPositionGroup;
-            onlyShowWhenActiveCheckBox.Text = strings.showOverlayOnlyWhenActive;
             borderGroup.Text = strings.borderThicknessGroup;
-            downloadIcons.Text = strings.downloadIcons;
             advSettingsButton.Text = strings.advancedSettings;
             resetSettingsButton.Text = strings.resetSettings;
             tabPage3.Text = strings.tabGeneral;
@@ -871,91 +556,17 @@ namespace CapsLockIndicatorV3
             darkModeCheckBox.Text = strings.darkModeOption;
             searchOnResumeCheckBox.Text = strings.searchForUpdatesOnResumeOption;
             mainToolTip.SetToolTip(dismissButton, strings.dismiss);
-            persistentHeadingLabel.Text = strings.persistentHeadingLabel;
-            persistentNumLabel.Text = strings.persistentNumLabel;
-            persistentCapsLabel.Text = strings.persistentCapsLabel;
-            persistentScrollLabel.Text = strings.persistentScrollLabel;
-            cbPersistentNumOff.Text = strings.cbPersistentNumOff;
-            cbPersistentNumOn.Text = strings.cbPersistentNumOn;
-            cbPersistentCapsOff.Text = strings.cbPersistentCapsOff;
-            cbPersistentCapsOn.Text = strings.cbPersistentCapsOn;
-            cbPersistentScrollOff.Text = strings.cbPersistentScrollOff;
-            cbPersistentScrollOn.Text = strings.cbPersistentScrollOn;
 
             tabControl1.UpdateItemSize();
 
             ApplyEOLStrings();
         }
 
-        // This timer ticks approx. 60 times a second (overkill?)
-        void UpdateTimerTick(object sender, EventArgs e)
-        {
-            var showNum = enableNumIcon.Checked && !showNoIcons.Checked && (!numIcoOnlyWhenActive || (numIcoOnlyWhenActive && KeyHelper.isNumlockActive));
-            var showCaps = enableCapsIcon.Checked && !showNoIcons.Checked && (!capsIcoOnlyWhenActive || (capsIcoOnlyWhenActive && KeyHelper.isCapslockActive));
-            var showScroll = enableScrollIcon.Checked && !showNoIcons.Checked && (!scrollIcoOnlyWhenActive || (scrollIcoOnlyWhenActive && KeyHelper.isScrolllockActive));
-
-            // Set the icons for the NotifyIcons depending on the key state
-            if (showNum)
-                numLockIcon.Icon = KeyHelper.isNumlockActive ? NumOn : NumOff;
-            else
-                numLockIcon.Icon = null;
-
-            if (showCaps)
-                capsLockIcon.Icon = KeyHelper.isCapslockActive ? CapsOn : CapsOff;
-            else
-                capsLockIcon.Icon = null;
-
-            if (showScroll)
-                scrollLockIcon.Icon = KeyHelper.isScrolllockActive ? ScrollOn : ScrollOff;
-            else
-                scrollLockIcon.Icon = null;
-
-            generalIcon.Visible = !showNum && !showCaps && !showScroll;
-
-            // Handle the overlay
-            if (numState != KeyHelper.isNumlockActive && enableNumInd.Checked && !showNoNotification.Checked)
-                ShowOverlay(new IndicatorTrigger()
-                {
-                    DisplayText = KeyHelper.isNumlockActive ?
-                        (SettingsManager.Get<string>("customMessageNumOn").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageNumOn") : string.Format(strings.keyIsOn, strings.numLock)) :
-                        (SettingsManager.Get<string>("customMessageNumOff").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageNumOff") : string.Format(strings.keyIsOff, strings.numLock)),
-                    NewState = KeyHelper.isNumlockActive,
-                    Key = IndicatorKey.Num
-                });
-            //ShowOverlay("Numlock is " + (KeyHelper.isNumlockActive ? "on" : "off"), KeyHelper.isNumlockActive);
-
-            if (capsState != KeyHelper.isCapslockActive && enableCapsInd.Checked && !showNoNotification.Checked)
-                ShowOverlay(new IndicatorTrigger()
-                {
-                    DisplayText = KeyHelper.isCapslockActive ?
-                        (SettingsManager.Get<string>("customMessageCapsOn").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageCapsOn") : string.Format(strings.keyIsOn, strings.capsLock)) :
-                        (SettingsManager.Get<string>("customMessageCapsOff").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageCapsOff") : string.Format(strings.keyIsOff, strings.capsLock)),
-                    NewState = KeyHelper.isCapslockActive,
-                    Key = IndicatorKey.Caps
-                });
-
-            if (scrollState != KeyHelper.isScrolllockActive && enableScrollInd.Checked && !showNoNotification.Checked)
-                ShowOverlay(new IndicatorTrigger()
-                {
-                    DisplayText = KeyHelper.isScrolllockActive ?
-                        (SettingsManager.Get<string>("customMessageScrollOn").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageScrollOn") : string.Format(strings.keyIsOn, strings.scrollLock)) :
-                        (SettingsManager.Get<string>("customMessageScrollOff").Trim().Length > 0 ? SettingsManager.Get<string>("customMessageScrollOff") : string.Format(strings.keyIsOff, strings.scrollLock)),
-                    NewState = KeyHelper.isScrolllockActive,
-                    Key = IndicatorKey.Scroll
-                });
-
-            // Reset the values
-            numState = KeyHelper.isNumlockActive;
-            capsState = KeyHelper.isCapslockActive;
-            scrollState = KeyHelper.isScrolllockActive;
-        }
-
         void ShowOverlay(IndicatorTrigger trigger)
         {
             var isActive = trigger.NewState;
             int timeOut = SettingsManager.Get<int>("indDisplayTime");
-            var alwaysShow = SettingsManager.Get<bool>("alwaysShowWhenActive") && isActive;
-            var showOnAllScreens = SettingsManager.Get<bool>("showNotificationOnAllScreens");
+            var alwaysShow = false;
             if (Application.OpenForms.OfType<IndicatorOverlay>().Any() && Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).Any())
             {
                 IndicatorOverlay indicatorOverlay = Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).First();
@@ -1034,19 +645,6 @@ namespace CapsLockIndicatorV3
                     , alwaysShow
                 );
             }
-        }
-
-        void ShowNoIconsCheckedChanged(object sender, EventArgs e)
-        {
-            iconsGroup.Enabled = !showNoIcons.Checked;
-            SettingsManager.Set("noIco", showNoIcons.Checked);
-            SettingsManager.Save();
-        }
-        void ShowNoNotificationCheckedChanged(object sender, EventArgs e)
-        {
-            indicatorGroup.Enabled = !showNoNotification.Checked;
-            SettingsManager.Set("noInd", showNoNotification.Checked);
-            SettingsManager.Save();
         }
 
         void handleVersion(string xmlData)
@@ -1151,7 +749,7 @@ namespace CapsLockIndicatorV3
 
         void ExitApplicationClick(object sender, EventArgs e)
         {
-            if (MessageBox.Show(strings.exitMessage, "CapsLock Indicator", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+            if (MessageBox.Show(strings.exitMessage, "HDRIndicator", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 shouldClose = true;
                 //Close();
@@ -1181,42 +779,6 @@ namespace CapsLockIndicatorV3
             ShowInTaskbar = true;
         }
 
-        private void enableNumIcon_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("numIco", enableNumIcon.Checked);
-            SettingsManager.Save();
-        }
-
-        private void enableCapsIcon_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("capsIco", enableCapsIcon.Checked);
-            SettingsManager.Save();
-        }
-
-        private void enableScrollIcon_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("scrollIco", enableScrollIcon.Checked);
-            SettingsManager.Save();
-        }
-
-        private void enableNumInd_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("numInd", enableNumInd.Checked);
-            SettingsManager.Save();
-        }
-
-        private void enableCapsInd_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("capsInd", enableCapsInd.Checked);
-            SettingsManager.Save();
-        }
-
-        private void enableScrollInd_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("scrollInd", enableScrollInd.Checked);
-            SettingsManager.Save();
-        }
-
         private void checkForUpdatesButton_Click(object sender, EventArgs e)
         {
             checkForUpdatesButton.Enabled = false;
@@ -1229,9 +791,9 @@ namespace CapsLockIndicatorV3
             RegistryKey rk = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
 
             if (startonlogonCheckBox.Checked)
-                rk.SetValue("CapsLock Indicator", Application.ExecutablePath);
+                rk.SetValue("HDRIndicator", Application.ExecutablePath);
             else
-                rk.DeleteValue("CapsLock Indicator", false);
+                rk.DeleteValue("HDRIndicator", false);
         }
 
         private void hideOnStartupCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -1275,7 +837,7 @@ namespace CapsLockIndicatorV3
 
         private void appNameLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Process.Start(URLs.ProjectWebsite);
+            Process.Start(URLs.GithubRepo);
         }
 
         private void checkForUpdatedCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -1291,22 +853,10 @@ namespace CapsLockIndicatorV3
             if (locale.localeString == "__default")
             {
                 Thread.CurrentThread.CurrentUICulture = CultureInfo.DefaultThreadCurrentCulture;
-                previousLocaleIndex = localeComboBox.SelectedIndex;
-            }
-            else if (locale.localeString == "--get-more")
-            {
-                localeComboBox.SelectedIndex = previousLocaleIndex;
-                Process.Start(URLs.DownloadTranslations);
-            }
-            else if (locale.localeString == "--check-for-updates")
-            {
-                localeComboBox.SelectedIndex = previousLocaleIndex;
-                BeginCheckOldLanguageFiles();
             }
             else
             {
                 Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(locale.localeString);
-                previousLocaleIndex = localeComboBox.SelectedIndex;
             }
 
             //SettingsManager.Set("selectedUICulture", localeComboBox.SelectedIndex);
@@ -1316,27 +866,11 @@ namespace CapsLockIndicatorV3
             ApplyLocales();
         }
 
-        private void MainForm_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Control && e.Shift && !e.Alt && e.KeyCode == Keys.P)
-            {
-                e.Handled = true;
-                e.SuppressKeyPress = true;
-                ReloadIcons(true);
-            }
-        }
-
         private void localeComboBox_Format(object sender, ListControlConvertEventArgs e)
         {
             var itm = (DropDownLocale)e.ListItem;
-            if (itm.localeString == "--get-more")
-                e.Value = strings.downloadMoreTranslations;
-            else if (itm.localeString == "--check-for-updates")
-                e.Value = strings.checkForUpdates.Replace("&", "");
-            else if (itm.localeString == "__default")
+            if (itm.localeString == "__default")
                 e.Value = itm.displayText;
-            else if (itm.localeString == "--ln")
-                e.Value = "--LINE--";
             else
                 e.Value = string.Format("{0} ({1})", itm.displayText, itm.localeString);
         }
@@ -1358,11 +892,7 @@ namespace CapsLockIndicatorV3
 
         private void Exit()
         {
-            capsLockIcon.Visible =
-            numLockIcon.Visible =
-            scrollLockIcon.Visible =
-            generalIcon.Visible =
-            false;
+            generalIcon.Visible = false;
             Application.Exit();
         }
 
@@ -1497,11 +1027,6 @@ namespace CapsLockIndicatorV3
             opacityLabel.Text = string.Format("{0} %", opacitySlider.Value);
         }
 
-        private void onlyShowWhenActiveCheckBox_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("alwaysShowWhenActive", onlyShowWhenActiveCheckBox.Checked);
-        }
-
         private void bdSizeLabel_Click(object sender, EventArgs e)
         {
             NumberInputDialog numberInputDialog = new NumberInputDialog(bdSizeSlider.Value, bdSizeSlider.Minimum, bdSizeSlider.Maximum);
@@ -1523,17 +1048,11 @@ namespace CapsLockIndicatorV3
         {
             if (!SettingsManager.Get<bool>("advSettingsWarnShown"))
             {
-                if (MessageBox.Show("Before you edit the settings, please exit CapsLock Indicator completely. This message will only be shown once. Do you wish to proceed?", "", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
+                if (MessageBox.Show("Before you edit the settings, please exit HDRIndicator completely. This message will only be shown once. Do you wish to proceed?", "", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
                     return;
                 SettingsManager.Set("advSettingsWarnShown", true);
             }
             Process.Start("explorer", "/select,\"" + SettingsManager.GetActualPath() + "\"");
-        }
-
-        private void lnkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            using (var f = new IconPackBrowser())
-                f.ShowDialog(this);
         }
 
         private void DarkModeCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -1563,7 +1082,7 @@ namespace CapsLockIndicatorV3
 
         private void resetSettingsButton_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show(strings.resetSettingsConfirmationText, "CapsLock Indicator", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
+            if (MessageBox.Show(strings.resetSettingsConfirmationText, "HDRIndicator", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
             {
                 SettingsManager.ResetAll();
                 SettingsManager.Save();
@@ -1578,9 +1097,5 @@ namespace CapsLockIndicatorV3
                 e.Graphics.FillRectangle(b, new Rectangle(0, 0, tableLayoutPanel3.Width, tableLayoutPanel3.Height));
         }
 
-        private void cbPersistent_CheckedChanged(object sender, EventArgs e)
-        {
-            SettingsManager.Set("persistentOverlay" + (sender as BetterCheckBox).Tag.ToString(), (sender as BetterCheckBox).Checked);
-        }
     }
 }

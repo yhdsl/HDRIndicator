@@ -295,7 +295,7 @@ namespace CapsLockIndicatorV3
             contentLabel.Text = trigger.DisplayText;
             originalSize = Size;
 
-            if (timeoutInMs < 0 || IndicatorTrigger.ShowInfinite(trigger))
+            if (timeoutInMs < 0)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;
@@ -330,7 +330,7 @@ namespace CapsLockIndicatorV3
             var op = indOpacity / 100d;
             lastOpacity = op;
             ret |= SetOpacity(op);
-            if (timeoutInMs < 0 || alwaysShow || IndicatorTrigger.ShowInfinite(trigger))
+            if (timeoutInMs < 0 || alwaysShow)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;
@@ -391,7 +391,7 @@ namespace CapsLockIndicatorV3
             Opacity = 1;
             contentLabel.Text = trigger.DisplayText;
             opacity_timer_value = 2.0;
-            if (timeoutInMs < 0 || IndicatorTrigger.ShowInfinite(trigger))
+            if (timeoutInMs < 0)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;
@@ -423,7 +423,7 @@ namespace CapsLockIndicatorV3
             contentLabel.Text = trigger.DisplayText;
             Font = font;
             opacity_timer_value = 2.0;
-            if (timeoutInMs < 0 || alwaysShow || IndicatorTrigger.ShowInfinite(trigger))
+            if (timeoutInMs < 0 || alwaysShow)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;

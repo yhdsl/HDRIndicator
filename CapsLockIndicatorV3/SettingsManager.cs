@@ -12,7 +12,7 @@ namespace CapsLockIndicatorV3
 {
     public static class SettingsManager
     {
-        public static string SettingsFileNormal => Environment.ExpandEnvironmentVariables(@"%appdata%\Jonas Kohl\CapsLock Indicator\settings\any\usercfg");
+        public static string SettingsFileNormal => Environment.ExpandEnvironmentVariables(@"%appdata%\HDRIndicator\settings\any\usercfg");
         public static string SettingsFilePortable => Environment.ExpandEnvironmentVariables(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "usercfg"));
 
         public static event EventHandler<string> SettingChanged;
@@ -73,7 +73,7 @@ namespace CapsLockIndicatorV3
                 var (type, key) = typeAndKey.Split(new char[] { ':' }, 2, StringSplitOptions.None);
                 var t = GetSettingsType(type);
 
-                if (key != null)
+                if (key != null && (DefaultSettings == null || DefaultSettings.ContainsKey(key)))
                     Settings[key] = (t, Cast(value, t));
             }
         }
