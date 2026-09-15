@@ -1,12 +1,11 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Converts the HDRIndicator SVG icons to multi-size ICO files.
+    Converts the HDRIndicator SVG icons to single-frame 256px ICO files.
 
 .DESCRIPTION
-    Each SVG is rasterized at the sizes required by a Windows icon and the
-    resulting PNG files are packed into an ICO file. The default input and
-    output directory is the repository's icons directory.
+    Each SVG is rasterized at 256x256 and packed into a single-frame ICO file.
+    The default input and output directory is the repository's icons directory.
 
 .PARAMETER IconsDirectory
     Optional directory containing sdr.svg and hdr.svg. The generated sdr.ico
@@ -33,7 +32,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $IconNames = @('sdr', 'hdr')
-$IconSizes = @(16, 24, 32, 48, 64, 128, 256)
+$IconSizes = @(256)
 $TemporaryDirectory = $null
 $ExitCode = 1
 
@@ -185,9 +184,13 @@ try {
                 $MagickArguments = @(
                     '-background',
                     'none',
+                    '-density',
+                    '1536',
                     $SvgPath,
-                    '-define',
-                    ('icon:auto-resize=' + ($IconSizes -join ',')),
+                    '-resize',
+                    '256x256',
+                    '-alpha',
+                    'on',
                     $TemporaryIcoPath
                 )
                 Invoke-External -FilePath $Magick -Arguments $MagickArguments
