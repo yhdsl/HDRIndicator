@@ -50,6 +50,10 @@ namespace CapsLockIndicatorV3
         Icon ScrollOff;
         Icon ScrollOn;
 
+        Icon AppIcon;
+        Icon SdrIcon;
+        Icon HdrIcon;
+
         // Store the key states of the previous timer tick
         bool numState;
         bool capsState;
@@ -722,6 +726,18 @@ namespace CapsLockIndicatorV3
         {
             var dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
+            var appIconPath = Path.Combine(dir, "HDRIndicator.ico");
+            var sdrIconPath = Path.Combine(dir, "sdr.ico");
+            var hdrIconPath = Path.Combine(dir, "hdr.ico");
+            AppIcon = File.Exists(appIconPath) ? new Icon(appIconPath) : null;
+            SdrIcon = File.Exists(sdrIconPath) ? new Icon(sdrIconPath) : null;
+            HdrIcon = File.Exists(hdrIconPath) ? new Icon(hdrIconPath) : null;
+
+            if (AppIcon != null)
+                Icon = AppIcon;
+
+            SetHdrStatusIcon(true);
+
             CapsOff = File.Exists(Path.Combine(dir, "caps0.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "caps0.ico")) : (Icon)resources.GetObject("CLIv3_Caps_Off");
             CapsOn = File.Exists(Path.Combine(dir, "caps1.ico")) ? Icon.ExtractAssociatedIcon(Path.Combine(dir, "caps1.ico")) : (Icon)resources.GetObject("CLIv3_Caps_On");
 
@@ -733,6 +749,13 @@ namespace CapsLockIndicatorV3
 
             if (isUserInitiated)
                 ShowOverlayInfo(strings.reloadedIconsInfo);
+        }
+
+        public void SetHdrStatusIcon(bool hdrEnabled)
+        {
+            var statusIcon = hdrEnabled ? HdrIcon : SdrIcon;
+            if (statusIcon != null)
+                generalIcon.Icon = statusIcon;
         }
 
         private void AddCultures()

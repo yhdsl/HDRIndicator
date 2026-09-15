@@ -44,7 +44,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>CLIv3_Icon.ico</ApplicationIcon>
+    <ApplicationIcon>HDRIndicator.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject>CapsLockIndicatorV3.Program</StartupObject>
@@ -420,7 +420,17 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="CLIv3_Icon.ico" />
+    <Content Include="..\icons\hdr.ico">
+      <Link>hdr.ico</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\icons\sdr.ico">
+      <Link>sdr.ico</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="HDRIndicator.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Resources\TabIcons.bmp" />
     <None Include="Resources\settingsDescriptions.txt" />
     <None Include="Resources\settings.ico" />
