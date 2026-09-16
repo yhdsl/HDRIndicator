@@ -205,10 +205,6 @@
     <value>表示時間</value>
     <comment>The title for the "Display time" group box</comment>
   </data>
-  <data name="downloadManuallyButton" xml:space="preserve">
-    <value>手動ダウンロード(&amp;M)</value>
-    <comment>The caption for the "Download manually" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
-  </data>
   <data name="exitApplication" xml:space="preserve">
     <value>アプリケーションの終了(&amp;E)</value>
     <comment>The caption for the button that exits the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
@@ -366,25 +362,17 @@
     <value>通知</value>
     <comment>Tab header for advanced settings</comment>
   </data>
-  <data name="unsupportedCLI" xml:space="preserve">
-    <value>このバージョンのHDRIndicator（(Version {version})はサポートされていません。 最新バージョンにアップデートしてください！</value>
-    <comment>Banner text when CLI version is unsupported</comment>
-  </data>
-  <data name="unsupportedWin" xml:space="preserve">
-    <value>Microsoftでサポートされなくなった{os}を使用しています。 HDRIndicatorは、将来このOSのサポートを終了します。 最新バージョンのWindowsにアップグレードしてください。</value>
-    <comment>Banner text when Windows version is unsupported</comment>
-  </data>
   <data name="updateAvailable" xml:space="preserve">
     <value>HDRIndicatorの更新が利用可能です！</value>
     <comment>The title for the update window.</comment>
   </data>
   <data name="updateInfoFormat" xml:space="preserve">
-    <value>バージョン{0}、リリース{1}</value>
-    <comment>Displayed in the "Update Available" dialog. {0} is the version, {1} is the release date and time.</comment>
+    <value>バージョン{0}を利用できます。</value>
+    <comment>Displayed in the "Update Available" dialog. {0} is the available version.</comment>
   </data>
-  <data name="updateNow" xml:space="preserve">
-    <value>今すぐアップデート(&amp;U)</value>
-    <comment>The caption for the "Update now" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  <data name="openRelease" xml:space="preserve">
+    <value>リリースページを開く(&amp;O)</value>
+    <comment>The caption for the button that opens the GitHub Releases page.</comment>
   </data>
   <data name="yes" xml:space="preserve">
     <value>はい(&amp;Y)</value>

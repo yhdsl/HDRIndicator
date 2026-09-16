@@ -259,15 +259,6 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Download &amp;manually ähnelt.
-        /// </summary>
-        internal static string downloadManuallyButton {
-            get {
-                return ResourceManager.GetString("downloadManuallyButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Exit Application ähnelt.
         /// </summary>
         internal static string exitApplication {
@@ -629,24 +620,6 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This version of HDRIndicator (Version {version}) is not supported. Please update to the latest version! ähnelt.
-        /// </summary>
-        internal static string unsupportedCLI {
-            get {
-                return ResourceManager.GetString("unsupportedCLI", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die You are using {os} which is no longer supported by Microsoft. HDRIndicator will drop support for this OS in the future! Please upgrade to a modern version of Windows! ähnelt.
-        /// </summary>
-        internal static string unsupportedWin {
-            get {
-                return ResourceManager.GetString("unsupportedWin", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator Update available! ähnelt.
         /// </summary>
         internal static string updateAvailable {
@@ -656,7 +629,7 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Version {0}, released {1} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Version {0} is available. ähnelt.
         /// </summary>
         internal static string updateInfoFormat {
             get {
@@ -665,11 +638,11 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Update now ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Open release page ähnelt.
         /// </summary>
-        internal static string updateNow {
+        internal static string openRelease {
             get {
-                return ResourceManager.GetString("updateNow", resourceCulture);
+                return ResourceManager.GetString("openRelease", resourceCulture);
             }
         }
         

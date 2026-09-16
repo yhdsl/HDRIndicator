@@ -5,8 +5,6 @@ upgradeRequired						Internal. :b:{Do not change!}
 firstRun							If true, shows the :i:{First run} dialog on next start
 searchForUpdatesAfterResume			Whether HDRIndicator should search for updates after a system resume (i.e. after hibernation)
 showNotificationOnAllScreens		:b:{Experimental:} Show notification on all screens instead of the screen containing the cursor
-supressEOLMessage					Internal. :b:{Do not change!}
-dontOverwriteApplicationOnUpdate	If true, restores the previous behaviour where on each update a new executable would be downloaded. If false, replaces the old executable.
 indBgColourActive					Background color of overlay when HDR is enabled
 indFgColourActive					Text color of overlay when HDR is enabled
 indBdColourActive					Border color of overlay when HDR is enabled

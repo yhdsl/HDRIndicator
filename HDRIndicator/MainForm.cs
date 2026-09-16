@@ -4,10 +4,7 @@
  * Copyright (c) Jonas Kohl <https://jonaskohl.de/>
  */
 
-//#define _DEBUG_FEATURE_EOL
-
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Diagnostics;
 using System.Windows.Forms;
@@ -15,17 +12,14 @@ using System.Reflection;
 using System.Resources;
 using System.Linq;
 using Microsoft.Win32;
-using System.Xml.Linq;
 using System.Globalization;
 using System.Threading;
 using System.IO;
 using System.ComponentModel;
-using System.Text;
-using System.Net;
-using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
+using System.Web.Script.Serialization;
 
 namespace HDRIndicator
 {
@@ -50,18 +44,12 @@ namespace HDRIndicator
         private HdrStatus hdrStatus = HdrStatus.Error;
         private bool hasHdrStatus;
         private bool hdrStatusMonitoringStarted;
-        private bool eolBannerVisible;
 
         public bool askCancel = true;
         private bool shouldClose = false;
 
-        const int UNSUPPORTED_REASON_CLI = 0;
-        const int UNSUPPORTED_REASON_WIN = 1;
-
         readonly string version;
         readonly string oldVersion;
-
-        private int unsupportedReason = -1;
 
         public MainForm()
         {
@@ -113,41 +101,11 @@ namespace HDRIndicator
             AddCultures();
 
             ApplyLocales();
-
-#if DEBUG && _DEBUG_FEATURE_EOL
-            unsupportedReason = 1;
-            ApplyEOLStrings();
-            eolBannerVisible = true;
-            tableLayoutPanel3.Visible = true;
-#else
-            eolBannerVisible = !SettingsManager.Get<bool>("supressEOLMessage") && Environment.OSVersion.Version < new Version(6, 3);
-            tableLayoutPanel3.Visible = eolBannerVisible;
-#endif
-            label1.Text = string.Format(label1.Text, GetOSName());
             UpdateWarningBanner();
-
-            var scale = Native.GetScalingFactor();
 
             pictureBox1.Image = SysIcons.GetSystemIcon(SysIcons.SHSTOCKICONID.SIID_SHIELD, SysIcons.IconSize.Large).ToBitmap();
 
-            if (Environment.OSVersion.Version >= new Version(6, 2))
-            {
-                var sz = (int)(scale * 16);
-                dismissButton.Image = IconExtractor.GetIcon("imageres.dll", Versions.IsWindows11 ? 236 : 235, sz)?.ToBitmap();
-                dismissButton.FlatStyle = FlatStyle.Flat;
-                dismissButton.FlatAppearance.BorderSize = 0;
-                dismissButton.FlatAppearance.MouseOverBackColor =
-                dismissButton.FlatAppearance.MouseDownBackColor = Color.Transparent;
-                dismissButton.Padding = Padding.Empty;
-                dismissButton.Width = dismissButton.Height = sz;
-                dismissButton.Text = "";
-                dismissButton.Cursor = Cursors.Hand;
-            }
-
             SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
-
-            if (!SettingsManager.Get<bool>("supressEOLMessage"))
-                CheckSupport();
 
             displayTimeSlider.Value = SettingsManager.Get<int>("indDisplayTime") > 0 ? SettingsManager.Get<int>("indDisplayTime") : 2001;
             displayTimeLabel.Text = displayTimeSlider.Value < 2001 ? string.Format("{0} ms", displayTimeSlider.Value) : strings.permanentIndicator;
@@ -228,9 +186,6 @@ namespace HDRIndicator
                 StartHdrStatusMonitoring();
             CenterToScreen();
 
-#if DEBUG && TEST_EOL
-            Wc_DownloadStringCompleted(null, null);
-#endif
         }
 
         private void TabControl1_SelectedIndexChanged(object sender, EventArgs e)
@@ -260,143 +215,6 @@ namespace HDRIndicator
             p.X = rectangle.X + rectangle.Width / 2;
             p.Y = rectangle.Y + rectangle.Height / 2;
             return p;
-        }
-
-        private void CheckSupport()
-        {
-            var ub = new UriBuilder(URLs.ClientSupported);
-            var qb = new QueryBuilder();
-#if DEBUG
-            qb.Append("e", "debug");
-#else
-            qb.Append("e", "release");
-#endif
-            qb.Append("c", version);
-            qb.Append("o", GetOSBuildVersion());
-            ub.Query = qb.ToString();
-
-            var wc = new WebClient();
-            wc.DownloadStringCompleted += Wc_DownloadStringCompleted;
-            wc.DownloadStringAsync(ub.Uri);
-        }
-
-        private string GetOSBuildVersion()
-        {
-            return string.Join(".", new[]
-            {
-                Environment.OSVersion.Version.Major.ToString(),
-                Environment.OSVersion.Version.Minor.ToString(),
-                Environment.OSVersion.Version.Build.ToString()
-            });
-        }
-
-        private void Wc_DownloadStringCompleted(object sender, DownloadStringCompletedEventArgs e)
-        {
-
-            try
-            {
-#if !(DEBUG && TEST_EOL)
-                var (client, os, supportStatus, reason) = e.Result.Split('\n');
-                var intReason = reason.Length > 0 ? int.Parse(reason) : -1;
-
-                if (supportStatus == "YES")
-                {
-                    eolBannerVisible = false;
-                    UpdateWarningBanner();
-                    return;
-                }
-                else
-#else
-                var intReason = 1;
-#endif
-                {
-                    unsupportedReason = intReason;
-                    eolBannerVisible = true;
-                    ApplyEOLStrings();
-                    UpdateWarningBanner();
-                }
-            }
-            catch { }
-
-            (sender as WebClient)?.Dispose();
-        }
-
-        private void ApplyEOLStrings()
-        {
-            string[] messages = new[]
-            {
-                strings.unsupportedCLI,
-                strings.unsupportedWin
-            };
-
-            if (unsupportedReason < 0 || unsupportedReason >= messages.Length)
-                return;
-
-            var sf = new StringFormatter(messages[unsupportedReason]);
-            sf.Add("os", GetOSName());
-            sf.Add("version", version);
-            label1.Text = sf;
-        }
-
-        private static string GetOSVersion()
-        {
-            var maj = Environment.OSVersion.Version.Major;
-            var min = Environment.OSVersion.Version.Minor;
-            var sb = new StringBuilder();
-            sb.Append(maj);
-            sb.Append(".");
-            sb.Append(min);
-            if (maj >= 10)
-            {
-                sb.Append(".");
-                sb.Append(GetReleaseId());
-            }
-
-            return sb.ToString();
-        }
-
-        private static string GetReleaseId11()
-        {
-            var id = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "DisplayVersion", "").ToString();
-            return id;
-        }
-
-        private static string GetReleaseId()
-        {
-            var id = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "ReleaseId", "").ToString();
-            if (id.Length < 4)
-                return id;
-            var year = id.Substring(0, 2);
-            var intYear = int.Parse(year);
-            if (intYear >= 20)
-            {
-                if (intYear > 20 && id.EndsWith("04"))
-                    return year + "H1";
-                else if (id.EndsWith("09"))
-                    return year + "H2";
-                else
-                    return id;
-            }
-            return id;
-        }
-
-        private static string GetOSName()
-        {
-            var osVer = Environment.OSVersion.Version;
-            var version = Versions.IsWindows11 ? "11" : osVer.Major.ToString() + "." + osVer.Minor.ToString();
-            switch (version)
-            {
-                case "11": return ("Windows 11 " + GetReleaseId11()).Trim();
-                case "10.0": return ("Windows 10 " + GetReleaseId()).Trim();
-                case "6.3": return "Windows 8.1";
-                case "6.2": return "Windows 8";
-                case "6.1": return "Windows 7";
-                case "6.0": return "Windows Vista";
-                case "5.2": return "Windows XP 64-Bit Edition";
-                case "5.1": return "Windows XP";
-                case "5.0": return "Windows 2000";
-            }
-            return Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\", "ProductName", "unknown").ToString();
         }
 
         protected override void OnClosing(CancelEventArgs e)
@@ -593,10 +411,8 @@ namespace HDRIndicator
                 return;
             }
 
-            dismissButton.Visible = true;
-            tableLayoutPanel3.Visible = eolBannerVisible;
-            if (eolBannerVisible)
-                ApplyEOLStrings();
+            dismissButton.Visible = false;
+            tableLayoutPanel3.Visible = false;
         }
 
         private void SetHdrSettingsEnabled(bool enabled)
@@ -681,92 +497,48 @@ namespace HDRIndicator
             ShowOverlay(HdrStatus.Error, message, timeOut);
         }
 
-        void handleVersion(string xmlData)
+        private void HandleVersion(string jsonData)
         {
             try
             {
-                Assembly assembly = Assembly.GetExecutingAssembly();
-                FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);
-                string currentVersion = fvi.FileVersion;
+                if (string.IsNullOrWhiteSpace(jsonData))
+                    return;
 
-                XDocument doc = XDocument.Parse(xmlData);
+                var manifest = new JavaScriptSerializer().Deserialize<VersionManifest>(jsonData);
+                Version currentVersion;
+                Version latestVersion;
+                if (manifest == null || string.IsNullOrWhiteSpace(manifest.version)
+                    || !Version.TryParse(version, out currentVersion)
+                    || !Version.TryParse(manifest.version, out latestVersion)
+                    || latestVersion <= currentVersion)
+                    return;
 
-                IEnumerable<XElement> parent = doc.Descendants("cli");
-
-                string latestVersion = parent.Descendants()
-                                             .Where(x => (string)x.Attribute("name") == "version_number")
-                                             .FirstOrDefault()
-                                             .Value;
-
-                string release_date = parent.Descendants()
-                                            .Where(x => (string)x.Attribute("name") == "release_date")
-                                            .FirstOrDefault()
-                                            .Value;
-
-                string release_url = parent.Descendants()
-                                           .Where(x => (string)x.Attribute("name") == "release_url")
-                                           .FirstOrDefault()
-                                           .Value;
-
-                string download_url = parent.Descendants()
-                                            .Where(x => (string)x.Attribute("name") == "download_url")
-                                            .FirstOrDefault()
-                                            .Value;
-
-                string changelog = parent.Descendants()
-                                         .Where(x => (string)x.Attribute("name") == "changelog")
-                                         .FirstOrDefault()
-                                         .Value;
-
-                string min_os = parent.Descendants()
-                                         .Where(x => (string)x.Attribute("name") == "minos")
-                                         .FirstOrDefault()
-                                         .Value;
-
-                Version cVersion = new Version(currentVersion);
-                Version lVersion = new Version(latestVersion);
-                Version oVersion = new Version(min_os);
-
-#if !DEBUG || DEBUG
-                if (lVersion > cVersion)
-#endif
+                using (var ud = new UpdateDialog())
                 {
-
-                    var rdate = DateTime.Parse(release_date, CultureInfo.InvariantCulture);
-                    var release_date_formatted = rdate.ToLongDateString();
-
-                    UpdateDialog ud = new UpdateDialog();
                     ud.ShowInTaskbar = isHidden;
-                    ud.SetNewVersion(lVersion, oVersion);
-                    ud.changelogRtf.Rtf = changelog;
-                    ud.infoLabel.Text = string.Format(strings.updateInfoFormat, latestVersion, release_date_formatted);
+                    ud.infoLabel.Text = string.Format(strings.updateInfoFormat, latestVersion);
                     DialogResult res = ud.ShowDialog();
 
                     if (res == DialogResult.OK)
-                    {
-                        DownloadDialog dd = new DownloadDialog();
-                        dd.DownloadURL = download_url;
-                        dd.ShowDialog();
-                    }
-                    else if (res == DialogResult.Ignore) // Download manually
-                    {
-                        Process.Start(release_url + "&ov=" + currentVersion);
-                    }
+                        Process.Start(URLs.LatestRelease);
                 }
             }
-            catch (Exception)
+            catch
             {
-
             }
-
-            checkForUpdatesButton.Text = strings.checkForUpdates;
-            checkForUpdatesButton.Enabled = hdrStatus != HdrStatus.Unsupported;
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    checkForUpdatesButton.Text = strings.checkForUpdates;
+                    checkForUpdatesButton.Enabled = hdrStatus != HdrStatus.Unsupported;
+                }
+            }
         }
 
         void doVersionCheck(bool isManualCheck)
         {
-            VersionCheck.IsLatestVersion(handleVersion, isManualCheck);
-            CheckSupport();
+            VersionCheck.IsLatestVersion(HandleVersion, isManualCheck);
         }
 
         void MainFormLoad(object sender, EventArgs e)
@@ -1013,17 +785,6 @@ namespace HDRIndicator
         {
 
         }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            if (hdrStatus == HdrStatus.Unsupported)
-                return;
-
-            eolBannerVisible = false;
-            tableLayoutPanel3.Hide();
-        }
-
-
 
         private void displayTimeSlider_Scroll(object sender, EventArgs e)
         {

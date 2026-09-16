@@ -108,7 +108,7 @@ namespace HDRIndicator
 
         private void lnkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Process.Start(URLs.KBUpdateCheck);
+            Process.Start(URLs.VersionCheck);
         }
 
         private void okButton_Click(object sender, EventArgs e)

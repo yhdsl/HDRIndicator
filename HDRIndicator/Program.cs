@@ -5,10 +5,6 @@
  */
 using Microsoft.Win32;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -48,8 +44,6 @@ namespace HDRIndicator
         [STAThread]
         private static void Main(string[] args)
         {
-            CleanupPreviousVersion();
-
             SettingsManager.Load();
 
             //if (Environment.OSVersion.Version.Major >= 6)
@@ -113,35 +107,5 @@ namespace HDRIndicator
             mutex.Dispose();
         }
 
-        public static void CleanupPreviousVersion()
-        {
-            var currExe = Assembly.GetExecutingAssembly().Location;
-            var currDir = Path.GetDirectoryName(currExe);
-            var bakFile = Path.Combine(currDir, DownloadDialog.BAK_NAME);
-            if (File.Exists(bakFile))
-                File.Delete(bakFile);
-        }
-
-        public static void Restart()
-        {
-            ReleaseMutex();
-
-            Thread.Sleep(100);
-            var currExe = Assembly.GetExecutingAssembly().Location;
-
-            var psi = new ProcessStartInfo("powershell", "Start-Sleep -Milliseconds 1000; & \"" + currExe + "\"");
-            psi.UseShellExecute = false;
-            psi.CreateNoWindow = true;
-            Process.Start(psi);
-
-            Application.Exit();
-
-            //for (var i = Application.OpenForms.Count - 1; i >= 0; --i)
-                //Application.OpenForms[i].Close();
-
-            //AppDomain.Unload(AppDomain.CurrentDomain);
-
-            //Application.Restart();
-        }
     }
 }

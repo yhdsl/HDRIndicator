@@ -205,10 +205,6 @@
     <value>展示时长</value>
     <comment>The title for the "Display time" group box</comment>
   </data>
-  <data name="downloadManuallyButton" xml:space="preserve">
-    <value>手动下载 (&amp;M)</value>
-    <comment>The caption for the "Download manually" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
-  </data>
   <data name="exitApplication" xml:space="preserve">
     <value>退出程序 (&amp;E)</value>
     <comment>The caption for the button that exits the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
@@ -366,25 +362,17 @@
     <value>通知</value>
     <comment>Tab header for advanced settings</comment>
   </data>
-  <data name="unsupportedCLI" xml:space="preserve">
-    <value>不支持此版本的 HDRIndicator (版本 {version})。请更新为最新版本！</value>
-    <comment>Banner text when CLI version is unsupported</comment>
-  </data>
-  <data name="unsupportedWin" xml:space="preserve">
-    <value>你正在使用已不再受 Microsoft 支持的操作系统 {os}。HDRIndicator 未来的版本将不会再支持此操作系统！请尽早升级为最新版本的 Windows！</value>
-    <comment>Banner text when Windows version is unsupported</comment>
-  </data>
   <data name="updateAvailable" xml:space="preserve">
     <value>HDRIndicator 有可用更新了！</value>
     <comment>The title for the update window.</comment>
   </data>
   <data name="updateInfoFormat" xml:space="preserve">
-    <value>版本 {0}，发布于 {1}</value>
-    <comment>Displayed in the "Update Available" dialog. {0} is the version, {1} is the release date and time.</comment>
+    <value>版本 {0} 可用。</value>
+    <comment>Displayed in the "Update Available" dialog. {0} is the available version.</comment>
   </data>
-  <data name="updateNow" xml:space="preserve">
-    <value>立即更新 (&amp;U)</value>
-    <comment>The caption for the "Update now" button. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
+  <data name="openRelease" xml:space="preserve">
+    <value>打开发布页面 (&amp;O)</value>
+    <comment>The caption for the button that opens the GitHub Releases page.</comment>
   </data>
   <data name="yes" xml:space="preserve">
     <value>是 (&amp;Y)</value>

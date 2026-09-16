@@ -330,9 +330,9 @@ namespace HDRIndicator
             this.dismissButton.Size = new System.Drawing.Size(24, 24);
             this.dismissButton.TabIndex = 1;
             this.dismissButton.Text = "r";
+            this.dismissButton.Visible = false;
             this.mainToolTip.SetToolTip(this.dismissButton, "dismiss");
             this.dismissButton.UseVisualStyleBackColor = true;
-            this.dismissButton.Click += new System.EventHandler(this.button1_Click);
             // 
             // localeComboBox
             // 
