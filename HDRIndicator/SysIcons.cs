@@ -10,7 +10,7 @@ namespace HDRIndicator
 {
     public static class SysIcons
     {
-        const int MAX_PATH = 0x100;
+        const int MAX_PATH = 0x104;
 
         public static int LAST_ERROR { get; private set; }
         public static int LAST_WIN32_ERROR { get; private set; }
