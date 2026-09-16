@@ -348,7 +348,7 @@ namespace HDRIndicator
             opacityGroup.Text = strings.opacity;
             fontGroupBox.Text = strings.fontGroup;
             coloursGroup.Text = strings.coloursGroup;
-            fontButton.Text = "Aa";
+            fontButton.Text = GetHdrStatusText(hdrStatus);
             backgroundColourActivatedButton.Text = strings.backgroundColourActivatedButton;
             backgroundColourDeactivatedButton.Text = strings.backgroundColourDeactivatedButton;
             borderColourActivatedButton.Text = strings.borderColourActivatedButton;
@@ -569,6 +569,7 @@ namespace HDRIndicator
 
             hdrStatus = status;
             hasHdrStatus = true;
+            fontButton.Text = GetHdrStatusText(status);
             SetHdrStatusIcon(status);
             SetHdrSettingsEnabled(status != HdrStatus.Unsupported);
             UpdateWarningBanner();
