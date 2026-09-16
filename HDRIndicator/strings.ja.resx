@@ -249,10 +249,6 @@
     <value>HDRIndicatorをお選びいただきありがとうございます。 このプログラムはオープンソースであり、無料です。 HDRIndicatorに自分で貢献することに興味がありますか？ 詳細については、以下のリンクにアクセスしてください。 また、以下の設定を確認してください。</value>
     <comment>The message of the first-run dialog</comment>
   </data>
-  <data name="firstRunPrivacyInfoLinkLabel" xml:space="preserve">
-    <value>どのような情報が送信されますか？</value>
-    <comment>The label of the hyperlink that shows which information will be sent on each update check</comment>
-  </data>
   <data name="firstRunStart" xml:space="preserve">
     <value>さあ行こう！</value>
     <comment>Button that starts the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>

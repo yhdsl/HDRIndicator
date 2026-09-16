@@ -34,7 +34,6 @@ namespace HDRIndicator
             headerLabel.Text = strings.firstRunHeading;
             messageLabel.Text = strings.firstRunMessage;
             allowUpdatesCheckBox.Text = strings.firstRunAllowUpdateCheck;
-            lnkLabel1.Text = strings.firstRunPrivacyInfoLinkLabel;
             lnkLabel2.Text = strings.firstRunContribute;
             okButton.Text = strings.firstRunStart;
             exitButton.Text = strings.firstRunExit;
@@ -82,7 +81,6 @@ namespace HDRIndicator
 
             Icon = (Icon)resources.GetObject("HDRIndicator_Icon");
 
-            lnkLabel1.LinkColor =
             lnkLabel2.LinkColor =
             dark ? Color.White : SystemColors.HotTrack;
 
@@ -104,11 +102,6 @@ namespace HDRIndicator
         {
             SettingsManager.Set("checkForUpdates", allowUpdatesCheckBox.Checked);
             SettingsManager.Save();
-        }
-
-        private void lnkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            Process.Start(URLs.VersionCheck);
         }
 
         private void okButton_Click(object sender, EventArgs e)

@@ -249,10 +249,6 @@
     <value>Thank you for choosing HDRIndicator! This program is open-source and free, always has been, always will be! Are you interested in contributing to HDRIndicator yourself? Visit the link below for more information! Also, please take a moment to review the settings below!</value>
     <comment>The message of the first-run dialog</comment>
   </data>
-  <data name="firstRunPrivacyInfoLinkLabel" xml:space="preserve">
-    <value>What information will be sent?</value>
-    <comment>The label of the hyperlink that shows which information will be sent on each update check</comment>
-  </data>
   <data name="firstRunStart" xml:space="preserve">
     <value>&amp;Let's go!</value>
     <comment>Button that starts the application. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>

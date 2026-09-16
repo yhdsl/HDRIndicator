@@ -367,15 +367,6 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die What information will be sent? ähnelt.
-        /// </summary>
-        internal static string firstRunPrivacyInfoLinkLabel {
-            get {
-                return ResourceManager.GetString("firstRunPrivacyInfoLinkLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Let&apos;s go! ähnelt.
         /// </summary>
         internal static string firstRunStart {

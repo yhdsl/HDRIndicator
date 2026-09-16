@@ -35,7 +35,6 @@ namespace HDRIndicator
             this.lnkLabel2 = new HDRIndicator.LnkLabel();
             this.messageLabel = new System.Windows.Forms.Label();
             this.allowUpdatesCheckBox = new HDRIndicator.BetterCheckBox();
-            this.lnkLabel1 = new HDRIndicator.LnkLabel();
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
             this.exitButton = new System.Windows.Forms.Button();
             this.okButton = new System.Windows.Forms.Button();
@@ -65,7 +64,6 @@ namespace HDRIndicator
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.lnkLabel1, 0, 5);
             this.tableLayoutPanel1.Controls.Add(this.allowUpdatesCheckBox, 0, 4);
             this.tableLayoutPanel1.Controls.Add(this.lnkLabel2, 0, 8);
             this.tableLayoutPanel1.Controls.Add(this.headerLabel, 0, 0);
@@ -132,20 +130,6 @@ namespace HDRIndicator
     " later)";
             this.allowUpdatesCheckBox.UseVisualStyleBackColor = false;
             this.allowUpdatesCheckBox.CheckedChanged += new System.EventHandler(this.allowUpdatesCheckBox_CheckedChanged);
-            // 
-            // lnkLabel1
-            // 
-            this.lnkLabel1.AutoSize = true;
-            this.tableLayoutPanel1.SetColumnSpan(this.lnkLabel1, 2);
-            this.lnkLabel1.LinkColor = System.Drawing.SystemColors.HotTrack;
-            this.lnkLabel1.Location = new System.Drawing.Point(13, 233);
-            this.lnkLabel1.Margin = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.lnkLabel1.Name = "lnkLabel1";
-            this.lnkLabel1.Size = new System.Drawing.Size(168, 15);
-            this.lnkLabel1.TabIndex = 1;
-            this.lnkLabel1.TabStop = true;
-            this.lnkLabel1.Text = "What information will be sent?";
-            this.lnkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkLabel1_LinkClicked);
             // 
             // flowLayoutPanel2
             // 
@@ -257,7 +241,6 @@ namespace HDRIndicator
         private System.Windows.Forms.Label messageLabel;
         private System.Windows.Forms.Button okButton;
         private BetterCheckBox allowUpdatesCheckBox;
-        private LnkLabel lnkLabel1;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel2;
         private System.Windows.Forms.Button exitButton;
         private LnkLabel lnkLabel2;
