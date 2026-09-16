@@ -142,19 +142,19 @@
     <comment>Tooltip for the checkbox next to the update button</comment>
   </data>
   <data name="backgroundColourActivatedButton" xml:space="preserve">
-    <value>アクティブ時の背景色</value>
+    <value>HDR 有効時の背景色</value>
     <comment>The caption for the "Background colour activated" button.</comment>
   </data>
   <data name="backgroundColourDeactivatedButton" xml:space="preserve">
-    <value>非アクティブ時の背景色</value>
+    <value>HDR 無効時の背景色</value>
     <comment>The caption for the "Background colour deactivated" button.</comment>
   </data>
   <data name="borderColourActivatedButton" xml:space="preserve">
-    <value>アクティブ時のボーダーカラー</value>
+    <value>HDR 有効時のボーダーカラー</value>
     <comment>The caption for the "Border colour activated" button.</comment>
   </data>
   <data name="borderColourDeactivatedButton" xml:space="preserve">
-    <value>非アクティブ時のボーダーカラー</value>
+    <value>HDR 無効時のボーダーカラー</value>
     <comment>The caption for the "Border colour deactivated" button.</comment>
   </data>
   <data name="borderThicknessGroup" xml:space="preserve">
@@ -266,11 +266,11 @@
     <comment>The title for the "Font" group box</comment>
   </data>
   <data name="foregroundColourActivatedButton" xml:space="preserve">
-    <value>アクティブ時のテキストカラー</value>
+    <value>HDR 有効時のテキストカラー</value>
     <comment>The caption for the "Text colour activated" button.</comment>
   </data>
   <data name="foregroundColourDeactivatedButton" xml:space="preserve">
-    <value>アクティブ時のテキストカラー</value>
+    <value>HDR 無効時のテキストカラー</value>
     <comment>The caption for the "Text colour deactivated" button.</comment>
   </data>
   <data name="generalIconBalloonText" xml:space="preserve">

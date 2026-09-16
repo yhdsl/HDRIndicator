@@ -7,12 +7,12 @@ searchForUpdatesAfterResume			Whether HDRIndicator should search for updates aft
 showNotificationOnAllScreens		:b:{Experimental:} Show notification on all screens instead of the screen containing the cursor
 supressEOLMessage					Internal. :b:{Do not change!}
 dontOverwriteApplicationOnUpdate	If true, restores the previous behaviour where on each update a new executable would be downloaded. If false, replaces the old executable.
-indBgColourActive					Background color of overlay when HDR is active
-indFgColourActive					Text color of overlay when HDR is active
-indBdColourActive					Border color of overlay when HDR is active
-indBgColourInactive				Background color of overlay when HDR is inactive
-indFgColourInactive				Text color of overlay when HDR is inactive
-indBdColourInactive				Border color of overlay when HDR is inactive
+indBgColourActive					Background color of overlay when HDR is enabled
+indFgColourActive					Text color of overlay when HDR is enabled
+indBdColourActive					Border color of overlay when HDR is enabled
+indBgColourInactive				Background color of overlay when HDR is disabled
+indFgColourInactive				Text color of overlay when HDR is disabled
+indBdColourInactive				Border color of overlay when HDR is disabled
 indFont							Overlay font
 indDisplayTime						Overlay display time
 indOpacity							Overlay opacity

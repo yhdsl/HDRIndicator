@@ -50,6 +50,7 @@ namespace HDRIndicator
         private HdrStatus hdrStatus = HdrStatus.Error;
         private bool hasHdrStatus;
         private bool hdrStatusMonitoringStarted;
+        private bool eolBannerVisible;
 
         public bool askCancel = true;
         private bool shouldClose = false;
@@ -116,11 +117,14 @@ namespace HDRIndicator
 #if DEBUG && _DEBUG_FEATURE_EOL
             unsupportedReason = 1;
             ApplyEOLStrings();
+            eolBannerVisible = true;
             tableLayoutPanel3.Visible = true;
 #else
-            tableLayoutPanel3.Visible = !SettingsManager.Get<bool>("supressEOLMessage") && Environment.OSVersion.Version < new Version(6, 3);
+            eolBannerVisible = !SettingsManager.Get<bool>("supressEOLMessage") && Environment.OSVersion.Version < new Version(6, 3);
+            tableLayoutPanel3.Visible = eolBannerVisible;
 #endif
             label1.Text = string.Format(label1.Text, GetOSName());
+            UpdateWarningBanner();
 
             var scale = Native.GetScalingFactor();
 
@@ -297,7 +301,8 @@ namespace HDRIndicator
 
                 if (supportStatus == "YES")
                 {
-                    tableLayoutPanel3.Visible = false;
+                    eolBannerVisible = false;
+                    UpdateWarningBanner();
                     return;
                 }
                 else
@@ -306,8 +311,9 @@ namespace HDRIndicator
 #endif
                 {
                     unsupportedReason = intReason;
+                    eolBannerVisible = true;
                     ApplyEOLStrings();
-                    tableLayoutPanel3.Visible = true;
+                    UpdateWarningBanner();
                 }
             }
             catch { }
@@ -574,14 +580,68 @@ namespace HDRIndicator
 
             tabControl1.UpdateItemSize();
 
-            ApplyEOLStrings();
+            UpdateWarningBanner();
         }
 
-        void ShowOverlay(IndicatorTrigger trigger)
+        private void UpdateWarningBanner()
         {
-            var isActive = trigger.NewState;
+            if (hdrStatus == HdrStatus.Unsupported)
+            {
+                label1.Text = strings.hdrUnsupported;
+                dismissButton.Visible = false;
+                tableLayoutPanel3.Visible = true;
+                return;
+            }
+
+            dismissButton.Visible = true;
+            tableLayoutPanel3.Visible = eolBannerVisible;
+            if (eolBannerVisible)
+                ApplyEOLStrings();
+        }
+
+        private void SetHdrSettingsEnabled(bool enabled)
+        {
+            // Keep the tab control and exit path available while the HDR-dependent
+            // settings are disabled.
+            SetControlTreeEnabled(tabPage1, enabled);
+            SetControlTreeEnabled(tabPage2, enabled);
+
+            startonlogonCheckBox.Enabled = enabled;
+            hideOnStartupCheckBox.Enabled = enabled;
+            localeComboBox.Enabled = enabled;
+            hideWindow.Enabled = enabled;
+            checkForUpdatesButton.Enabled = enabled;
+            checkForUpdatedCheckBox.Enabled = enabled;
+            darkModeCheckBox.Enabled = enabled && DarkModeProvider.SystemSupportsDarkMode;
+            searchOnResumeCheckBox.Enabled = enabled;
+            advSettingsButton.Enabled = enabled;
+            resetSettingsButton.Enabled = enabled;
+            dismissButton.Enabled = enabled;
+            exitApplication.Enabled = true;
+        }
+
+        private static void SetControlTreeEnabled(Control control, bool enabled)
+        {
+            control.Enabled = enabled;
+            foreach (Control child in control.Controls)
+                SetControlTreeEnabled(child, enabled);
+        }
+
+        void ShowOverlay(HdrStatus status, string message)
+        {
             int timeOut = SettingsManager.Get<int>("indDisplayTime");
-            var alwaysShow = false;
+            ShowOverlay(status, message, timeOut);
+        }
+
+        void ShowOverlay(HdrStatus status, string message, int timeOut)
+        {
+            var isActive = status == HdrStatus.Enabled;
+            var trigger = new IndicatorTrigger
+            {
+                Status = status,
+                DisplayText = message
+            };
+
             if (Application.OpenForms.OfType<IndicatorOverlay>().Any() && Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).Any())
             {
                 IndicatorOverlay indicatorOverlay = Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).First();
@@ -595,7 +655,6 @@ namespace HDRIndicator
                     , SettingsManager.GetOrDefault<Font>("indFont")
                     , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
                     , SettingsManager.Get<int>("indOpacity")
-                    , alwaysShow
                 );
             }
             else
@@ -610,7 +669,6 @@ namespace HDRIndicator
                     , SettingsManager.GetOrDefault<Font>("indFont")
                     , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
                     , SettingsManager.Get<int>("indOpacity")
-                    , alwaysShow
                 );
             }
         }
@@ -620,46 +678,7 @@ namespace HDRIndicator
             int timeOut = SettingsManager.Get<int>("indDisplayTime");
             if (timeOut < 0)
                 timeOut = 2000;
-            var alwaysShow = false;
-            if (Application.OpenForms.OfType<IndicatorOverlay>().Any() && Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).Any())
-            {
-                IndicatorOverlay indicatorOverlay = Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).First();
-                indicatorOverlay.UpdateIndicator(
-                      new IndicatorTrigger()
-                      {
-                          DisplayText = message,
-                          Key = IndicatorKey.None
-                      }
-                    , timeOut
-                    , SettingsManager.Get<Color>("indBgColourInactive")
-                    , SettingsManager.Get<Color>("indFgColourInactive")
-                    , SettingsManager.Get<Color>("indFgColourInactive")
-                    , SettingsManager.Get<int>("bdSize")
-                    , SettingsManager.GetOrDefault<Font>("indFont")
-                    , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
-                    , SettingsManager.Get<int>("indOpacity")
-                    , alwaysShow
-                );
-            }
-            else
-            {
-                IndicatorOverlay indicatorOverlay = new IndicatorOverlay(
-                      new IndicatorTrigger()
-                      {
-                          DisplayText = message,
-                          Key = IndicatorKey.None
-                      }
-                    , timeOut
-                    , SettingsManager.Get<Color>("indBgColourInactive")
-                    , SettingsManager.Get<Color>("indFgColourInactive")
-                    , SettingsManager.Get<Color>("indFgColourInactive")
-                    , SettingsManager.Get<int>("bdSize")
-                    , SettingsManager.GetOrDefault<Font>("indFont")
-                    , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
-                    , SettingsManager.Get<int>("indOpacity")
-                    , alwaysShow
-                );
-            }
+            ShowOverlay(HdrStatus.Error, message, timeOut);
         }
 
         void handleVersion(string xmlData)
@@ -741,7 +760,7 @@ namespace HDRIndicator
             }
 
             checkForUpdatesButton.Text = strings.checkForUpdates;
-            checkForUpdatesButton.Enabled = true;
+            checkForUpdatesButton.Enabled = hdrStatus != HdrStatus.Unsupported;
         }
 
         void doVersionCheck(bool isManualCheck)
@@ -809,6 +828,8 @@ namespace HDRIndicator
             hdrStatus = status;
             hasHdrStatus = true;
             SetHdrStatusIcon(status);
+            SetHdrSettingsEnabled(status != HdrStatus.Unsupported);
+            UpdateWarningBanner();
 
             if (status == HdrStatus.Error)
             {
@@ -819,12 +840,7 @@ namespace HDRIndicator
 
             if (statusChanged)
             {
-                ShowOverlay(new IndicatorTrigger
-                {
-                    DisplayText = GetHdrStatusText(status),
-                    NewState = status == HdrStatus.Enabled,
-                    Key = IndicatorKey.Hdr
-                });
+                ShowOverlay(status, GetHdrStatusText(status));
             }
         }
 
@@ -1000,6 +1016,10 @@ namespace HDRIndicator
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (hdrStatus == HdrStatus.Unsupported)
+                return;
+
+            eolBannerVisible = false;
             tableLayoutPanel3.Hide();
         }
 

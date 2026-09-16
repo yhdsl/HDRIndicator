@@ -310,7 +310,7 @@ namespace HDRIndicator
             BringToFrontNoFocus();
         }
 
-        public IndicatorOverlay(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity, bool alwaysShow)
+        public IndicatorOverlay(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity)
         {
             var ret = 0;
 
@@ -330,7 +330,7 @@ namespace HDRIndicator
             var op = indOpacity / 100d;
             lastOpacity = op;
             ret |= SetOpacity(op);
-            if (timeoutInMs < 0 || alwaysShow)
+            if (timeoutInMs < 0)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;
@@ -414,7 +414,7 @@ namespace HDRIndicator
         }
 
 
-        public void UpdateIndicator(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity, bool alwaysShow)
+        public void UpdateIndicator(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity)
         {
             pos = position;
             var op = indOpacity / 100d;
@@ -423,7 +423,7 @@ namespace HDRIndicator
             contentLabel.Text = trigger.DisplayText;
             Font = font;
             opacity_timer_value = 2.0;
-            if (timeoutInMs < 0 || alwaysShow)
+            if (timeoutInMs < 0)
             {
                 windowCloseTimer.Enabled = false;
                 fadeTimer.Enabled = false;
