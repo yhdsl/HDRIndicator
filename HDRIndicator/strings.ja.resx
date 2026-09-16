@@ -214,7 +214,7 @@
     <comment>The message to display on application exit</comment>
   </data>
   <data name="firstRunAllowUpdateCheck" xml:space="preserve">
-    <value>HDRIndicatorがオンラインで更新を定期的にチェックできるようにします（後で変更できます）</value>
+    <value>HDRIndicatorがオンラインで更新を定期的にチェックできるようにします (後で変更できます)</value>
     <comment>Label of the checkbox that determines whether or not CLI should search for updates</comment>
   </data>
   <data name="firstRunColorSchemeDark" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>Overlay text shown when HDR is not supported.</comment>
   </data>
   <data name="hdrStatusError" xml:space="preserve">
-    <value>HDR の状態を確認できません。HDRCmd.exe が存在することを確認してください。</value>
+    <value>HDR の状態を確認できません。HDRCmd.exe がソフトウェアのルートディレクトリに配置されていることを確認してください。</value>
     <comment>Overlay text shown when HDRCmd.exe cannot provide a status.</comment>
   </data>
   <data name="headerWarning" xml:space="preserve">
@@ -306,7 +306,7 @@
     <comment>Generic label for No button</comment>
   </data>
   <data name="ok" xml:space="preserve">
-    <value>OK(&amp;O)</value>
+    <value>はい(&amp;O)</value>
     <comment>Generic label for OK button</comment>
   </data>
   <data name="opacity" xml:space="preserve">
@@ -339,11 +339,11 @@
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
   </data>
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
-    <value>更新履歴を検索する(&amp;U)</value>
+    <value>再開時にアップデートを確認する(&amp;U)</value>
     <comment>Label of options checkbox for update search after resume</comment>
   </data>
   <data name="settingsChangedToolTip" xml:space="preserve">
-    <value>設定が移動しました！ ここにあるこれらのタブでそれらを見つけることができます！</value>
+    <value>設定ページが更新されました！対応する設定は上のタブから確認できます！</value>
     <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
   </data>
   <data name="startOnLogon" xml:space="preserve">

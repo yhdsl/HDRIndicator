@@ -170,7 +170,7 @@
     <comment>The caption for the button that manually checks for updates. The character after the "&amp;" is the hotkey that is used with the ALT key.</comment>
   </data>
   <data name="checkingForUpdates" xml:space="preserve">
-    <value>正在检查更新…</value>
+    <value>正在检查更新...</value>
     <comment>The caption for the "Check for updates" button when it's searching for updates.</comment>
   </data>
   <data name="close" xml:space="preserve">
@@ -214,7 +214,7 @@
     <comment>The message to display on application exit</comment>
   </data>
   <data name="firstRunAllowUpdateCheck" xml:space="preserve">
-    <value>允许 HDRIndicator 定期联网检查更新（稍后可修改）</value>
+    <value>允许 HDRIndicator 定期联网检查更新 (稍后可修改)</value>
     <comment>Label of the checkbox that determines whether or not CLI should search for updates</comment>
   </data>
   <data name="firstRunColorSchemeDark" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>Overlay text shown when HDR is not supported.</comment>
   </data>
   <data name="hdrStatusError" xml:space="preserve">
-    <value>无法查询 HDR 状态，请确认 HDRCmd.exe 存在。</value>
+    <value>无法查询 HDR 状态，请确认 HDRCmd.exe 已被放置在软件根目录。</value>
     <comment>Overlay text shown when HDRCmd.exe cannot provide a status.</comment>
   </data>
   <data name="headerWarning" xml:space="preserve">
@@ -306,7 +306,7 @@
     <comment>Generic label for No button</comment>
   </data>
   <data name="ok" xml:space="preserve">
-    <value>好 (&amp;O)</value>
+    <value>是 (&amp;O)</value>
     <comment>Generic label for OK button</comment>
   </data>
   <data name="opacity" xml:space="preserve">
@@ -339,11 +339,11 @@
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
   </data>
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
-    <value>再次开启介面时检查更新 (&amp;U)</value>
+    <value>再次开启页面时检查更新 (&amp;U)</value>
     <comment>Label of options checkbox for update search after resume</comment>
   </data>
   <data name="settingsChangedToolTip" xml:space="preserve">
-    <value>设定介面已更新！现在可于顶部页签找到各个对应设置！</value>
+    <value>设定页面已更新！现在可于顶部页签找到各个对应设置！</value>
     <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
   </data>
   <data name="startOnLogon" xml:space="preserve">

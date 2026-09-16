@@ -286,7 +286,7 @@
     <comment>Overlay text shown when HDR is not supported.</comment>
   </data>
   <data name="hdrStatusError" xml:space="preserve">
-    <value>Unable to query HDR status. Make sure HDRCmd.exe is available.</value>
+    <value>Unable to query HDR status. Make sure HDRCmd.exe is placed in the application root directory.</value>
     <comment>Overlay text shown when HDRCmd.exe cannot provide a status.</comment>
   </data>
   <data name="headerWarning" xml:space="preserve">
@@ -306,7 +306,7 @@
     <comment>Generic label for No button</comment>
   </data>
   <data name="ok" xml:space="preserve">
-    <value>&amp;OK</value>
+    <value>&amp;Yes</value>
     <comment>Generic label for OK button</comment>
   </data>
   <data name="opacity" xml:space="preserve">
@@ -339,11 +339,11 @@ Do you want to reset all settings now?</value>
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
   </data>
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
-    <value>Search for &amp;updates on resume</value>
+    <value>Check for &amp;updates when the application resumes</value>
     <comment>Label of options checkbox for update search after resume</comment>
   </data>
   <data name="settingsChangedToolTip" xml:space="preserve">
-    <value>The settings have moved! You will now find them in these tabs up here!</value>
+    <value>The settings page has been updated! You can now find the corresponding settings in the tabs above!</value>
     <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
   </data>
   <data name="startOnLogon" xml:space="preserve">
