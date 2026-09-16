@@ -70,7 +70,7 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator (Fork CapsLockIndicator, using HDRCmd) ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator (a CapsLockIndicator fork powered by HDRCmd) ähnelt.
         /// </summary>
         internal static string appName {
             get {

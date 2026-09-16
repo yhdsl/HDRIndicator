@@ -122,7 +122,7 @@
     <comment>Shown in a popup when toggling dark mode</comment>
   </data>
   <data name="appName" xml:space="preserve">
-    <value>HDRIndicator (CapsLockIndicator のフォーク、HDRCmd を使用)</value>
+    <value>HDRIndicator（CapsLockIndicator をベースに HDRCmd で動作）</value>
     <comment>The application name shown in the General page.</comment>
   </data>
   <data name="advancedSettings" xml:space="preserve">

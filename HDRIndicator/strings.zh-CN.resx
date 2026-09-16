@@ -122,7 +122,7 @@
     <comment>Shown in a popup when toggling dark mode</comment>
   </data>
   <data name="appName" xml:space="preserve">
-    <value>HDRIndicator（Fork CapsLockIndicator，使用 HDRCmd）</value>
+    <value>HDRIndicator (基于 CapsLockIndicator，由 HDRCmd 驱动)</value>
     <comment>The application name shown in the General page.</comment>
   </data>
   <data name="advancedSettings" xml:space="preserve">
