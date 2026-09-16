@@ -5,6 +5,8 @@
  */
 using Microsoft.Win32;
 using System;
+using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -51,6 +53,19 @@ namespace HDRIndicator
 
             if (mutex.WaitOne(TimeSpan.Zero, true)) // No instance is open
             {
+                if (!File.Exists(HdrCmdClient.DefaultExecutablePath))
+                {
+                    var selectedLanguage = SettingsManager.GetOrDefault<string>("selectedLanguage");
+                    if (selectedLanguage == "zh-CN" || selectedLanguage == "ja")
+                        Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(selectedLanguage);
+
+                    Application.EnableVisualStyles();
+                    MessageBox.Show(strings.hdrStatusError, "HDRIndicator", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    mutex.ReleaseMutex();
+                    mutex.Dispose();
+                    return;
+                }
+
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 

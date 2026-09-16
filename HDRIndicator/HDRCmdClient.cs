@@ -26,8 +26,13 @@ namespace HDRIndicator
         private readonly int timeoutMilliseconds;
         private int queryInProgress;
 
+        public static string DefaultExecutablePath
+        {
+            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "HDRCmd.exe"); }
+        }
+
         public HdrCmdClient()
-            : this(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "HDRCmd.exe"), DefaultTimeoutMilliseconds)
+            : this(DefaultExecutablePath, DefaultTimeoutMilliseconds)
         {
         }
 
