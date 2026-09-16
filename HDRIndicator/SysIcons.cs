@@ -38,8 +38,8 @@ namespace HDRIndicator
         {
             public uint cbSize;
             public IntPtr hIcon;
-            public long iSysIconIndex;
-            public long iIcon;
+            public int iSysIconIndex;
+            public int iIcon;
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = MAX_PATH)]
             public string szPath;
         }
