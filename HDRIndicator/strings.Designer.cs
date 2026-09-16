@@ -70,6 +70,15 @@ namespace HDRIndicator {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator (Fork CapsLockIndicator, using HDRCmd) ähnelt.
+        /// </summary>
+        internal static string appName {
+            get {
+                return ResourceManager.GetString("appName", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Advanced Settings ähnelt.
         /// </summary>
         internal static string advancedSettings {
@@ -628,6 +637,15 @@ namespace HDRIndicator {
             }
         }
         
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Visit HDRIndicator website ähnelt.
+        /// </summary>
+        internal static string visitWebsite {
+            get {
+                return ResourceManager.GetString("visitWebsite", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Yes ähnelt.
         /// </summary>

@@ -331,6 +331,7 @@ namespace HDRIndicator
 
         void ApplyLocales()
         {
+            appNameLabel.Text = strings.appName;
             hideWindow.Text = strings.hideWindow;
             exitApplication.Text = strings.exitApplication;
             checkForUpdatesButton.Text = strings.checkForUpdates;
@@ -342,6 +343,7 @@ namespace HDRIndicator
             exitMenuItem.Text = strings.contextMenuExit;
             hideOnStartupCheckBox.Text = strings.hideOnStartup;
             mainToolTip.SetToolTip(checkForUpdatedCheckBox, strings.autoCheckForUpdates);
+            mainToolTip.SetToolTip(appNameLabel, strings.visitWebsite);
             displayTimeGroup.Text = strings.displayTime;
             opacityGroup.Text = strings.opacity;
             fontGroupBox.Text = strings.fontGroup;

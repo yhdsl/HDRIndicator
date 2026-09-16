@@ -218,7 +218,7 @@ namespace HDRIndicator
             this.appNameLabel.Size = new System.Drawing.Size(111, 15);
             this.appNameLabel.TabIndex = 5;
             this.appNameLabel.TabStop = true;
-            this.appNameLabel.Text = "HDRIndicator";
+            this.appNameLabel.Text = "HDRIndicator (Fork CapsLockIndicator, using HDRCmd)";
             this.mainToolTip.SetToolTip(this.appNameLabel, "Visit HDRIndicator website");
             this.appNameLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.appNameLabel_LinkClicked);
             // 
@@ -1041,7 +1041,7 @@ namespace HDRIndicator
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(614, 693);
             this.tabPage3.TabIndex = 2;
-            this.tabPage3.Tag = "340";
+            this.tabPage3.Tag = "220";
             this.tabPage3.Text = "general";
             // 
             // tabPage1

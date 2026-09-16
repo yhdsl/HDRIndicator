@@ -121,6 +121,10 @@
     <value>Adjusting color scheme... Please wait...</value>
     <comment>Shown in a popup when toggling dark mode</comment>
   </data>
+  <data name="appName" xml:space="preserve">
+    <value>HDRIndicator (Fork CapsLockIndicator, using HDRCmd)</value>
+    <comment>The application name shown in the General page.</comment>
+  </data>
   <data name="advancedSettings" xml:space="preserve">
     <value>Advanced Settings</value>
     <comment>Label of the hyperlink that opens the settings file</comment>
@@ -365,6 +369,10 @@ Do you want to reset all settings now?</value>
   <data name="openRelease" xml:space="preserve">
     <value>&amp;Open release page</value>
     <comment>The caption for the button that opens the GitHub Releases page.</comment>
+  </data>
+  <data name="visitWebsite" xml:space="preserve">
+    <value>Visit HDRIndicator website</value>
+    <comment>Tooltip for the application name link.</comment>
   </data>
   <data name="yes" xml:space="preserve">
     <value>&amp;Yes</value>
