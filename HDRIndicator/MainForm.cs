@@ -49,7 +49,6 @@ namespace HDRIndicator
         private bool shouldClose = false;
 
         readonly string version;
-        readonly string oldVersion;
 
         public MainForm()
         {
@@ -79,10 +78,6 @@ namespace HDRIndicator
             {
                 SettingsManager.Set("upgradeRequired", false);
             }
-
-            oldVersion = SettingsManager.Get<string>("versionNo");
-
-            SettingsManager.Set("versionNo", version);
 
             generalIcon.ContextMenu = contextMenu1;
 
@@ -168,11 +163,6 @@ namespace HDRIndicator
             darkModeCheckBox.CheckedChanged += DarkModeCheckBox_CheckedChanged;
             searchOnResumeCheckBox.CheckedChanged += SearchOnResumeCheckBox_CheckedChanged;
 
-            var oldVersionVer = Version.Parse(oldVersion);
-
-            if (oldVersionVer < Versions.SettingsToTabs)
-                tutorialTimer.Start();
-
             tabControl1.SelectedIndexChanged += TabControl1_SelectedIndexChanged;
 
             if (!SettingsManager.Get<bool>("hideOnStartup"))
@@ -193,28 +183,6 @@ namespace HDRIndicator
             var sz = ClientSize;
             sz.Height = (int)(int.Parse(tabControl1.SelectedTab.Tag.ToString()) * DPIHelper.GetScalingFactorPercent(Handle));
             ClientSize = sz;
-        }
-
-        private void tutorialTimer_Tick(object sender, EventArgs e)
-        {
-            var pt = GetRectCenter(tabControl1.GetTabRect(1));
-            tutorialTimer.Stop();
-            tutorialToolTip.Active = true;
-            // Hack to fix incorrect step/tip placement on first invokation
-            // See: https://stackoverflow.com/a/8716963
-            tutorialToolTip.Show(string.Empty, tabControl1, pt, 1);
-            tutorialToolTip.Show(
-                strings.settingsChangedToolTip,
-                tabControl1,
-                pt, 6000);
-        }
-
-        private Point GetRectCenter(Rectangle rectangle)
-        {
-            var p = new Point();
-            p.X = rectangle.X + rectangle.Width / 2;
-            p.Y = rectangle.Y + rectangle.Height / 2;
-            return p;
         }
 
         protected override void OnClosing(CancelEventArgs e)

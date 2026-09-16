@@ -566,15 +566,6 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The settings have moved! You will now find them in these tabs up here! ähnelt.
-        /// </summary>
-        internal static string settingsChangedToolTip {
-            get {
-                return ResourceManager.GetString("settingsChangedToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Start on logon ähnelt.
         /// </summary>
         internal static string startOnLogon {

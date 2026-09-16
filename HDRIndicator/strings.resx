@@ -338,10 +338,6 @@ Do you want to reset all settings now?</value>
     <value>Check for &amp;updates when the application resumes</value>
     <comment>Label of options checkbox for update search after resume</comment>
   </data>
-  <data name="settingsChangedToolTip" xml:space="preserve">
-    <value>The settings page has been updated! You can now find the corresponding settings in the tabs above!</value>
-    <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
-  </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>Start on logon</value>
     <comment>The label for the check box that enables or disabled the auto start.</comment>

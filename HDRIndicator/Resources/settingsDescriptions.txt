@@ -16,6 +16,5 @@ indDisplayTime						Overlay display time
 indOpacity							Overlay opacity
 indPadding							The padding of the overlay (the space between the window and the text)
 bdSize								Overlay border width
-versionNo							Internal. :b:{Do not change!}
 overlayPosition						Position of the overlay
 selectedLanguage					Selected language

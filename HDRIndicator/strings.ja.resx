@@ -338,10 +338,6 @@
     <value>再開時にアップデートを確認する(&amp;U)</value>
     <comment>Label of options checkbox for update search after resume</comment>
   </data>
-  <data name="settingsChangedToolTip" xml:space="preserve">
-    <value>設定ページが更新されました！対応する設定は上のタブから確認できます！</value>
-    <comment>The tutorial tooltip shown when upgrading to 3.13.0.0</comment>
-  </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>ログオン時に開始</value>
     <comment>The label for the check box that enables or disabled the auto start.</comment>

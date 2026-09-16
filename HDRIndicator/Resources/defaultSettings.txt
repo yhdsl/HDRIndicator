@@ -16,6 +16,5 @@ i:indDisplayTime=500
 i:indOpacity=100
 i:bdSize=4
 p:indPadding=24;12;24;12
-s:versionNo=1.0.0.0
 s:overlayPosition=BottomRight
 s:selectedLanguage=

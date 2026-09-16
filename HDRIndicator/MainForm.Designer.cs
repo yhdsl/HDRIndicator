@@ -114,8 +114,6 @@ namespace HDRIndicator
             this.searchOnResumeCheckBox = new HDRIndicator.BetterCheckBox();
             this.advSettingsButton = new System.Windows.Forms.Button();
             this.resetSettingsButton = new System.Windows.Forms.Button();
-            this.tutorialToolTip = new HDRIndicator.BetterToolTip(this.components);
-            this.tutorialTimer = new System.Windows.Forms.Timer(this.components);
             this.generalIconContextMenuStrip.SuspendLayout();
             this.aboutPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.logo)).BeginInit();
@@ -1153,17 +1151,6 @@ namespace HDRIndicator
             this.resetSettingsButton.UseVisualStyleBackColor = true;
             this.resetSettingsButton.Click += new System.EventHandler(this.resetSettingsButton_Click);
             // 
-            // tutorialToolTip
-            // 
-            this.tutorialToolTip.IsBalloon = true;
-            this.tutorialToolTip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
-            this.tutorialToolTip.ToolTipTitle = "HDRIndicator";
-            // 
-            // tutorialTimer
-            // 
-            this.tutorialTimer.Interval = 1000;
-            this.tutorialTimer.Tick += new System.EventHandler(this.tutorialTimer_Tick);
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -1307,8 +1294,6 @@ namespace HDRIndicator
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
-        private BetterToolTip tutorialToolTip;
-        private System.Windows.Forms.Timer tutorialTimer;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel6;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
