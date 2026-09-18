@@ -8,14 +8,64 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Check out HDRIndicator
         uses: actions/checkout@v4
 
-      - name: Set up MSBuild
-        uses: microsoft/setup-msbuild@v2
+      - name: Install Visual Studio 2019 Build Tools 16.11.60
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $installerPath = Join-Path $env:RUNNER_TEMP 'vs_BuildTools_16.11.60.exe'
+          $installerUri = 'https://download.visualstudio.microsoft.com/download/pr/e2324e87-3765-4b14-85e5-1234d99f6254/56c889adadf638062ef8e7b9421a988e8cb5441b3730e5ed28f777a538d9f69e/vs_BuildTools.exe'
+          $expectedSha256 = '56c889adadf638062ef8e7b9421a988e8cb5441b3730e5ed28f777a538d9f69e'
+
+          Invoke-WebRequest -Uri $installerUri -OutFile $installerPath
+          $actualSha256 = (Get-FileHash -LiteralPath $installerPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actualSha256 -ne $expectedSha256) {
+            throw "Visual Studio installer SHA-256 mismatch. Expected '$expectedSha256', got '$actualSha256'."
+          }
+
+          $arguments = @(
+            '--quiet'
+            '--wait'
+            '--norestart'
+            '--nocache'
+            '--installPath'
+            'C:\VS2019BuildTools'
+            '--add'
+            'Microsoft.VisualStudio.Workload.ManagedDesktopBuildTools'
+            '--add'
+            'Microsoft.Net.Component.4.7.1.TargetingPack'
+          )
+          $process = Start-Process -FilePath $installerPath -ArgumentList $arguments -Wait -PassThru
+          if ($process.ExitCode -notin @(0, 3010)) {
+            throw "Visual Studio Build Tools installation failed with exit code $($process.ExitCode)."
+          }
+
+      - name: Verify Visual Studio 2019 version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $version = (& $vswhere -products * -version '[16.11,16.12)' -requires Microsoft.Component.MSBuild -latest -property installationVersion | Out-String).Trim()
+          if ($version -ne '16.11.37627.13') {
+            throw "Expected Visual Studio 2019 version 16.11.37627.13, found '$version'."
+          }
+
+          $targetingPack = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.1'
+          if (-not (Test-Path -LiteralPath $targetingPack -PathType Container)) {
+            throw "The .NET Framework 4.7.1 targeting pack was not installed: $targetingPack"
+          }
+
+      - name: Set up MSBuild from Visual Studio 2019
+        uses: microsoft/setup-msbuild@v3
+        with:
+          vs-version: '[16.11,16.12)'
 
       - name: Build HDRIndicator
         shell: pwsh
