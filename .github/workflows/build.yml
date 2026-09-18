@@ -148,14 +148,6 @@ jobs:
           }
           Copy-Item -LiteralPath $gplLicense -Destination (Join-Path $staging 'LICENSE-HDRTray.md')
 
-          foreach ($documentation in @('README.md')) {
-            $documentationPath = Join-Path $workspace $documentation
-            if (-not (Test-Path -LiteralPath $documentationPath -PathType Leaf)) {
-              throw "Documentation file does not exist: $documentationPath"
-            }
-            Copy-Item -LiteralPath $documentationPath -Destination (Join-Path $staging $documentation)
-          }
-
           $applicationVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo(
             (Join-Path $staging 'HDRIndicator.exe')
           ).FileVersion
