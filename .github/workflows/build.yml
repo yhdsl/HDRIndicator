@@ -1,0 +1,179 @@
+name: Build HDRIndicator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out HDRIndicator
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build HDRIndicator
+        shell: pwsh
+        run: msbuild HDRIndicator.sln /t:Rebuild /m /p:Configuration=Release /p:Platform="Any CPU"
+
+      - name: Download latest HDRTray release binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $apiUri = 'https://api.github.com/repos/res2k/HDRTray/releases/latest'
+          $headers = @{
+            Accept = 'application/vnd.github+json'
+            'User-Agent' = 'HDRIndicator-GitHub-Action'
+          }
+          $release = Invoke-RestMethod -Uri $apiUri -Headers $headers
+          if ($null -eq $release.assets) {
+            throw 'The latest HDRTray release has no downloadable assets.'
+          }
+
+          $zipAssets = @($release.assets | Where-Object {
+            $_.name -like 'HDRTray-*.zip' -and $_.content_type -eq 'application/zip'
+          })
+          if ($zipAssets.Count -ne 1) {
+            $assetNames = @($release.assets | ForEach-Object { $_.name }) -join ', '
+            throw "Expected exactly one HDRTray release ZIP, found $($zipAssets.Count): $assetNames"
+          }
+
+          $archivePath = Join-Path $env:RUNNER_TEMP 'HDRTray-latest.zip'
+          $extractDirectory = Join-Path $env:RUNNER_TEMP 'HDRTray-latest'
+          $binaryDirectory = Join-Path $env:RUNNER_TEMP 'HDRTray-binaries'
+          foreach ($path in @($archivePath, $extractDirectory, $binaryDirectory)) {
+            if (Test-Path -LiteralPath $path) {
+              Remove-Item -LiteralPath $path -Recurse -Force
+            }
+          }
+          New-Item -ItemType Directory -Path $extractDirectory, $binaryDirectory -Force | Out-Null
+
+          Invoke-WebRequest -Uri $zipAssets[0].browser_download_url -Headers $headers -OutFile $archivePath
+          Expand-Archive -LiteralPath $archivePath -DestinationPath $extractDirectory -Force
+
+          foreach ($executableName in @('HDRCmd.exe', 'HDRTray.exe')) {
+            $matches = @(Get-ChildItem -LiteralPath $extractDirectory -Filter $executableName -File -Recurse)
+            if ($matches.Count -ne 1) {
+              throw "Expected exactly one $executableName in the HDRTray release ZIP, found $($matches.Count)."
+            }
+            Copy-Item -LiteralPath $matches[0].FullName -Destination (Join-Path $binaryDirectory $executableName)
+          }
+
+          Add-Content -Path $env:GITHUB_ENV -Value "HDRTRAY_BINARY_DIRECTORY=$binaryDirectory"
+          Add-Content -Path $env:GITHUB_ENV -Value "HDRTRAY_RELEASE_TAG=$($release.tag_name)"
+
+      - name: Stage release package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          $workspace = $env:GITHUB_WORKSPACE
+          $buildOutput = Join-Path $workspace 'HDRIndicator\bin\Release'
+          $staging = Join-Path $workspace 'staging\HDRIndicator'
+
+          if (-not (Test-Path -LiteralPath $buildOutput -PathType Container)) {
+            throw "Build output directory does not exist: $buildOutput"
+          }
+
+          if (Test-Path -LiteralPath $staging) {
+            Remove-Item -LiteralPath $staging -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path $staging -Force | Out-Null
+
+          $requiredBuildFiles = @(
+            'HDRIndicator.exe',
+            'HDRIndicator.exe.config',
+            'HDRIndicator.ico'
+          )
+
+          foreach ($fileName in $requiredBuildFiles) {
+            $source = Join-Path $buildOutput $fileName
+            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+              throw "Required build output does not exist: $source"
+            }
+            Copy-Item -LiteralPath $source -Destination (Join-Path $staging $fileName)
+          }
+
+          $repositoryIconDirectory = Join-Path $workspace 'icons'
+          foreach ($iconName in @('hdr.ico', 'sdr.ico')) {
+            $source = Join-Path $repositoryIconDirectory $iconName
+            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+              throw "Required repository icon does not exist: $source"
+            }
+            Copy-Item -LiteralPath $source -Destination (Join-Path $staging $iconName)
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:HDRTRAY_BINARY_DIRECTORY)) {
+            throw 'HDRTray release binaries were not downloaded.'
+          }
+          foreach ($executableName in @('HDRCmd.exe', 'HDRTray.exe')) {
+            $source = Join-Path $env:HDRTRAY_BINARY_DIRECTORY $executableName
+            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+              throw "Downloaded HDRTray executable does not exist: $source"
+            }
+            Copy-Item -LiteralPath $source -Destination (Join-Path $staging $executableName)
+          }
+
+          foreach ($culture in @('ja', 'zh-CN')) {
+            $cultureSource = Join-Path $buildOutput $culture
+            if (-not (Test-Path -LiteralPath $cultureSource -PathType Container)) {
+              throw "Resource directory does not exist: $cultureSource"
+            }
+
+            $satellitePath = Join-Path $cultureSource 'HDRIndicator.resources.dll'
+            if (-not (Test-Path -LiteralPath $satellitePath -PathType Leaf)) {
+              throw "No resource satellite assembly was built for culture '$culture'."
+            }
+
+            $cultureDestination = Join-Path $staging $culture
+            New-Item -ItemType Directory -Path $cultureDestination -Force | Out-Null
+            Copy-Item -LiteralPath $satellitePath -Destination (Join-Path $cultureDestination 'HDRIndicator.resources.dll')
+          }
+
+          $apacheLicense = Join-Path $workspace 'LICENSE-CapsLockIndicator'
+          if (-not (Test-Path -LiteralPath $apacheLicense -PathType Leaf)) {
+            throw "Apache-2.0 license file does not exist: $apacheLicense"
+          }
+          Copy-Item -LiteralPath $apacheLicense -Destination (Join-Path $staging 'LICENSE-CapsLockIndicator')
+
+          $gplLicense = Join-Path $workspace 'LICENSE-HDRTray.md'
+          if (-not (Test-Path -LiteralPath $gplLicense -PathType Leaf)) {
+            throw "The external-component license file does not exist: $gplLicense"
+          }
+          Copy-Item -LiteralPath $gplLicense -Destination (Join-Path $staging 'LICENSE-HDRTray.md')
+
+          foreach ($documentation in @('README.md')) {
+            $documentationPath = Join-Path $workspace $documentation
+            if (-not (Test-Path -LiteralPath $documentationPath -PathType Leaf)) {
+              throw "Documentation file does not exist: $documentationPath"
+            }
+            Copy-Item -LiteralPath $documentationPath -Destination (Join-Path $staging $documentation)
+          }
+
+          $applicationVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo(
+            (Join-Path $staging 'HDRIndicator.exe')
+          ).FileVersion
+          if ([string]::IsNullOrWhiteSpace($applicationVersion)) {
+            throw 'The built executable does not contain a file version.'
+          }
+
+          $stagingRoot = Split-Path -Path $staging -Parent
+          $archiveName = "HDRIndicator-$applicationVersion-windows.zip"
+          $archivePath = Join-Path $stagingRoot $archiveName
+          if (Test-Path -LiteralPath $archivePath) {
+            Remove-Item -LiteralPath $archivePath -Force
+          }
+          Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $archivePath -CompressionLevel Optimal
+
+      - name: Upload HDRIndicator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HDRIndicator-windows-${{ github.run_id }}
+          path: staging/HDRIndicator-*.zip
+          if-no-files-found: error
