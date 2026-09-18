@@ -17,4 +17,4 @@ i:indOpacity=100
 i:bdSize=4
 p:indPadding=24;12;24;12
 s:overlayPosition=BottomRight
-s:selectedLanguage=
+s:selectedLanguage=__default
