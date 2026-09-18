@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle ("HDRIndicator")]
 [assembly: AssemblyDescription("A small utility that indicates whether Windows HDR is enabled.")]
 [assembly: AssemblyConfiguration ("")]
-[assembly: AssemblyCompany ("Jonas Kohl")]
+[assembly: AssemblyCompany ("YHDSL")]
 [assembly: AssemblyProduct ("HDRIndicator")]
 [assembly: AssemblyCopyright("© 2026 YHDSL / All rights reserved")]
 [assembly: AssemblyTrademark ("")]
