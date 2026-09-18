@@ -115,8 +115,10 @@ namespace HDRIndicator
         private IndicatorDisplayPosition pos = IndicatorDisplayPosition.BottomRight;
 
         const int WINDOW_MARGIN = 16;
+        const int FADE_TIMER_INTERVAL = 25;
         private double lastOpacity = 1;
         double opacity_timer_value = 2.0;
+        double opacity_timer_step = 0.1;
 
         Color BorderColour = Color.FromArgb(
             0xFF,
@@ -278,6 +280,12 @@ namespace HDRIndicator
             //DwmSetWindowAttribute(Handle, attribute, ref preference, sizeof(uint));
         }
 
+        private void ConfigureFadeTimer(int timeoutInMs)
+        {
+            fadeTimer.Interval = FADE_TIMER_INTERVAL;
+            opacity_timer_step = 2d * FADE_TIMER_INTERVAL / Math.Max(1, timeoutInMs);
+        }
+
         public IndicatorOverlay(IndicatorTrigger trigger, int timeoutInMs, IndicatorDisplayPosition position)
         {
             pos = position;
@@ -303,7 +311,7 @@ namespace HDRIndicator
             else
             {
                 windowCloseTimer.Interval = timeoutInMs;
-                fadeTimer.Interval = (int)Math.Floor((decimal)(timeoutInMs / 20));
+                ConfigureFadeTimer(timeoutInMs);
             }
             ClickThroughWindow();
             RecalculateSize();
@@ -338,7 +346,7 @@ namespace HDRIndicator
             else
             {
                 windowCloseTimer.Interval = timeoutInMs;
-                fadeTimer.Interval = (int)Math.Floor((decimal)(timeoutInMs / 20));
+                ConfigureFadeTimer(timeoutInMs);
             }
             BackColor = bgColour;
             ForeColor = fgColour;
@@ -402,7 +410,7 @@ namespace HDRIndicator
                 windowCloseTimer.Interval = timeoutInMs;
                 windowCloseTimer.Start();
                 fadeTimer.Stop();
-                fadeTimer.Interval = (int)Math.Floor((decimal)(timeoutInMs / 20));
+                ConfigureFadeTimer(timeoutInMs);
                 fadeTimer.Start();
             }
             ReapplyPadding();
@@ -434,7 +442,7 @@ namespace HDRIndicator
                 windowCloseTimer.Interval = timeoutInMs;
                 windowCloseTimer.Start();
                 fadeTimer.Stop();
-                fadeTimer.Interval = (int)Math.Floor((decimal)(timeoutInMs / 20));
+                ConfigureFadeTimer(timeoutInMs);
                 fadeTimer.Start();
             }
             BackColor = bgColour;
@@ -459,7 +467,7 @@ namespace HDRIndicator
         {
             if (opacity_timer_value > 0)
             {
-                opacity_timer_value -= 0.1;
+                opacity_timer_value -= opacity_timer_step;
                 opacity_timer_value = Math.Max(opacity_timer_value, 0);
                 if (opacity_timer_value <= 1.0)
                     SetOpacity(opacity_timer_value * lastOpacity);
