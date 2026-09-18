@@ -527,7 +527,7 @@ namespace HDRIndicator
             this.tableLayoutPanel6.SetColumnSpan(this.displayTimeSlider, 3);
             this.displayTimeSlider.LargeChange = 50;
             this.displayTimeSlider.Location = new System.Drawing.Point(3, 3);
-            this.displayTimeSlider.Maximum = 2001;
+            this.displayTimeSlider.Maximum = 10001;
             this.displayTimeSlider.Minimum = 50;
             this.displayTimeSlider.Name = "displayTimeSlider";
             this.displayTimeSlider.Size = new System.Drawing.Size(213, 45);

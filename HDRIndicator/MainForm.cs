@@ -102,8 +102,8 @@ namespace HDRIndicator
 
             SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
 
-            displayTimeSlider.Value = SettingsManager.Get<int>("indDisplayTime") > 0 ? SettingsManager.Get<int>("indDisplayTime") : 2001;
-            displayTimeLabel.Text = displayTimeSlider.Value < 2001 ? string.Format("{0} ms", displayTimeSlider.Value) : strings.permanentIndicator;
+            displayTimeSlider.Value = SettingsManager.Get<int>("indDisplayTime") > 0 ? SettingsManager.Get<int>("indDisplayTime") : 10001;
+            displayTimeLabel.Text = displayTimeSlider.Value < 10001 ? string.Format("{0} ms", displayTimeSlider.Value) : strings.permanentIndicator;
 
             opacitySlider.Value = SettingsManager.Get<int>("indOpacity");
             opacityLabel.Text = string.Format("{0} %", opacitySlider.Value);
@@ -463,7 +463,7 @@ namespace HDRIndicator
         {
             int timeOut = SettingsManager.Get<int>("indDisplayTime");
             if (timeOut < 0)
-                timeOut = 2000;
+                timeOut = 10000;
             ShowOverlay(HdrStatus.Error, message, timeOut);
         }
 
@@ -759,13 +759,13 @@ namespace HDRIndicator
 
         private void displayTimeSlider_Scroll(object sender, EventArgs e)
         {
-            SettingsManager.Set("indDisplayTime", displayTimeSlider.Value < 2001 ? displayTimeSlider.Value : -1);
-            displayTimeLabel.Text = displayTimeSlider.Value < 2001 ? string.Format("{0} ms", displayTimeSlider.Value) : strings.permanentIndicator;
+            SettingsManager.Set("indDisplayTime", displayTimeSlider.Value < 10001 ? displayTimeSlider.Value : -1);
+            displayTimeLabel.Text = displayTimeSlider.Value < 10001 ? string.Format("{0} ms", displayTimeSlider.Value) : strings.permanentIndicator;
         }
 
         private void displayTimeLabel_Click(object sender, EventArgs e)
         {
-            if (displayTimeSlider.Value > 2000)
+            if (displayTimeSlider.Value > 10000)
                 return;
             NumberInputDialog numberInputDialog = new NumberInputDialog(displayTimeSlider.Value, displayTimeSlider.Minimum, displayTimeSlider.Maximum - 1);
             if (numberInputDialog.ShowDialog() == DialogResult.OK)
