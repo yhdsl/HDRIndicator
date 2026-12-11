@@ -102,6 +102,28 @@ namespace HDRIndicator
         [DllImport("user32")]
         static extern bool EnableMenuItem(IntPtr hMenu, uint uIDEnableItem, uint uEnable);
 
+        [DllImport("uxtheme.dll", EntryPoint = "#136")]
+        static extern void FlushMenuThemes();
+
+        [DllImport("user32.dll")]
+        static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        static extern bool FlashWindowEx(ref FLASHWINFO info);
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct FLASHWINFO
+        {
+            public uint cbSize;
+            public IntPtr hwnd;
+            public uint dwFlags;
+            public uint uCount;
+            public uint dwTimeout;
+        }
+
+        const uint FLASHW_ALL = 0x3;
+        const uint FLASHW_TIMERNOFG = 0xC;
+
         [StructLayout(LayoutKind.Sequential)]
         public struct COLORREF
         {
@@ -318,6 +340,36 @@ namespace HDRIndicator
         public static void SetPrefferDarkMode(bool dark)
         {
             SetPreferredAppMode(dark ? PREFFERED_APP_MODE__FORCE_DARK : PREFFERED_APP_MODE__DEFAULT);
+        }
+
+        public static void ChangePreferredDarkMode(bool dark)
+        {
+            try
+            {
+                SetPrefferDarkMode(dark);
+                FlushMenuThemes();
+            }
+            catch (Exception ex) when (ex is EntryPointNotFoundException || ex is DllNotFoundException) { }
+        }
+
+        public static void BringToFrontOrFlash(Form form)
+        {
+            if (form == null || form.IsDisposed || !form.IsHandleCreated)
+                return;
+
+            form.Activate();
+            if (GetForegroundWindow() != form.Handle)
+            {
+                var info = new FLASHWINFO
+                {
+                    cbSize = (uint)Marshal.SizeOf(typeof(FLASHWINFO)),
+                    hwnd = form.Handle,
+                    dwFlags = FLASHW_ALL | FLASHW_TIMERNOFG,
+                    uCount = uint.MaxValue,
+                    dwTimeout = 0
+                };
+                FlashWindowEx(ref info);
+            }
         }
 
         public static bool UseImmersiveDarkMode(IntPtr handle, bool enabled)

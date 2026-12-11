@@ -41,18 +41,76 @@ namespace HDRIndicator
 
         public static MainForm MainForm { get; private set; }
 
-        // Create a mutex to check if an instance is already running
-        static Mutex mutex = new Mutex(true, "{4337BB13-A4C2-4EF8-8554-9B02D64F7049}");
+        [DllImport("user32.dll")]
+        private static extern bool AllowSetForegroundWindow(int dwProcessId);
+
+        private const string InstanceGuid = "{4337BB13-A4C2-4EF8-8554-9B02D64F7049}";
+        private const int ASFW_ANY = -1;
+        private static readonly Mutex mutex = new Mutex(false, InstanceGuid);
+        private static readonly EventWaitHandle showWindowEvent = new EventWaitHandle(false, EventResetMode.AutoReset, InstanceGuid + "-show");
+        private static RegisteredWaitHandle showWindowWait;
+        private static bool mutexOwned;
+
+        private static bool TryAcquireMutex()
+        {
+            try
+            {
+                return mutex.WaitOne(TimeSpan.Zero, false);
+            }
+            catch (AbandonedMutexException)
+            {
+                return true;
+            }
+        }
+
+        private static void ListenForShowRequests()
+        {
+            var form = MainForm;
+            // Hidden startup still needs a handle on the UI thread before requests arrive.
+            _ = form.Handle;
+            showWindowWait = ThreadPool.RegisterWaitForSingleObject(showWindowEvent, (state, timedOut) =>
+            {
+                if (form.IsDisposed || form.Disposing || !form.IsHandleCreated)
+                    return;
+
+                try
+                {
+                    form.BeginInvoke((MethodInvoker)(() => form.ShowSettingsWindow()));
+                }
+                catch (ObjectDisposedException)
+                {
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            }, null, Timeout.Infinite, false);
+        }
+
         [STAThread]
         private static void Main(string[] args)
         {
-            SettingsManager.Load();
-
-            //if (Environment.OSVersion.Version.Major >= 6)
-            //    SetProcessDPIAware();
-
-            if (mutex.WaitOne(TimeSpan.Zero, true)) // No instance is open
+            mutexOwned = TryAcquireMutex();
+            if (!mutexOwned)
             {
+                try
+                {
+                    if (!Array.Exists(args, arg => string.Equals(arg, AutostartManager.AutostartArgument, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        AllowSetForegroundWindow(ASFW_ANY);
+                        showWindowEvent.Set();
+                    }
+                }
+                finally
+                {
+                    showWindowEvent.Dispose();
+                    mutex.Dispose();
+                }
+                return;
+            }
+
+            try
+            {
+                SettingsManager.Load();
                 if (!File.Exists(HdrCmdClient.DefaultExecutablePath))
                 {
                     var selectedLanguage = SettingsManager.GetOrDefault<string>("selectedLanguage");
@@ -61,8 +119,6 @@ namespace HDRIndicator
 
                     Application.EnableVisualStyles();
                     MessageBox.Show(strings.hdrStatusError, "HDRIndicator", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    mutex.ReleaseMutex();
-                    mutex.Dispose();
                     return;
                 }
 
@@ -70,6 +126,7 @@ namespace HDRIndicator
                 Application.SetCompatibleTextRenderingDefault(false);
 
                 SettingsManager.Save();
+                AutostartManager.UpdatePath(Application.ExecutablePath);
 
                 if (DarkModeProvider.IsDark)
                     Native.SetPrefferDarkMode(true);
@@ -99,27 +156,29 @@ namespace HDRIndicator
                 if (runApp)
                 {
                     MainForm = new MainForm();
+                    ListenForShowRequests();
 
                     Application.Run();
                 }
 
-                // Release the mutex
-                mutex.ReleaseMutex();
-
                 SettingsManager.Save();
             }
-            else // An instance is already open
+            finally
             {
-                Application.EnableVisualStyles();
-                MessageBox.Show("An instance is already open!");
+                showWindowWait?.Unregister(null);
+                showWindowEvent.Dispose();
+                ReleaseMutex();
+                mutex.Dispose();
             }
         }
 
         public static void ReleaseMutex()
         {
+            if (!mutexOwned)
+                return;
+
+            mutexOwned = false;
             mutex.ReleaseMutex();
-            mutex.Close();
-            mutex.Dispose();
         }
 
     }

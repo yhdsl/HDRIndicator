@@ -24,6 +24,8 @@ namespace HDRIndicator
         public static void SetDarkModeEnabled(bool enabled)
         {
             SettingsManager.Set("darkMode", enabled);
+            if (SystemSupportsDarkMode)
+                Native.ChangePreferredDarkMode(IsDark);
             UpdateForms();
         }
 

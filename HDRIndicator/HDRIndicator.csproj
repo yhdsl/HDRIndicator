@@ -94,6 +94,7 @@
     <Compile Include="AdvancedSettings.Designer.cs">
       <DependentUpon>AdvancedSettings.cs</DependentUpon>
     </Compile>
+    <Compile Include="AutostartManager.cs" />
     <Compile Include="BetterCheckBox.cs">
       <SubType>Component</SubType>
     </Compile>

@@ -47,6 +47,7 @@ namespace HDRIndicator
 
         public bool askCancel = true;
         private bool shouldClose = false;
+        private bool isExiting;
 
         readonly string version;
 
@@ -88,8 +89,10 @@ namespace HDRIndicator
                 StartHdrStatusMonitoring();
             };
 
-            // Check if application is in startup
-            startonlogonCheckBox.Checked = Registry.GetValue(@"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HDRIndicator", null) != null;
+            // Reading startup state must not invoke the user-action writer.
+            startonlogonCheckBox.CheckedChanged -= startonlogonCheckBox_CheckedChanged;
+            startonlogonCheckBox.Checked = AutostartManager.IsEnabled;
+            startonlogonCheckBox.CheckedChanged += startonlogonCheckBox_CheckedChanged;
             hideOnStartupCheckBox.Checked = SettingsManager.Get<bool>("hideOnStartup");
             checkForUpdatedCheckBox.Checked = SettingsManager.Get<bool>("checkForUpdates");
 
@@ -469,6 +472,9 @@ namespace HDRIndicator
 
         private void HandleVersion(string jsonData)
         {
+            if (isExiting || IsDisposed || Disposing)
+                return;
+
             try
             {
                 if (string.IsNullOrWhiteSpace(jsonData))
@@ -485,9 +491,8 @@ namespace HDRIndicator
 
                 using (var ud = new UpdateDialog())
                 {
-                    ud.ShowInTaskbar = isHidden;
                     ud.infoLabel.Text = string.Format(strings.updateInfoFormat, latestVersion);
-                    DialogResult res = ud.ShowDialog();
+                    DialogResult res = ShowDialogInFront(ud);
 
                     if (res == DialogResult.OK)
                         Process.Start(URLs.LatestRelease);
@@ -498,7 +503,7 @@ namespace HDRIndicator
             }
             finally
             {
-                if (!IsDisposed && !Disposing)
+                if (!isExiting && !IsDisposed && !Disposing)
                 {
                     checkForUpdatesButton.Text = strings.checkForUpdates;
                     checkForUpdatesButton.Enabled = hdrStatus != HdrStatus.Unsupported;
@@ -506,9 +511,39 @@ namespace HDRIndicator
             }
         }
 
+        private DialogResult ShowDialogInFront(Form dialog)
+        {
+            dialog.ShowInTaskbar = true;
+            dialog.Shown += (sender, e) => Native.BringToFrontOrFlash(dialog);
+            if (Visible)
+            {
+                dialog.StartPosition = FormStartPosition.CenterParent;
+                return dialog.ShowDialog(this);
+            }
+
+            return dialog.ShowDialog();
+        }
+
         void doVersionCheck(bool isManualCheck)
         {
-            VersionCheck.IsLatestVersion(HandleVersion, isManualCheck);
+            if (isExiting || IsDisposed || Disposing || !IsHandleCreated)
+                return;
+
+            try
+            {
+                // Load can run before the WinForms synchronization context is installed.
+                BeginInvoke((MethodInvoker)(() =>
+                {
+                    if (!isExiting && !IsDisposed && !Disposing)
+                        VersionCheck.IsLatestVersion(HandleVersion, isManualCheck);
+                }));
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+            catch (InvalidOperationException)
+            {
+            }
         }
 
         void MainFormLoad(object sender, EventArgs e)
@@ -627,11 +662,20 @@ namespace HDRIndicator
 
         void GeneralIconMouseDoubleClick(object sender, MouseEventArgs e)
         {
+            ShowSettingsWindow();
+        }
+
+        public void ShowSettingsWindow()
+        {
+            if (isExiting || IsDisposed || Disposing)
+                return;
+
             Show();
-            Focus();
-            //generalIcon.Visible = false;
+            if (WindowState == FormWindowState.Minimized)
+                WindowState = FormWindowState.Normal;
             isHidden = false;
             ShowInTaskbar = true;
+            Native.BringToFrontOrFlash(this);
         }
 
         private void checkForUpdatesButton_Click(object sender, EventArgs e)
@@ -643,12 +687,10 @@ namespace HDRIndicator
 
         private void startonlogonCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            RegistryKey rk = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true);
-
             if (startonlogonCheckBox.Checked)
-                rk.SetValue("HDRIndicator", Application.ExecutablePath);
+                AutostartManager.Enable(Application.ExecutablePath);
             else
-                rk.DeleteValue("HDRIndicator", false);
+                AutostartManager.Disable();
         }
 
         private void hideOnStartupCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -676,11 +718,7 @@ namespace HDRIndicator
 
         private void showToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Show();
-            Focus();
-            generalIcon.Visible = true;
-            isHidden = false;
-            ShowInTaskbar = true;
+            ShowSettingsWindow();
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -732,11 +770,7 @@ namespace HDRIndicator
 
         private void showMenuItem_Click(object sender, EventArgs e)
         {
-            Show();
-            Focus();
-            generalIcon.Visible = true;
-            isHidden = false;
-            ShowInTaskbar = true;
+            ShowSettingsWindow();
         }
 
         private void exitMenuItem_Click(object sender, EventArgs e)
@@ -747,6 +781,7 @@ namespace HDRIndicator
 
         private void Exit()
         {
+            isExiting = true;
             hdrStatusTimer.Stop();
             generalIcon.Visible = false;
             Application.Exit();
