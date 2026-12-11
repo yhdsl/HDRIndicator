@@ -132,10 +132,11 @@ namespace HDRIndicator
                     Native.SetPrefferDarkMode(true);
 
                 var runApp = true;
+                var isFirstRun = SettingsManager.Get<bool>("firstRun");
 
                 ApplyHandCursorFix();
-                
-                if (SettingsManager.Get<bool>("firstRun"))
+
+                if (isFirstRun)
                 {
                     do
                     {
@@ -157,6 +158,10 @@ namespace HDRIndicator
                 {
                     MainForm = new MainForm();
                     ListenForShowRequests();
+
+                    // The first-run dialog is gone; activate settings once the UI loop starts.
+                    if (isFirstRun)
+                        MainForm.BeginInvoke(new MethodInvoker(MainForm.ShowSettingsWindow));
 
                     Application.Run();
                 }

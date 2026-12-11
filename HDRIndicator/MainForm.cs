@@ -166,6 +166,25 @@ namespace HDRIndicator
             darkModeCheckBox.CheckedChanged += DarkModeCheckBox_CheckedChanged;
             searchOnResumeCheckBox.CheckedChanged += SearchOnResumeCheckBox_CheckedChanged;
 
+            allScreensCheckBox.Checked = SettingsManager.Get<bool>("showNotificationOnAllScreens");
+            allScreensCheckBox.CheckedChanged += (sender, e) =>
+            {
+                SettingsManager.Set("showNotificationOnAllScreens", allScreensCheckBox.Checked);
+                SettingsManager.Save();
+            };
+
+            roundedCornersCheckBox.Visible = Versions.IsWindows11;
+            if (!Versions.IsWindows11)
+                tabPage2.Tag = "216";
+            roundedCornersCheckBox.Checked = SettingsManager.Get<bool>("indRoundedCorners");
+            roundedCornersCheckBox.CheckedChanged += (sender, e) =>
+            {
+                SettingsManager.Set("indRoundedCorners", roundedCornersCheckBox.Checked);
+                SettingsManager.Save();
+                foreach (var overlay in GetOverlays())
+                    overlay.RefreshCornerStyle();
+            };
+
             tabControl1.SelectedIndexChanged += TabControl1_SelectedIndexChanged;
 
             if (!SettingsManager.Get<bool>("hideOnStartup"))
@@ -202,8 +221,8 @@ namespace HDRIndicator
                 if (SettingsManager.Get<bool>("searchForUpdatesAfterResume"))
                     doVersionCheck(false);
 
-                foreach (var i in Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed))
-                    i.Close();
+                foreach (var overlay in GetOverlays())
+                    overlay.Close();
             }
         }
 
@@ -241,6 +260,8 @@ namespace HDRIndicator
             localeComboBox.FlatStyle =
             darkModeCheckBox.FlatStyle =
             searchOnResumeCheckBox.FlatStyle =
+            allScreensCheckBox.FlatStyle =
+            roundedCornersCheckBox.FlatStyle =
             dark ? FlatStyle.Standard : FlatStyle.System;
 
             startonlogonCheckBox.DarkMode =
@@ -250,6 +271,8 @@ namespace HDRIndicator
             localeComboBox.DarkMode =
             darkModeCheckBox.DarkMode =
             searchOnResumeCheckBox.DarkMode =
+            allScreensCheckBox.DarkMode =
+            roundedCornersCheckBox.DarkMode =
             dark;
 
             BackColor = dark ? Color.FromArgb(255, 32, 32, 32) : SystemColors.Window;
@@ -339,7 +362,6 @@ namespace HDRIndicator
             exitApplication.Text = strings.exitApplication;
             checkForUpdatesButton.Text = strings.checkForUpdates;
             startonlogonCheckBox.Text = strings.startOnLogon;
-            generalIcon.BalloonTipText = strings.generalIconBalloonText;
             showToolStripMenuItem.Text = strings.contextMenuShow;
             showMenuItem.Text = strings.contextMenuShow;
             exitToolStripMenuItem.Text = strings.contextMenuExit;
@@ -367,6 +389,8 @@ namespace HDRIndicator
             tabPage2.Text = strings.tabAdvancedOptions;
             darkModeCheckBox.Text = strings.darkModeOption;
             searchOnResumeCheckBox.Text = strings.searchForUpdatesOnResumeOption;
+            allScreensCheckBox.Text = strings.showNotificationOnAllScreens;
+            roundedCornersCheckBox.Text = strings.roundedNotificationCorners;
             mainToolTip.SetToolTip(dismissButton, strings.dismiss);
 
             tabControl1.UpdateItemSize();
@@ -431,35 +455,47 @@ namespace HDRIndicator
                 DisplayText = message
             };
 
-            if (Application.OpenForms.OfType<IndicatorOverlay>().Any() && Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).Any())
+            var background = SettingsManager.Get<Color>(isActive ? "indBgColourActive" : "indBgColourInactive");
+            var foreground = SettingsManager.Get<Color>(isActive ? "indFgColourActive" : "indFgColourInactive");
+            var border = SettingsManager.Get<Color>(isActive ? "indBdColourActive" : "indBdColourInactive");
+            var borderSize = SettingsManager.Get<int>("bdSize");
+            var font = SettingsManager.GetOrDefault<Font>("indFont");
+            var position = SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition");
+            var opacity = SettingsManager.Get<int>("indOpacity");
+
+            // A null target keeps the existing cursor-following behaviour.
+            var screens = SettingsManager.Get<bool>("showNotificationOnAllScreens")
+                ? Screen.AllScreens
+                : new Screen[] { null };
+            if (screens.Length == 0)
+                screens = new Screen[] { null };
+
+            var overlays = GetOverlays();
+            foreach (var overlay in overlays)
             {
-                IndicatorOverlay indicatorOverlay = Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).First();
-                indicatorOverlay.UpdateIndicator(
-                      trigger
-                    , timeOut
-                    , isActive ? SettingsManager.Get<Color>("indBgColourActive") : SettingsManager.Get<Color>("indBgColourInactive")
-                    , isActive ? SettingsManager.Get<Color>("indFgColourActive") : SettingsManager.Get<Color>("indFgColourInactive")
-                    , isActive ? SettingsManager.Get<Color>("indBdColourActive") : SettingsManager.Get<Color>("indBdColourInactive")
-                    , SettingsManager.Get<int>("bdSize")
-                    , SettingsManager.GetOrDefault<Font>("indFont")
-                    , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
-                    , SettingsManager.Get<int>("indOpacity")
-                );
+                if (!screens.Any(screen => SameScreen(screen, overlay.TargetScreen)))
+                    overlay.Close();
             }
-            else
+
+            foreach (var screen in screens)
             {
-                IndicatorOverlay indicatorOverlay = new IndicatorOverlay(
-                      trigger
-                    , timeOut
-                    , isActive ? SettingsManager.Get<Color>("indBgColourActive") : SettingsManager.Get<Color>("indBgColourInactive")
-                    , isActive ? SettingsManager.Get<Color>("indFgColourActive") : SettingsManager.Get<Color>("indFgColourInactive")
-                    , isActive ? SettingsManager.Get<Color>("indBdColourActive") : SettingsManager.Get<Color>("indBdColourInactive")
-                    , SettingsManager.Get<int>("bdSize")
-                    , SettingsManager.GetOrDefault<Font>("indFont")
-                    , SettingsManager.Get<IndicatorDisplayPosition>("overlayPosition")
-                    , SettingsManager.Get<int>("indOpacity")
-                );
+                var overlay = overlays.FirstOrDefault(o => !o.IsDisposed && SameScreen(screen, o.TargetScreen));
+                if (overlay == null)
+                    new IndicatorOverlay(trigger, timeOut, background, foreground, border, borderSize, font, position, opacity, screen);
+                else
+                    overlay.UpdateIndicator(trigger, timeOut, background, foreground, border, borderSize, font, position, opacity, screen);
             }
+        }
+
+        private static IndicatorOverlay[] GetOverlays()
+        {
+            return Application.OpenForms.OfType<IndicatorOverlay>().Where(f => !f.IsDisposed).ToArray();
+        }
+
+        private static bool SameScreen(Screen first, Screen second)
+        {
+            return first == second || (first != null && second != null &&
+                string.Equals(first.DeviceName, second.DeviceName, StringComparison.OrdinalIgnoreCase));
         }
 
         void ShowOverlayInfo(string message)
@@ -653,11 +689,15 @@ namespace HDRIndicator
 
         private void HideForm()
         {
-            //generalIcon.Visible = true;
-            //generalIcon.ShowBalloonTip(100);
             Hide();
             isHidden = true;
-            //Opacity = 1;
+
+            if (!generalIcon.Visible || generalIcon.Icon == null || SettingsManager.Get<bool>("hideHintShown"))
+                return;
+
+            generalIcon.ShowBalloonTip(5000, strings.appName, strings.generalIconBalloonText, ToolTipIcon.Info);
+            SettingsManager.Set("hideHintShown", true);
+            SettingsManager.Save();
         }
 
         void GeneralIconMouseDoubleClick(object sender, MouseEventArgs e)

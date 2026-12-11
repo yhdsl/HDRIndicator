@@ -270,8 +270,8 @@
     <comment>The caption for the "Text colour deactivated" button.</comment>
   </data>
   <data name="generalIconBalloonText" xml:space="preserve">
-    <value>You can show HDRIndicator again by double clicking on this icon.</value>
-    <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
+    <value>HDRIndicator is still running. To reopen settings, double-click this icon or start HDRIndicator again.</value>
+    <comment>Shown the first time the settings window is hidden.</comment>
   </data>
   <data name="hdrEnabled" xml:space="preserve">
     <value>HDR is enabled</value>
@@ -334,6 +334,9 @@ Do you want to reset all settings now?</value>
     <value>&amp;Restart</value>
     <comment>Generic label for Restart button</comment>
   </data>
+  <data name="roundedNotificationCorners" xml:space="preserve">
+    <value>Round notification corners (Windows 11)</value>
+  </data>
   <data name="saveAndCloseButton" xml:space="preserve">
     <value>&amp;Save &amp;&amp; close</value>
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
@@ -341,6 +344,9 @@ Do you want to reset all settings now?</value>
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
     <value>Check for &amp;updates when the application resumes</value>
     <comment>Label of options checkbox for update search after resume</comment>
+  </data>
+  <data name="showNotificationOnAllScreens" xml:space="preserve">
+    <value>Show notifications on all screens</value>
   </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>Start on logon</value>

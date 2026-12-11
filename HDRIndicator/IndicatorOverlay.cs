@@ -5,6 +5,7 @@
  */
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -28,22 +29,6 @@ namespace HDRIndicator
 
         [DllImport("user32.dll", SetLastError = true)]
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, SetWindowPosFlags uFlags);
-
-        [DllImport("dwmapi.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
-        internal static extern void DwmSetWindowAttribute(IntPtr hwnd, DWMWINDOWATTRIBUTE attribute, ref DWM_WINDOW_CORNER_PREFERENCE pvAttribute, uint cbAttribute);
-
-        public enum DWMWINDOWATTRIBUTE
-        {
-            DWMWA_WINDOW_CORNER_PREFERENCE = 33
-        }
-
-        public enum DWM_WINDOW_CORNER_PREFERENCE
-        {
-            DWMWCP_DEFAULT = 0,
-            DWMWCP_DONOTROUND = 1,
-            DWMWCP_ROUND = 2,
-            DWMWCP_ROUNDSMALL = 3
-        }
 
         [Flags()]
         private enum SetWindowPosFlags : uint
@@ -110,9 +95,12 @@ namespace HDRIndicator
         const int WM_NCHITTEST = 0x84;
         const int HTTRANSPARENT = -1;
 
-        private Size originalSize;
+        private Size notificationSize;
 
         private IndicatorDisplayPosition pos = IndicatorDisplayPosition.BottomRight;
+        public Screen TargetScreen { get; private set; }
+        private bool roundedCorners;
+        private const int ROUNDED_CORNER_RADIUS = 8;
 
         const int WINDOW_MARGIN = 16;
         const int FADE_TIMER_INTERVAL = 25;
@@ -161,9 +149,8 @@ namespace HDRIndicator
 
         protected override void OnShown(EventArgs e)
         {
-            UpdatePosition();
-
-            base.OnShown(e);
+            if (UpdatePosition())
+                base.OnShown(e);
         }
 
         protected override void OnLoad(EventArgs e)
@@ -171,63 +158,104 @@ namespace HDRIndicator
             base.OnLoad(e);
         }
 
-        void UpdatePosition()
+        private bool UpdatePosition()
         {
-            Rectangle workingArea = Screen.GetWorkingArea(Cursor.Position);
+            Rectangle workingArea;
+            if (TargetScreen != null)
+            {
+                Screen currentTarget = null;
+                foreach (var screen in Screen.AllScreens)
+                    if (string.Equals(screen.DeviceName, TargetScreen.DeviceName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        currentTarget = screen;
+                        break;
+                    }
+                if (currentTarget == null)
+                {
+                    Close();
+                    return false;
+                }
+                TargetScreen = currentTarget;
+                workingArea = currentTarget.WorkingArea;
+            }
+            else
+                workingArea = Screen.GetWorkingArea(Cursor.Position);
 
-            Size = new Size(Width, Height);
+            var size = notificationSize.IsEmpty ? Size : notificationSize;
+            int width = Math.Max(1, Math.Min(size.Width, workingArea.Width));
+            int height = Math.Max(1, Math.Min(size.Height, workingArea.Height));
+            int left = Math.Min(workingArea.Right - width, workingArea.Left + WINDOW_MARGIN);
+            int right = Math.Max(workingArea.Left, workingArea.Right - width - WINDOW_MARGIN);
+            int top = Math.Min(workingArea.Bottom - height, workingArea.Top + WINDOW_MARGIN);
+            int bottom = Math.Max(workingArea.Top, workingArea.Bottom - height - WINDOW_MARGIN);
+            int middleX = workingArea.Left + (workingArea.Width - width) / 2;
+            int middleY = workingArea.Top + (workingArea.Height - height) / 2;
 
             switch (pos)
             {
                 case IndicatorDisplayPosition.TopLeft:
-                    Left = workingArea.X + WINDOW_MARGIN;
-                    Top = workingArea.Y + WINDOW_MARGIN;
+                    SetBounds(left, top, width, height);
                     break;
                 case IndicatorDisplayPosition.TopCenter:
-                    Left = workingArea.X + (workingArea.Width / 2 - Width / 2);
-                    Top = workingArea.Y + WINDOW_MARGIN;
+                    SetBounds(middleX, top, width, height);
                     break;
                 case IndicatorDisplayPosition.TopRight:
-                    Left = workingArea.X + workingArea.Left + (workingArea.Width - Width - WINDOW_MARGIN - workingArea.Left);
-                    Top = workingArea.Y + WINDOW_MARGIN;
+                    SetBounds(right, top, width, height);
                     break;
                 case IndicatorDisplayPosition.MiddleLeft:
-                    Left = workingArea.X + WINDOW_MARGIN;
-                    Top = workingArea.Y + (workingArea.Height / 2 - Height / 2);
+                    SetBounds(left, middleY, width, height);
                     break;
                 case IndicatorDisplayPosition.MiddleCenter:
-                    Left = workingArea.X + (workingArea.Width / 2 - Width / 2);
-                    Top = workingArea.Y + (workingArea.Height / 2 - Height / 2);
+                    SetBounds(middleX, middleY, width, height);
                     break;
                 case IndicatorDisplayPosition.MiddleRight:
-                    Left = workingArea.X + workingArea.Left + (workingArea.Width - Width - WINDOW_MARGIN - workingArea.Left);
-                    Top = workingArea.Y + (workingArea.Height / 2 - Height / 2);
+                    SetBounds(right, middleY, width, height);
                     break;
                 case IndicatorDisplayPosition.BottomLeft:
-                    Left = workingArea.X + WINDOW_MARGIN;
-                    Top = workingArea.Y + workingArea.Top + (workingArea.Height - Height - WINDOW_MARGIN - workingArea.Top);
+                    SetBounds(left, bottom, width, height);
                     break;
                 case IndicatorDisplayPosition.BottomCenter:
-                    Left = workingArea.X + (workingArea.Width / 2 - Width / 2);
-                    Top = workingArea.Y + workingArea.Top + (workingArea.Height - Height - WINDOW_MARGIN - workingArea.Top);
+                    SetBounds(middleX, bottom, width, height);
                     break;
                 case IndicatorDisplayPosition.BottomRight:
-                    Left = workingArea.X + workingArea.Left + (workingArea.Width - Width - WINDOW_MARGIN - workingArea.Left);
-                    Top = workingArea.Y + workingArea.Top + (workingArea.Height - Height - WINDOW_MARGIN - workingArea.Top);
+                    SetBounds(right, bottom, width, height);
                     break;
                 default:
                     break;
             }
+            return true;
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
 
-            var factor = DPIHelper.GetScalingFactorPercent(Handle);
-
             if (BorderSize > 0)
-                e.Graphics.DrawRectangle(new Pen(BorderColour, (int)(BorderSize * factor)), e.ClipRectangle);
+            {
+                float scale = DeviceDpi / 96f;
+                int penWidth = Math.Max(1, (int)(BorderSize * scale));
+                using (var pen = new Pen(BorderColour, penWidth))
+                {
+                    if (roundedCorners)
+                    {
+                        float half = penWidth / 2f;
+                        using (var path = RoundedRectangle(new RectangleF(half, half,
+                            Math.Max(1, ClientSize.Width - penWidth), Math.Max(1, ClientSize.Height - penWidth)),
+                            Math.Max(0.5f, ROUNDED_CORNER_RADIUS * scale - half)))
+                        {
+                            var oldSmoothing = e.Graphics.SmoothingMode;
+                            var oldOffset = e.Graphics.PixelOffsetMode;
+                            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                            e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
+                            e.Graphics.DrawPath(pen, path);
+                            e.Graphics.PixelOffsetMode = oldOffset;
+                            e.Graphics.SmoothingMode = oldSmoothing;
+                        }
+                    }
+                    else
+                        e.Graphics.DrawRectangle(pen, e.ClipRectangle);
+                }
+            }
 
             //using (var sf = new StringFormat() { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             //using (var b = new SolidBrush(contentLabel.ForeColor))
@@ -244,6 +272,47 @@ namespace HDRIndicator
                 Width - Padding.Horizontal,
                 Height - Padding.Vertical
             ), ForeColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        private static GraphicsPath RoundedRectangle(RectangleF bounds, float radius)
+        {
+            float diameter = Math.Min(radius * 2, Math.Min(bounds.Width, bounds.Height));
+            var path = new GraphicsPath();
+            path.AddArc(bounds.Left, bounds.Top, diameter, diameter, 180, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Top, diameter, diameter, 270, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+            path.AddArc(bounds.Left, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            UpdateWindowRegion();
+        }
+
+        private void UpdateWindowRegion()
+        {
+            if (IsDisposed)
+                return;
+            if (!roundedCorners || ClientSize.Width <= 0 || ClientSize.Height <= 0)
+            {
+                if (Region != null)
+                    Region = null;
+                return;
+            }
+
+            // DWM does not guarantee rounding for a borderless layered window.
+            using (var path = RoundedRectangle(ClientRectangle, ROUNDED_CORNER_RADIUS * DeviceDpi / 96f))
+                Region = new Region(path);
+        }
+
+        internal void RefreshCornerStyle()
+        {
+            roundedCorners = Versions.IsWindows11 && SettingsManager.GetOrDefault<bool>("indRoundedCorners", false);
+            UpdateWindowRegion();
+            Invalidate();
         }
 
         private int ClickThroughWindow(double opacity = 1d)
@@ -269,15 +338,6 @@ namespace HDRIndicator
         public IndicatorOverlay(string content)
         {
             InitializeComponent();
-            InitializeCommon();
-        }
-
-        private void InitializeCommon()
-        {
-            // Doesn't look very nice and is Win11 only
-            //var attribute = DWMWINDOWATTRIBUTE.DWMWA_WINDOW_CORNER_PREFERENCE;
-            //var preference = DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND;
-            //DwmSetWindowAttribute(Handle, attribute, ref preference, sizeof(uint));
         }
 
         private void ConfigureFadeTimer(int timeoutInMs)
@@ -294,14 +354,12 @@ namespace HDRIndicator
                 return;
 
             InitializeComponent();
-            InitializeCommon();
             ReapplyPadding();
 
             if (IsDisposed)
                 return;
 
             contentLabel.Text = trigger.DisplayText;
-            originalSize = Size;
 
             if (timeoutInMs < 0)
             {
@@ -318,19 +376,17 @@ namespace HDRIndicator
             BringToFrontNoFocus();
         }
 
-        public IndicatorOverlay(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity)
+        public IndicatorOverlay(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity, Screen targetScreen = null)
         {
             var ret = 0;
 
             pos = position;
+            TargetScreen = targetScreen;
 
             InitializeComponent();
-            InitializeCommon();
-
 
             contentLabel.Text = trigger.DisplayText;
             Font = font;
-            originalSize = Size;
 
             ReapplyPadding();
             RecalculateSize();
@@ -352,6 +408,10 @@ namespace HDRIndicator
             ForeColor = fgColour;
             BorderColour = bdColour;
             BorderSize = bdSize;
+            if (!UpdatePosition())
+                return;
+
+            RefreshCornerStyle();
             ret |= ClickThroughWindow(op);
             if (ret != -1)
                 Show();
@@ -386,9 +446,11 @@ namespace HDRIndicator
             fadeTimer.Stop();
             fadeTimer.Start();
             ReapplyPadding();
-            Show();
             RecalculateSize();
-            UpdatePosition();
+            if (!UpdatePosition())
+                return;
+            Show();
+            positionUpdateTimer.Start();
             SetWindowStyles();
             BringToFrontNoFocus();
         }
@@ -414,17 +476,20 @@ namespace HDRIndicator
                 fadeTimer.Start();
             }
             ReapplyPadding();
-            Show();
             RecalculateSize();
-            UpdatePosition();
+            if (!UpdatePosition())
+                return;
+            Show();
+            positionUpdateTimer.Start();
             SetWindowStyles();
             BringToFrontNoFocus();
         }
 
 
-        public void UpdateIndicator(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity)
+        public void UpdateIndicator(IndicatorTrigger trigger, int timeoutInMs, Color bgColour, Color fgColour, Color bdColour, int bdSize, Font font, IndicatorDisplayPosition position, int indOpacity, Screen targetScreen = null)
         {
             pos = position;
+            TargetScreen = targetScreen;
             var op = indOpacity / 100d;
             lastOpacity = op;
             SetOpacity(op);
@@ -450,16 +515,21 @@ namespace HDRIndicator
             BorderColour = bdColour;
             BorderSize = bdSize;
             ReapplyPadding();
-            Show();
             RecalculateSize();
-            Invalidate();
-            UpdatePosition();
+            if (!UpdatePosition())
+                return;
+            RefreshCornerStyle();
+            Show();
+            positionUpdateTimer.Start();
             SetWindowStyles();
             BringToFrontNoFocus();
         }
 
         void WindowCloseTimerTick(object sender, EventArgs e)
         {
+            windowCloseTimer.Stop();
+            fadeTimer.Stop();
+            positionUpdateTimer.Stop();
             Hide();
         }
 
@@ -476,8 +546,13 @@ namespace HDRIndicator
 
         private void positionUpdateTimer_Tick(object sender, EventArgs e)
         {
-            UpdatePosition();
-            SetWindowStyles();
+            if (!Visible)
+            {
+                positionUpdateTimer.Stop();
+                return;
+            }
+            if (UpdatePosition())
+                SetWindowStyles();
         }
 
         void RecalculateSize()
@@ -485,7 +560,7 @@ namespace HDRIndicator
             var textSize = TextRenderer.MeasureText(contentLabel.Text, Font);
             textSize.Width += Padding.Horizontal;
             textSize.Height += Padding.Vertical;
-            Size = textSize;
+            notificationSize = textSize;
         }
         void BringToFrontNoFocus()
         {

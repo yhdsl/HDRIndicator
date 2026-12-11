@@ -412,7 +412,7 @@ namespace HDRIndicator {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die You can show HDRIndicator again by double clicking on this icon. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die HDRIndicator is still running. To reopen settings, double-click this icon or start HDRIndicator again. ähnelt.
         /// </summary>
         internal static string generalIconBalloonText {
             get {
@@ -555,6 +555,15 @@ namespace HDRIndicator {
                 return ResourceManager.GetString("restart", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Round notification corners (Windows 11) ähnelt.
+        /// </summary>
+        internal static string roundedNotificationCorners {
+            get {
+                return ResourceManager.GetString("roundedNotificationCorners", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die &amp;Save &amp;&amp; close ähnelt.
@@ -571,6 +580,15 @@ namespace HDRIndicator {
         internal static string searchForUpdatesOnResumeOption {
             get {
                 return ResourceManager.GetString("searchForUpdatesOnResumeOption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Show notifications on all screens ähnelt.
+        /// </summary>
+        internal static string showNotificationOnAllScreens {
+            get {
+                return ResourceManager.GetString("showNotificationOnAllScreens", resourceCulture);
             }
         }
         

@@ -270,8 +270,8 @@
     <comment>The caption for the "Text colour deactivated" button.</comment>
   </data>
   <data name="generalIconBalloonText" xml:space="preserve">
-    <value>双击此图标即可显示 HDRIndicator 主界面</value>
-    <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
+    <value>HDRIndicator 仍在运行。要重新打开设置，请双击此图标或再次启动 HDRIndicator。</value>
+    <comment>Shown the first time the settings window is hidden.</comment>
   </data>
   <data name="hdrEnabled" xml:space="preserve">
     <value>HDR 已开启</value>
@@ -334,6 +334,9 @@
     <value>重启程序 (&amp;R)</value>
     <comment>Generic label for Restart button</comment>
   </data>
+  <data name="roundedNotificationCorners" xml:space="preserve">
+    <value>使用圆角通知 (Windows 11)</value>
+  </data>
   <data name="saveAndCloseButton" xml:space="preserve">
     <value>保存并关闭 (&amp;S)</value>
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
@@ -341,6 +344,9 @@
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
     <value>再次开启页面时检查更新 (&amp;U)</value>
     <comment>Label of options checkbox for update search after resume</comment>
+  </data>
+  <data name="showNotificationOnAllScreens" xml:space="preserve">
+    <value>在所有屏幕上显示通知</value>
   </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>开机自启动</value>

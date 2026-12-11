@@ -270,8 +270,8 @@
     <comment>The caption for the "Text colour deactivated" button.</comment>
   </data>
   <data name="generalIconBalloonText" xml:space="preserve">
-    <value>このアイコンをダブルクリックすると、HDRIndicatorを再表示できます。</value>
-    <comment>The text that is shown in the icon balloon tip when CLI is being hidden.</comment>
+    <value>HDRIndicator は引き続き実行されています。設定を再度開くには、このアイコンをダブルクリックするか、HDRIndicator をもう一度起動してください。</value>
+    <comment>Shown the first time the settings window is hidden.</comment>
   </data>
   <data name="hdrEnabled" xml:space="preserve">
     <value>HDR は有効です</value>
@@ -334,6 +334,9 @@
     <value>再起動(&amp;R)</value>
     <comment>Generic label for Restart button</comment>
   </data>
+  <data name="roundedNotificationCorners" xml:space="preserve">
+    <value>通知の角を丸くする（Windows 11）</value>
+  </data>
   <data name="saveAndCloseButton" xml:space="preserve">
     <value>保存して閉じる(&amp;C)</value>
     <comment>The caption for the "Save &amp; Close" button. The character after the "&amp;" is the hotkey that is used with the ALT key. Use two "&amp;" to display a "&amp;" character</comment>
@@ -341,6 +344,9 @@
   <data name="searchForUpdatesOnResumeOption" xml:space="preserve">
     <value>再開時にアップデートを確認する(&amp;U)</value>
     <comment>Label of options checkbox for update search after resume</comment>
+  </data>
+  <data name="showNotificationOnAllScreens" xml:space="preserve">
+    <value>すべての画面に通知を表示する</value>
   </data>
   <data name="startOnLogon" xml:space="preserve">
     <value>ログオン時に開始</value>

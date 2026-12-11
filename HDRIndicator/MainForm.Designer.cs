@@ -112,6 +112,8 @@ namespace HDRIndicator
             this.flowLayoutPanel1b = new System.Windows.Forms.FlowLayoutPanel();
             this.darkModeCheckBox = new HDRIndicator.BetterCheckBox();
             this.searchOnResumeCheckBox = new HDRIndicator.BetterCheckBox();
+            this.allScreensCheckBox = new HDRIndicator.BetterCheckBox();
+            this.roundedCornersCheckBox = new HDRIndicator.BetterCheckBox();
             this.advSettingsButton = new System.Windows.Forms.Button();
             this.resetSettingsButton = new System.Windows.Forms.Button();
             this.generalIconContextMenuStrip.SuspendLayout();
@@ -1087,7 +1089,7 @@ namespace HDRIndicator
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(614, 693);
             this.tabPage2.TabIndex = 1;
-            this.tabPage2.Tag = "190";
+            this.tabPage2.Tag = "242";
             this.tabPage2.Text = "advancedOptions";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
@@ -1095,6 +1097,8 @@ namespace HDRIndicator
             // 
             this.flowLayoutPanel1b.Controls.Add(this.darkModeCheckBox);
             this.flowLayoutPanel1b.Controls.Add(this.searchOnResumeCheckBox);
+            this.flowLayoutPanel1b.Controls.Add(this.allScreensCheckBox);
+            this.flowLayoutPanel1b.Controls.Add(this.roundedCornersCheckBox);
             this.flowLayoutPanel1b.Controls.Add(this.advSettingsButton);
             this.flowLayoutPanel1b.Controls.Add(this.resetSettingsButton);
             this.flowLayoutPanel1b.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1126,14 +1130,36 @@ namespace HDRIndicator
             this.searchOnResumeCheckBox.Text = "searchForUpdatesOnResume";
             this.searchOnResumeCheckBox.UseVisualStyleBackColor = true;
             // 
+            // allScreensCheckBox
+            //
+            this.allScreensCheckBox.AutoSize = true;
+            this.allScreensCheckBox.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.allScreensCheckBox.Location = new System.Drawing.Point(3, 55);
+            this.allScreensCheckBox.Name = "allScreensCheckBox";
+            this.allScreensCheckBox.Size = new System.Drawing.Size(175, 20);
+            this.allScreensCheckBox.TabIndex = 2;
+            this.allScreensCheckBox.Text = "showNotificationOnAllScreens";
+            this.allScreensCheckBox.UseVisualStyleBackColor = true;
+            //
+            // roundedCornersCheckBox
+            //
+            this.roundedCornersCheckBox.AutoSize = true;
+            this.roundedCornersCheckBox.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.roundedCornersCheckBox.Location = new System.Drawing.Point(3, 81);
+            this.roundedCornersCheckBox.Name = "roundedCornersCheckBox";
+            this.roundedCornersCheckBox.Size = new System.Drawing.Size(171, 20);
+            this.roundedCornersCheckBox.TabIndex = 3;
+            this.roundedCornersCheckBox.Text = "roundedNotificationCorners";
+            this.roundedCornersCheckBox.UseVisualStyleBackColor = true;
+            //
             // advSettingsButton
             // 
             this.advSettingsButton.AutoSize = true;
             this.advSettingsButton.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.advSettingsButton.Location = new System.Drawing.Point(3, 82);
+            this.advSettingsButton.Location = new System.Drawing.Point(3, 107);
             this.advSettingsButton.Name = "advSettingsButton";
             this.advSettingsButton.Size = new System.Drawing.Size(82, 24);
-            this.advSettingsButton.TabIndex = 2;
+            this.advSettingsButton.TabIndex = 4;
             this.advSettingsButton.Text = "advSettings";
             this.advSettingsButton.UseVisualStyleBackColor = true;
             this.advSettingsButton.Click += new System.EventHandler(this.advSettingsButton_Click);
@@ -1142,7 +1168,7 @@ namespace HDRIndicator
             // 
             this.resetSettingsButton.AutoSize = true;
             this.resetSettingsButton.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.resetSettingsButton.Location = new System.Drawing.Point(3, 112);
+            this.resetSettingsButton.Location = new System.Drawing.Point(3, 137);
             this.resetSettingsButton.Name = "resetSettingsButton";
             this.resetSettingsButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.resetSettingsButton.Size = new System.Drawing.Size(104, 24);
@@ -1290,6 +1316,8 @@ namespace HDRIndicator
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1b;
         private BetterCheckBox darkModeCheckBox;
         private BetterCheckBox searchOnResumeCheckBox;
+        private BetterCheckBox allScreensCheckBox;
+        private BetterCheckBox roundedCornersCheckBox;
         private System.Windows.Forms.Button advSettingsButton;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;

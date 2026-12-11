@@ -3,8 +3,10 @@ hideOnStartup						Hide HDRIndicator on startup
 checkForUpdates						Automatically check for updates
 upgradeRequired						Internal. :b:{Do not change!}
 firstRun							If true, shows the :i:{First run} dialog on next start
+hideHintShown						Whether the hint about reopening HDRIndicator has already been shown
 searchForUpdatesAfterResume			Whether HDRIndicator should search for updates after a system resume (i.e. after hibernation)
-showNotificationOnAllScreens		:b:{Experimental:} Show notification on all screens instead of the screen containing the cursor
+showNotificationOnAllScreens		Show the same HDR notification on all screens instead of the screen containing the cursor
+indRoundedCorners					Round the corners of the notification (Windows 11 only)
 indBgColourActive					Background color of overlay when HDR is enabled
 indFgColourActive					Text color of overlay when HDR is enabled
 indBdColourActive					Border color of overlay when HDR is enabled
