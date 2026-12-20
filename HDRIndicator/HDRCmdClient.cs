@@ -63,11 +63,11 @@ namespace HDRIndicator
         }
 
         /// <summary>
-        /// Returns null when another query is still running.
+        /// Returns null during shutdown, when cancelled, or when another query is still running.
         /// </summary>
-        public async Task<HdrStatus?> QueryAsync()
+        public async Task<HdrStatus?> QueryAsync(CancellationToken cancellationToken = default(CancellationToken))
         {
-            if (Interlocked.CompareExchange(ref queryInProgress, 1, 0) != 0)
+            if (cancellationToken.IsCancellationRequested || Interlocked.CompareExchange(ref queryInProgress, 1, 0) != 0)
                 return null;
 
             try
@@ -86,12 +86,16 @@ namespace HDRIndicator
                         CreateNoWindow = true
                     };
 
-                    var exited = new TaskCompletionSource<bool>();
+                    var exited = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
                     EventHandler exitedHandler = (sender, e) => exited.TrySetResult(true);
                     process.Exited += exitedHandler;
 
                     try
                     {
+                        // The session may already be shutting down before our window is notified.
+                        if (cancellationToken.IsCancellationRequested || Native.IsSessionShuttingDown)
+                            return null;
+
                         if (!process.Start())
                             return HdrStatus.Error;
 
@@ -99,22 +103,33 @@ namespace HDRIndicator
                         if (process.HasExited)
                             exited.TrySetResult(true);
 
-                        var completed = await Task.WhenAny(
-                            exited.Task,
-                            Task.Delay(timeoutMilliseconds)).ConfigureAwait(false);
-
-                        if (completed != exited.Task)
+                        using (cancellationToken.Register(() =>
                         {
-                            Terminate(process);
-                            return HdrStatus.Error;
-                        }
+                            // Cancellation can run on the window thread; do not wait for the child to exit.
+                            TryKill(process);
+                            exited.TrySetResult(false);
+                        }))
+                        {
+                            var completed = await Task.WhenAny(
+                                exited.Task,
+                                Task.Delay(timeoutMilliseconds)).ConfigureAwait(false);
 
-                        return FromExitCode(process.ExitCode);
+                            if (cancellationToken.IsCancellationRequested)
+                                return null;
+
+                            if (completed != exited.Task)
+                            {
+                                Terminate(process);
+                                return HdrStatus.Error;
+                            }
+
+                            return FromExitCode(process.ExitCode);
+                        }
                     }
                     catch (Exception)
                     {
                         Terminate(process);
-                        return HdrStatus.Error;
+                        return cancellationToken.IsCancellationRequested ? (HdrStatus?)null : HdrStatus.Error;
                     }
                     finally
                     {
@@ -124,7 +139,7 @@ namespace HDRIndicator
             }
             catch (Exception)
             {
-                return HdrStatus.Error;
+                return cancellationToken.IsCancellationRequested ? (HdrStatus?)null : HdrStatus.Error;
             }
             finally
             {
@@ -147,7 +162,7 @@ namespace HDRIndicator
             }
         }
 
-        private static void Terminate(Process process)
+        private static void TryKill(Process process)
         {
             try
             {
@@ -157,7 +172,11 @@ namespace HDRIndicator
             catch (Exception)
             {
             }
+        }
 
+        private static void Terminate(Process process)
+        {
+            TryKill(process);
             try
             {
                 process.WaitForExit(100);

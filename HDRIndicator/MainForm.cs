@@ -15,7 +15,6 @@ using Microsoft.Win32;
 using System.Globalization;
 using System.Threading;
 using System.IO;
-using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
@@ -44,6 +43,9 @@ namespace HDRIndicator
         private HdrStatus hdrStatus = HdrStatus.Error;
         private bool hasHdrStatus;
         private bool hdrStatusMonitoringStarted;
+        private CancellationTokenSource hdrStatusQuery;
+        private bool sessionEnding;
+        private bool CanMonitorHdrStatus => !sessionEnding && !isExiting && !IsDisposed && !Disposing;
 
         public bool askCancel = true;
         private bool shouldClose = false;
@@ -207,11 +209,33 @@ namespace HDRIndicator
             ClientSize = sz;
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void WndProc(ref Message m)
         {
-            base.OnClosing(e);
+            if (m.Msg == Native.WM_QUERYENDSESSION)
+            {
+                sessionEnding = true;
+                PauseHdrStatusMonitoring();
+            }
+            else if (m.Msg == Native.WM_ENDSESSION)
+            {
+                if (m.WParam != IntPtr.Zero)
+                {
+                    PrepareToExit();
+                    base.WndProc(ref m);
+                    // Program uses Application.Run() without a main form.
+                    Application.ExitThread();
+                    return;
+                }
 
-            SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
+                if (sessionEnding)
+                {
+                    sessionEnding = false;
+                    if (hdrStatusMonitoringStarted && CanMonitorHdrStatus)
+                        hdrStatusTimer.Start();
+                }
+            }
+
+            base.WndProc(ref m);
         }
 
         private void SystemEvents_PowerModeChanged(object sender, PowerModeChangedEventArgs e)
@@ -601,26 +625,24 @@ namespace HDRIndicator
 
         private async Task UpdateHdrStatusAsync()
         {
-            var result = await hdrCmdClient.QueryAsync();
-            if (!result.HasValue || IsDisposed || Disposing)
+            if (!CanMonitorHdrStatus || hdrStatusQuery != null)
                 return;
 
-            if (InvokeRequired)
+            using (var query = new CancellationTokenSource())
             {
+                hdrStatusQuery = query;
                 try
                 {
-                    BeginInvoke(new Action(() => ApplyHdrStatus(result.Value)));
+                    var result = await hdrCmdClient.QueryAsync(query.Token);
+                    if (result.HasValue && !query.IsCancellationRequested
+                        && CanMonitorHdrStatus && !Native.IsSessionShuttingDown)
+                        ApplyHdrStatus(result.Value);
                 }
-                catch (ObjectDisposedException)
+                finally
                 {
+                    hdrStatusQuery = null;
                 }
-                catch (InvalidOperationException)
-                {
-                }
-                return;
             }
-
-            ApplyHdrStatus(result.Value);
         }
 
         private void StartHdrStatusMonitoring()
@@ -629,8 +651,18 @@ namespace HDRIndicator
                 return;
 
             hdrStatusMonitoringStarted = true;
+            if (!CanMonitorHdrStatus)
+                return;
+
             hdrStatusTimer.Start();
-            _ = UpdateHdrStatusAsync();
+            // Defer the first query until the UI loop can run its continuation.
+            BeginInvoke(new MethodInvoker(() => _ = UpdateHdrStatusAsync()));
+        }
+
+        private void PauseHdrStatusMonitoring()
+        {
+            hdrStatusTimer?.Stop();
+            hdrStatusQuery?.Cancel();
         }
 
         private void ApplyHdrStatus(HdrStatus status)
@@ -741,6 +773,10 @@ namespace HDRIndicator
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // WinForms raises this while Windows is still asking if it can end the session.
+            if (e.CloseReason == CloseReason.WindowsShutDown)
+                return;
+
             if (e.CloseReason == CloseReason.UserClosing && !shouldClose)
             {
                 e.Cancel = true;
@@ -821,10 +857,22 @@ namespace HDRIndicator
 
         private void Exit()
         {
-            isExiting = true;
-            hdrStatusTimer.Stop();
-            generalIcon.Visible = false;
+            if (isExiting)
+                return;
+
+            PrepareToExit();
             Application.Exit();
+        }
+
+        private void PrepareToExit()
+        {
+            if (isExiting)
+                return;
+
+            isExiting = true;
+            PauseHdrStatusMonitoring();
+            SystemEvents.PowerModeChanged -= SystemEvents_PowerModeChanged;
+            generalIcon.Visible = false;
         }
 
         private void advSettings_Click(object sender, EventArgs e)

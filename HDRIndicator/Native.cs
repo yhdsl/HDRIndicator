@@ -36,6 +36,12 @@ namespace HDRIndicator
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         public extern static IntPtr SendMessage(IntPtr hWnd, uint Msg, uint wParam, uint lParam);
 
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int nIndex);
+
+        private const int SM_SHUTTINGDOWN = 0x2000;
+        internal static bool IsSessionShuttingDown => GetSystemMetrics(SM_SHUTTINGDOWN) != 0;
+
         [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
         internal static extern IntPtr OpenThemeData(IntPtr hwnd, string pszClassList);
 
@@ -242,6 +248,8 @@ namespace HDRIndicator
         public const int WM_NC_PAINT = 0x85;
         public const int WM_CREATE = 0x1;
         public const int WM_NCCREATE = 0x81;
+        public const int WM_QUERYENDSESSION = 0x11;
+        public const int WM_ENDSESSION = 0x16;
         public const int WM_NCPAINT = 0x85;
         public const int WM_PRINT = 0x317;
         public const int WM_DESTROY = 0x2;
